@@ -24,9 +24,9 @@ export const site = {
     { label: "Workux", href: "/workux" },
     { label: "Contact", href: "/contact" },
   ],
-  // Hosted on the current live site until these pages are migrated (phase 3).
-  legal: {
-    privacy: "https://www.technoledgeindia.com/privacy.html",
-    terms: "https://www.technoledgeindia.com/termsofuse.html",
-  },
+  legalPages: [
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms of Use", href: "/terms" },
+    { label: "Refund Policy", href: "/refund-policy" },
+  ],
 } as const;

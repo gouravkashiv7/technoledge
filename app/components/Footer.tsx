@@ -38,21 +38,18 @@ export default function Footer() {
                 reserved.
               </p>
             </div>
-            <div className="flex space-x-6">
-              {[
-                { label: "Privacy Policy", href: site.legal.privacy },
-                { label: "Terms of Service", href: site.legal.terms },
-                { label: "Support", href: "/contact" },
-              ].map((link) => (
-                <motion.a
-                  key={link.label}
-                  whileHover={{ y: -2 }}
-                  className="transition hover:text-accent"
-                  href={link.href}
-                >
-                  {link.label}
-                </motion.a>
-              ))}
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+              {[...site.legalPages, { label: "Support", href: "/contact" }].map(
+                (link) => (
+                  <Link
+                    key={link.label}
+                    className="transition hover:text-accent"
+                    href={link.href}
+                  >
+                    {link.label}
+                  </Link>
+                ),
+              )}
             </div>
             <div className="flex space-x-4 mt-4 md:mt-0">
               {[

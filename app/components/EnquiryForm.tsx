@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   type ComponentProps,
   startTransition,
@@ -17,7 +18,6 @@ import {
   enquiryLimits,
   enquiryTopics,
 } from "@/lib/enquiry";
-import { site } from "@/lib/site";
 import { submitEnquiry } from "../actions";
 
 const controlClass =
@@ -231,9 +231,9 @@ export default function EnquiryForm({
       </Button>
       <p className="text-xs text-text-muted text-center">
         See our{" "}
-        <a href={site.legal.privacy} className="underline hover:text-accent">
+        <Link href="/privacy" className="underline hover:text-accent">
           privacy policy
-        </a>
+        </Link>
         .
       </p>
     </form>

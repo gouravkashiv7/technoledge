@@ -25,7 +25,9 @@ The navbar and footer are now in the shared layout. Add new pages to `site.pages
 
 ## Phase 3: supporting content
 
-IT service pages, gallery, government registrations, careers, blog, legal pages.
+IT service pages, gallery, government registrations, careers, blog.
+
+Done: `/privacy`, `/terms` and `/refund-policy`. The old `/privacy.html` and `/termsofuse.html` addresses redirect to them.
 
 ## Phase 4: forms (built, needs email settings)
 
@@ -41,7 +43,7 @@ Redirect old addresses such as `/COE.html`, test, then move the domain.
 - **Form email settings:** add `SMTP_USER`, `SMTP_PASS` and `CONTACT_FORM_TO` in the hosting dashboard, then send a real test message before launch.
 - **Hosting:** the new site needs hosting that runs Node.js. Confirm where it will run before phase 5.
 - **CV uploads:** job applicants send a link for now. File uploads can come with the careers page in phase 3.
-- **Legal links:** the footer points to the current live site. Migrate those pages before moving the domain, or the links will break.
+- **Legal review:** the privacy policy and terms are new, because the live versions name a different company, cite US law and describe accounts and payments this site doesn't have. The refund policy keeps the live rules in simpler words. A lawyer should review all three before launch, including the governing law, data retention and grievance contact details that Indian law may require.
 - **Marketing copy to confirm:** the hiring section's AI matching and psychometric profiling, and the staff section's shared-success pay model.
 - **Phase 2 details to confirm as current:** the team list and roles, Workux facility figures, Workeva's free training with food and lodging, and no fee for employers.
 
