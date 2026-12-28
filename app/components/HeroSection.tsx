@@ -5,6 +5,7 @@ import { LogoMark } from "./Logo";
 import { Magnetic } from "./MotionWrappers";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { site } from "@/lib/site";
 
 const containerVariants = {
   hidden: {},
@@ -100,29 +101,39 @@ export default function HeroSection() {
           <motion.div variants={itemVariants} className="flex flex-wrap gap-4">
             <motion.div whileTap={{ scale: 0.95 }}>
               <Button
+                asChild
                 size="lg"
                 className="rounded-full h-14 px-8 bg-accent hover:bg-accent-dark text-text-inverse font-bold shadow-glow group border-none"
               >
-                Explore Offerings
-                <motion.span
-                  className="ml-2 material-icons-round"
-                  animate={{ x: [0, 5, 0] }}
-                  transition={{ repeat: Infinity, duration: 1.5 }}
-                >
-                  arrow_forward
-                </motion.span>
+                <a href="#services">
+                  Explore Offerings
+                  <motion.span
+                    className="ml-2 material-icons-round"
+                    animate={{ x: [0, 5, 0] }}
+                    transition={{ repeat: Infinity, duration: 1.5 }}
+                  >
+                    arrow_forward
+                  </motion.span>
+                </a>
               </Button>
             </motion.div>
             <motion.div whileTap={{ scale: 0.95 }}>
               <Button
+                asChild
                 size="lg"
                 variant="outline"
                 className="rounded-full h-14 px-8 glass-card border-white/10 text-text-primary font-bold hover:bg-surface-alt group"
               >
-                <span className="mr-2 material-icons-round text-accent group-hover:scale-120 transition-transform">
-                  play_circle
-                </span>
-                Watch Demo
+                <a
+                  href={site.social.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="mr-2 material-icons-round text-accent group-hover:scale-120 transition-transform">
+                    play_circle
+                  </span>
+                  Watch Videos
+                </a>
               </Button>
             </motion.div>
           </motion.div>
@@ -181,8 +192,8 @@ export default function HeroSection() {
                 </span>
               </div>
               <div>
-                <p className="text-xs text-text-muted">Students</p>
-                <p className="font-bold text-text-primary">12k+</p>
+                <p className="text-xs text-text-muted">Candidates trained</p>
+                <p className="font-bold text-text-primary">10,800+</p>
               </div>
             </div>
           </motion.div>
@@ -196,12 +207,12 @@ export default function HeroSection() {
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center">
                 <span className="material-icons-round text-purple-500">
-                  rocket_launch
+                  handshake
                 </span>
               </div>
               <div>
-                <p className="text-xs text-text-muted">Projects</p>
-                <p className="font-bold text-text-primary">450+</p>
+                <p className="text-xs text-text-muted">Industry partners</p>
+                <p className="font-bold text-text-primary">200+</p>
               </div>
             </div>
           </motion.div>

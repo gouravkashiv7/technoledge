@@ -1,15 +1,11 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://technoledge.in";
-
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    // Add more routes if you ever add nested pages
-  ];
+  return site.pages.map(({ href }) => ({
+    url: new URL(href, site.url).toString(),
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: href === "/" ? 1 : 0.8,
+  }));
 }

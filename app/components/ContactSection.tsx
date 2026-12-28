@@ -6,10 +6,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
+import { site } from "@/lib/site";
 
 export default function ContactSection() {
   return (
-    <section className="py-24 relative overflow-hidden bg-primary">
+    <section className="py-24 relative overflow-hidden bg-primary" id="contact">
       <div className="absolute top-0 right-0 w-96 h-96 bg-accent/20 rounded-full blur-[100px]"></div>
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent-dark/20 rounded-full blur-[100px]"></div>
       <div className="container mx-auto px-4 relative z-10 flex flex-col md:flex-row gap-12 items-center">
@@ -24,22 +25,27 @@ export default function ContactSection() {
           </p>
           <div className="space-y-4">
             {[
-              { icon: "email", text: "contact@technoledge.in" },
-              { icon: "phone", text: "+91 98765 43210" },
-              { icon: "location_on", text: "Noida, Uttar Pradesh, India" },
+              { icon: "email", text: site.email, href: `mailto:${site.email}` },
+              { icon: "phone", text: site.phone.label, href: site.phone.href },
+              {
+                icon: "location_on",
+                text: site.address,
+                href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`,
+              },
             ].map((item, i) => (
               <FadeIn key={item.icon} delay={i * 0.15}>
-                <motion.div
+                <motion.a
+                  href={item.href}
                   whileHover={{ x: 5 }}
                   className="flex items-center gap-4 group cursor-pointer"
                 >
-                  <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-text-inverse transition-all duration-300">
+                  <div className="w-12 h-12 shrink-0 rounded-full bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-text-inverse transition-all duration-300">
                     <span className="material-icons-round">{item.icon}</span>
                   </div>
                   <span className="text-text-secondary group-hover:text-accent transition-colors duration-300">
                     {item.text}
                   </span>
-                </motion.div>
+                </motion.a>
               </FadeIn>
             ))}
           </div>

@@ -1,9 +1,6 @@
 "use client";
 
-import { SlideIn, FadeIn, ScaleIn } from "./MotionWrappers";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { motion } from "framer-motion";
+import { SlideIn, ScaleIn } from "./MotionWrappers";
 
 export default function StaffBenefits() {
   return (
@@ -49,25 +46,6 @@ export default function StaffBenefits() {
               </div>
             </ScaleIn>
           </div>
-
-          <FadeIn delay={0.4} className="mt-8 flex gap-8">
-            <Card className="text-center p-6 bg-surface/30 backdrop-blur-md border-white/10 rounded-2xl hover:border-accent-dark/50 transition-colors">
-              <h4 className="text-3xl font-display font-bold text-accent-dark">
-                +45%
-              </h4>
-              <p className="text-xs text-text-muted font-bold tracking-widest uppercase mt-1">
-                Avg. Increment
-              </p>
-            </Card>
-            <Card className="text-center p-6 bg-surface/30 backdrop-blur-md border-white/10 rounded-2xl hover:border-accent-dark/50 transition-colors">
-              <h4 className="text-3xl font-display font-bold text-accent-dark">
-                100%
-              </h4>
-              <p className="text-xs text-text-muted font-bold tracking-widest uppercase mt-1">
-                Medical Cover
-              </p>
-            </Card>
-          </FadeIn>
         </SlideIn>
       </div>
     </section>

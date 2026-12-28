@@ -3,6 +3,7 @@
 import { ScaleIn } from "./MotionWrappers";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
+import { site } from "@/lib/site";
 
 export default function FraudAlert() {
   return (
@@ -29,17 +30,22 @@ export default function FraudAlert() {
                 </p>
               </div>
               <Button
+                asChild
                 variant="outline"
                 className="px-6 py-2 border-white/10 hover:bg-red-500/10 hover:text-red-500 dark:hover:bg-red-500/10 rounded-xl text-sm font-bold transition-all duration-300 whitespace-nowrap group"
               >
-                Verify Source
-                <motion.span
-                  className="ml-2 material-icons-round text-sm"
-                  animate={{ rotate: [0, 15, -15, 0] }}
-                  transition={{ repeat: Infinity, duration: 2 }}
+                <a
+                  href={`mailto:${site.email}?subject=Verify%20a%20Technoledge%20communication`}
                 >
-                  verified_user
-                </motion.span>
+                  Verify Source
+                  <motion.span
+                    className="ml-2 material-icons-round text-sm"
+                    animate={{ rotate: [0, 15, -15, 0] }}
+                    transition={{ repeat: Infinity, duration: 2 }}
+                  >
+                    verified_user
+                  </motion.span>
+                </a>
               </Button>
             </div>
           </div>

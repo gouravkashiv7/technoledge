@@ -1,15 +1,21 @@
 "use client";
 
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { site } from "@/lib/site";
 import Logo from "./Logo";
 import ThemeSwitcher from "./ThemeSwitcher";
-import { Button } from "@/components/ui/button";
+
+const MotionLink = motion.create(Link);
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const navLinks = ["Home", "Solutions", "Careers", "Labs"];
+  const pathname = usePathname();
+  const navLinks = site.pages.filter((page) => page.href !== "/contact");
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -28,7 +34,8 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20 items-center">
           {/* Logo */}
-          <motion.div
+          <MotionLink
+            href="/"
             className="shrink-0"
             whileHover={{ scale: 1.03 }}
             transition={{ type: "spring", stiffness: 400 }}
@@ -39,39 +46,42 @@ export default function Navbar() {
               markClassName="h-11 sm:h-14"
               wordmarkClassName="h-5 sm:h-7"
             />
-          </motion.div>
+          </MotionLink>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex space-x-8 items-center">
+          <div className="hidden xl:flex space-x-6 items-center">
             {navLinks.map((item, i) => (
-              <motion.a
-                key={item}
+              <MotionLink
+                key={item.label}
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 + i * 0.1 }}
                 whileHover={{ y: -2, color: "var(--accent)" }}
-                className="text-slate-600 dark:text-slate-300 font-medium transition"
-                href={`#${item.toLowerCase()}`}
+                className="text-slate-600 dark:text-slate-300 aria-[current=page]:text-accent! font-medium transition"
+                href={item.href}
+                aria-current={pathname === item.href ? "page" : undefined}
               >
-                {item}
-              </motion.a>
+                {item.label}
+              </MotionLink>
             ))}
             <Button
+              asChild
               size="lg"
               className="rounded-full bg-accent hover:bg-accent-dark text-text-inverse font-bold shadow-glow border-none group px-8"
             >
-              Get Started
+              <Link href="/contact">Get Started</Link>
             </Button>
             <ThemeSwitcher />
           </div>
 
           {/* Mobile: theme switcher + hamburger */}
-          <div className="flex md:hidden items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex xl:hidden items-center gap-2 sm:gap-3 shrink-0">
             <ThemeSwitcher />
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               className="w-10 h-10 flex flex-col items-center justify-center gap-1.5 rounded-lg bg-surface-alt transition-colors"
               aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
             >
               <motion.span
                 animate={
@@ -108,27 +118,31 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
-            className="md:hidden overflow-hidden bg-white/95 dark:bg-surface-alt/95 backdrop-blur-xl border-t border-white/10"
+            className="xl:hidden overflow-hidden bg-white/95 dark:bg-surface-alt/95 backdrop-blur-xl border-t border-white/10"
           >
             <div className="px-6 py-6 space-y-4">
               {navLinks.map((item, i) => (
-                <motion.a
-                  key={item}
+                <MotionLink
+                  key={item.label}
                   initial={{ x: -20, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ delay: i * 0.08 }}
-                  className="block text-lg font-medium text-slate-700 dark:text-slate-200 hover:text-accent transition-colors py-2 border-b border-slate-100 dark:border-white/10"
-                  href={`#${item.toLowerCase()}`}
+                  className="block text-lg font-medium text-slate-700 dark:text-slate-200 aria-[current=page]:text-accent! hover:text-accent transition-colors py-2 border-b border-slate-100 dark:border-white/10"
+                  href={item.href}
+                  aria-current={pathname === item.href ? "page" : undefined}
                   onClick={() => setMobileOpen(false)}
                 >
-                  {item}
-                </motion.a>
+                  {item.label}
+                </MotionLink>
               ))}
               <Button
+                asChild
                 size="lg"
                 className="w-full h-14 bg-accent hover:bg-accent-dark text-text-inverse font-bold rounded-full shadow-glow"
               >
-                Get Started
+                <Link href="/contact" onClick={() => setMobileOpen(false)}>
+                  Get Started
+                </Link>
               </Button>
             </div>
           </motion.div>

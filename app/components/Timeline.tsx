@@ -8,24 +8,38 @@ import { motion } from "framer-motion";
 export default function Timeline() {
   const events = [
     {
-      year: "2018",
+      year: "2010",
       title: "Inception",
       description:
-        "Technoledge founded with a vision to bridge the academia-industry gap.",
+        "Technoledge begins its mission to bridge the gap between academia and industry.",
       side: "left",
     },
     {
-      year: "2020",
-      title: "Expansion Phase",
+      year: "2015",
+      title: "Company Registration",
       description:
-        "Launched 50+ Smart Labs across India, partnering with top institutions.",
+        "Moved out of incubation and registered as a company to serve academic institutions.",
       side: "right",
     },
     {
-      year: "2024",
-      title: "Global Excellence",
+      year: "2017",
+      title: "Design & Analysis",
       description:
-        "Recognized as the leader in multi-disciplinary research infrastructure.",
+        "Added design and analysis services for industrial projects.",
+      side: "left",
+    },
+    {
+      year: "2019",
+      title: "Centre of Excellence",
+      description:
+        "Launched the Centre of Excellence programme for educational institutions.",
+      side: "right",
+    },
+    {
+      year: "2021",
+      title: "Growing Across India",
+      description:
+        "Expanded to 24+ Centres of Excellence for project-based learning and research.",
       side: "left",
     },
   ];
@@ -35,7 +49,7 @@ export default function Timeline() {
       <div className="relative space-y-12 before:absolute before:inset-y-0 before:left-4 md:before:left-1/2 before:w-0.5 before:bg-linear-to-b before:from-transparent before:via-accent before:to-transparent before:-translate-x-1/2">
         <StaggerContainer stagger={0.3} className="relative">
           {events.map((event, idx) => (
-            <StaggerItem key={event.year} className="relative">
+            <StaggerItem key={event.year} className="relative mt-14 md:mt-0">
               <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-0">
                 {/* Event Content */}
                 <div

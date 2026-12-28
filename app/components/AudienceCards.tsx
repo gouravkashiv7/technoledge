@@ -1,15 +1,17 @@
 "use client";
 
-import { FadeIn, StaggerContainer, StaggerItem } from "./MotionWrappers";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
+import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { FadeIn, StaggerContainer, StaggerItem } from "./MotionWrappers";
 
 export default function AudienceCards() {
   const audiences = [
     {
       icon: "account_balance",
       title: "Institutes",
+      href: "/centre-of-excellence",
       description:
         "Upgrade infrastructure and curriculum to meet modern industry standards.",
       borderColor: "bg-accent-light",
@@ -19,6 +21,7 @@ export default function AudienceCards() {
     {
       icon: "school",
       title: "Students",
+      href: "/courses",
       description:
         "Gain practical skills, mentorship, and direct placement opportunities.",
       borderColor: "bg-accent",
@@ -28,6 +31,7 @@ export default function AudienceCards() {
     {
       icon: "apartment",
       title: "Corporates",
+      href: "/workeva",
       description:
         "Access job-ready talent and collaborate on research and development.",
       borderColor: "bg-accent-dark",
@@ -87,10 +91,16 @@ export default function AudienceCards() {
                     </p>
                     <div className="mt-8">
                       <Badge
+                        asChild
                         variant="outline"
                         className="border-accent/20 text-accent font-bold text-[10px] tracking-widest uppercase py-1 px-3"
                       >
-                        View More
+                        <Link
+                          href={a.href}
+                          aria-label={`View more for ${a.title}`}
+                        >
+                          View More
+                        </Link>
                       </Badge>
                     </div>
                   </CardContent>

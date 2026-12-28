@@ -6,33 +6,32 @@ import { motion } from "framer-motion";
 
 export default function TrustedPartners() {
   const partners = [
-    "Google",
-    "Microsoft",
-    "Amazon",
-    "Intel",
-    "Cisco",
-    "IBM",
-    "Adobe",
-    "Oracle",
-    "Salesforce",
-    "Dell",
-    "Google",
-    "Microsoft",
+    "Denso Ten Minda",
+    "JBM",
+    "FuGenX Technologies",
+    "Mobulous Technologies",
+    "Hexagon Manufacturing Intelligence",
+    "Storemaven",
+    "Orpins",
+    "GreenSwapp",
+    "Tech Mahindra",
+    "Capgemini",
+    "Ambuja Cements",
   ];
 
   return (
     <section className="py-16 bg-surface-alt">
       <FadeIn className="container mx-auto px-4 mb-8 text-center">
         <p className="text-sm font-bold text-text-muted uppercase tracking-widest">
-          Trusted By Leaders
+          Organisations We&apos;ve Worked With
         </p>
       </FadeIn>
       <FadeIn>
         <div className="relative w-full overflow-hidden mask-linear-fade">
           <motion.div
-            animate={{ x: [0, -1000] }}
+            animate={{ x: ["0%", "-50%"] }}
             transition={{ ease: "linear", duration: 30, repeat: Infinity }}
-            className="flex space-x-12 w-max items-center opacity-70 grayscale hover:grayscale-0 transition-all duration-500"
+            className="flex *:mr-12 w-max items-center opacity-70 grayscale hover:grayscale-0 transition-all duration-500"
           >
             {[...partners, ...partners].map((name, i) => (
               <Badge

@@ -6,9 +6,9 @@ import { motion } from "framer-motion";
 
 export default function LivePlacements() {
   const placements = [
-    { salary: "₹ 12 LPA", name: "Rohan K.", company: "Google" },
-    { salary: "₹ 8 LPA", name: "Priya S.", company: "Accenture" },
-    { salary: "₹ 18 LPA", name: "Amit V.", company: "Amazon" },
+    { year: "2022", name: "Campus drive", place: "RIT, Berhampur" },
+    { year: "2018", name: "Placement drive", place: "KIPM, Gorakhpur" },
+    { year: "2018", name: "Rozgaar Mela", place: "Patna, Bihar" },
   ];
 
   return (
@@ -16,12 +16,13 @@ export default function LivePlacements() {
       <div className="container mx-auto px-4 flex flex-col md:flex-row items-center gap-8">
         <SlideIn from="left" className="md:w-1/4">
           <h3 className="text-2xl font-bold text-text-primary flex items-center gap-2">
-            <span className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></span>
-            Live Placements
+            Placement Drives
           </h3>
-          <p className="text-sm text-text-muted">Real-time hiring updates</p>
+          <p className="text-sm text-text-muted">
+            Campus and public hiring events
+          </p>
         </SlideIn>
-        <FadeIn className="md:w-3/4 h-16 relative overflow-hidden mask-linear-fade">
+        <FadeIn className="w-full md:w-3/4 h-16 relative overflow-hidden mask-linear-fade">
           <motion.div
             animate={{ y: [0, -80, -160, 0] }}
             transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
@@ -30,16 +31,16 @@ export default function LivePlacements() {
             {[...placements, ...placements].map((p, i) => (
               <div
                 key={`${p.name}-${i}`}
-                className="flex items-center gap-4 bg-surface/40 backdrop-blur-sm p-3 rounded-xl border border-white/5 mx-2"
+                className="h-16 flex items-center gap-2 sm:gap-4 text-sm sm:text-base whitespace-nowrap bg-surface/40 backdrop-blur-sm p-3 rounded-xl border border-white/5 mx-2"
               >
                 <Badge className="bg-accent text-text-inverse border-none font-bold">
-                  {p.salary}
+                  {p.year}
                 </Badge>
                 <span className="text-text-primary font-medium">{p.name}</span>
                 <span className="text-text-muted text-sm hidden sm:inline">
-                  placed at
+                  at
                 </span>
-                <span className="font-bold text-accent">{p.company}</span>
+                <span className="font-bold text-accent">{p.place}</span>
               </div>
             ))}
           </motion.div>
