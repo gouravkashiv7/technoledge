@@ -13,13 +13,15 @@
 
 ## Protect company email
 
-The old site links to webmail on the same domain (`technoledgeindia.com:2096`). Company email such as `info@` may depend on the current hosting account.
+DNS on 28 December 2026: the domain uses Google Workspace for email, but the first mail record (`MX`, priority 0) still points to `technoledgeindia.com` itself, which is the old web host. Google's records come after it. Mail from outside may therefore arrive in the old host's webmail (`technoledgeindia.com:2096`) and not in Gmail.
 
-- [ ] Find out where company email is hosted
-- [ ] Change only the website records (`A`, `AAAA` or `CNAME` for `www` and the bare domain)
-- [ ] Leave the `MX`, SPF, DKIM and DMARC records as they are
-- [ ] If the `MX` record points to `technoledgeindia.com` itself, point it to the mail server's own name first, or email will stop when the website moves
-- [ ] Do not cancel the old hosting until email works without it
+- [ ] Send a message from an outside address and see whether it arrives in Gmail or in the old webmail
+- [ ] Check that every address in use, such as `info@`, `hr@` and `online@`, exists in Google Workspace
+- [ ] Copy anything needed from the old webmail
+- [ ] Remove the priority 0 `MX` record for `technoledgeindia.com`, and keep the five Google ones. Do this before the website moves
+- [ ] Send another outside message to confirm that Gmail receives it
+- [ ] For the website move, change only the `A` record for the bare domain and the `CNAME` for `www`
+- [ ] Keep the old hosting account until DNS has moved elsewhere: its name servers (`webhostbox.net`) answer for the whole domain, email included
 
 ## Moving the domain
 
