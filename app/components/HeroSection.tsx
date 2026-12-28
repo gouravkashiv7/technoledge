@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { LogoMark } from "./Logo";
 import { Magnetic } from "./MotionWrappers";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -153,11 +154,14 @@ export default function HeroSection() {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 1, type: "spring", stiffness: 200 }}
-                className="w-40 h-40 rounded-full bg-linear-to-br from-accent to-accent-dark shadow-accent-lg flex items-center justify-center"
+                className="perspective-1000"
               >
-                <span className="material-icons-round text-6xl text-white animate-pulse">
-                  science
-                </span>
+                <LogoMark
+                  priority
+                  alt="Technoledge emblem"
+                  sizes="(min-width: 768px) 190px, 110px"
+                  className="h-32 md:h-56 drop-shadow-2xl motion-safe:animate-logo-sway"
+                />
               </motion.div>
               <div className="absolute top-10 left-10 w-20 h-10 bg-white/30 rounded-full blur-xl transform -rotate-45"></div>
             </div>

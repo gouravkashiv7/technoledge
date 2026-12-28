@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Logo from "./Logo";
 import { FadeIn } from "./MotionWrappers";
 
 export default function Footer() {
@@ -10,9 +11,11 @@ export default function Footer() {
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="mb-4 md:mb-0">
-              <span className="font-display font-bold text-2xl text-text-primary">
-                Technoledge
-              </span>
+              <Logo
+                className="gap-3 justify-center md:justify-start"
+                markClassName="h-16"
+                wordmarkClassName="h-7"
+              />
               <p className="text-text-muted text-sm mt-3 opacity-70">
                 &copy; {new Date().getFullYear()} Technoledge India. All rights
                 reserved. Lead with Excellence.

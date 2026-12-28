@@ -27,6 +27,7 @@
   --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-network-pulse: networkPulse 3s infinite;
   --animate-draw-line: drawLine 2s ease-out forwards;
+  --animate-logo-sway: logoSway 7s ease-in-out infinite;
 
   @keyframes float {
     0%,
@@ -35,6 +36,15 @@
     }
     50% {
       transform: translateY(-20px);
+    }
+  }
+  @keyframes logoSway {
+    0%,
+    100% {
+      transform: rotateY(-22deg);
+    }
+    50% {
+      transform: rotateY(22deg);
     }
   }
   @keyframes networkPulse {

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
+import Logo from "./Logo";
 import ThemeSwitcher from "./ThemeSwitcher";
 import { Button } from "@/components/ui/button";
 
@@ -28,16 +29,16 @@ export default function Navbar() {
         <div className="flex justify-between h-20 items-center">
           {/* Logo */}
           <motion.div
-            className="shrink-0 flex items-center gap-1.5 sm:gap-2"
+            className="shrink-0"
             whileHover={{ scale: 1.03 }}
             transition={{ type: "spring", stiffness: 400 }}
           >
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-linear-to-br from-accent to-accent-dark flex items-center justify-center shadow-glow">
-              <span className="text-white font-bold text-lg sm:text-xl">T</span>
-            </div>
-            <span className="font-display font-bold text-lg sm:text-2xl tracking-tight text-text-primary">
-              Technoledge
-            </span>
+            <Logo
+              priority
+              className="gap-2 sm:gap-3"
+              markClassName="h-11 sm:h-14"
+              wordmarkClassName="h-5 sm:h-7"
+            />
           </motion.div>
 
           {/* Desktop nav */}

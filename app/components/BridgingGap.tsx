@@ -1,9 +1,10 @@
 "use client";
 
-import { FadeIn, SlideIn, ScaleIn } from "./MotionWrappers";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { LogoMark } from "./Logo";
+import { FadeIn, ScaleIn, SlideIn } from "./MotionWrappers";
 
 export default function BridgingGap() {
   return (
@@ -27,7 +28,7 @@ export default function BridgingGap() {
             </div>
           </SlideIn>
 
-          <ScaleIn className="flex-1 w-full md:w-auto h-16 md:h-2 flex items-center justify-center relative min-w-12.5">
+          <ScaleIn className="md:flex-1 w-full md:w-auto h-32 md:h-2 flex items-center justify-center relative min-w-12.5">
             <div className="w-full h-1 md:h-2 bg-accent/20 rounded-full relative overflow-hidden">
               <motion.div
                 animate={{ x: ["-100%", "100%"] }}
@@ -36,9 +37,16 @@ export default function BridgingGap() {
               />
             </div>
             <div className="absolute inset-0 flex items-center justify-center">
-              <Badge className="bg-accent text-text-inverse border-none px-4 py-1.5 shadow-glow animate-pulse text-[10px] tracking-widest uppercase">
-                The Bridge
-              </Badge>
+              <div className="relative">
+                <LogoMark
+                  alt="Technoledge"
+                  sizes="80px"
+                  className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 h-14 md:h-24 drop-shadow-lg"
+                />
+                <Badge className="bg-accent text-text-inverse border-none px-4 py-1.5 shadow-glow animate-pulse text-[10px] tracking-widest uppercase">
+                  The Bridge
+                </Badge>
+              </div>
             </div>
           </ScaleIn>
 
