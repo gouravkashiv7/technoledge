@@ -1,37 +1,20 @@
 "use client";
 
-import { type MouseEvent, useRef, useState } from "react";
-import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
-import ThemeSwitcher from "./ThemeSwitcher";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { site } from "@/lib/site";
+import ThemeSwitcher from "./ThemeSwitcher";
+
+const MotionLink = motion.create(Link);
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const navLinks = [
-    { label: "Home", href: "#home" },
-    { label: "Solutions", href: "#services" },
-    { label: "Careers", href: "#hiring" },
-    { label: "Labs", href: "#labs" },
-  ];
-
-  // Closing the drawer cancels the browser's smooth scroll to an anchor,
-  // so scroll only after the exit animation has finished.
-  const pendingHash = useRef<string | null>(null);
-
-  const followDrawerLink = (event: MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault();
-    pendingHash.current = event.currentTarget.hash;
-    setMobileOpen(false);
-  };
-
-  const scrollToPendingHash = () => {
-    const hash = pendingHash.current;
-    if (!hash) return;
-    pendingHash.current = null;
-    window.history.pushState(null, "", hash);
-    document.querySelector(hash)?.scrollIntoView();
-  };
+  const pathname = usePathname();
+  const navLinks = site.pages.filter((page) => page.href !== "/contact");
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -50,7 +33,8 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20 items-center">
           {/* Logo */}
-          <motion.div
+          <MotionLink
+            href="/"
             className="shrink-0 flex items-center gap-1.5 sm:gap-2"
             whileHover={{ scale: 1.03 }}
             transition={{ type: "spring", stiffness: 400 }}
@@ -61,40 +45,42 @@ export default function Navbar() {
             <span className="font-display font-bold text-lg sm:text-2xl tracking-tight text-text-primary">
               Technoledge
             </span>
-          </motion.div>
+          </MotionLink>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex space-x-8 items-center">
+          <div className="hidden xl:flex space-x-6 items-center">
             {navLinks.map((item, i) => (
-              <motion.a
+              <MotionLink
                 key={item.label}
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 + i * 0.1 }}
                 whileHover={{ y: -2, color: "var(--accent)" }}
-                className="text-slate-600 dark:text-slate-300 font-medium transition"
+                className="text-slate-600 dark:text-slate-300 aria-[current=page]:text-accent! font-medium transition"
                 href={item.href}
+                aria-current={pathname === item.href ? "page" : undefined}
               >
                 {item.label}
-              </motion.a>
+              </MotionLink>
             ))}
             <Button
               asChild
               size="lg"
               className="rounded-full bg-accent hover:bg-accent-dark text-text-inverse font-bold shadow-glow border-none group px-8"
             >
-              <a href="#contact">Get Started</a>
+              <Link href="/contact">Get Started</Link>
             </Button>
             <ThemeSwitcher />
           </div>
 
           {/* Mobile: theme switcher + hamburger */}
-          <div className="flex md:hidden items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex xl:hidden items-center gap-2 sm:gap-3 shrink-0">
             <ThemeSwitcher />
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               className="w-10 h-10 flex flex-col items-center justify-center gap-1.5 rounded-lg bg-surface-alt transition-colors"
               aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
             >
               <motion.span
                 animate={
@@ -124,37 +110,38 @@ export default function Navbar() {
       />
 
       {/* Mobile drawer */}
-      <AnimatePresence onExitComplete={scrollToPendingHash}>
+      <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
-            className="md:hidden overflow-hidden bg-white/95 dark:bg-surface-alt/95 backdrop-blur-xl border-t border-white/10"
+            className="xl:hidden overflow-hidden bg-white/95 dark:bg-surface-alt/95 backdrop-blur-xl border-t border-white/10"
           >
             <div className="px-6 py-6 space-y-4">
               {navLinks.map((item, i) => (
-                <motion.a
+                <MotionLink
                   key={item.label}
                   initial={{ x: -20, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ delay: i * 0.08 }}
-                  className="block text-lg font-medium text-slate-700 dark:text-slate-200 hover:text-accent transition-colors py-2 border-b border-slate-100 dark:border-white/10"
+                  className="block text-lg font-medium text-slate-700 dark:text-slate-200 aria-[current=page]:text-accent! hover:text-accent transition-colors py-2 border-b border-slate-100 dark:border-white/10"
                   href={item.href}
-                  onClick={followDrawerLink}
+                  aria-current={pathname === item.href ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
                 >
                   {item.label}
-                </motion.a>
+                </MotionLink>
               ))}
               <Button
                 asChild
                 size="lg"
                 className="w-full h-14 bg-accent hover:bg-accent-dark text-text-inverse font-bold rounded-full shadow-glow"
               >
-                <a href="#contact" onClick={followDrawerLink}>
+                <Link href="/contact" onClick={() => setMobileOpen(false)}>
                   Get Started
-                </a>
+                </Link>
               </Button>
             </div>
           </motion.div>

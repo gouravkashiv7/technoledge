@@ -1,6 +1,6 @@
 # Site comparison
 
-Compared on 28 December 2026: https://www.technoledgeindia.com and this repo before phase 1.
+Compared on 28 December 2026: https://www.technoledgeindia.com and this repo before any integration work.
 This covers text and code, not visual design. The service and legal pages were only skimmed.
 
 | | Live site | This repo |

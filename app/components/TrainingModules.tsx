@@ -20,7 +20,7 @@ export default function TrainingModules() {
       description: "Emotional intelligence and agile management.",
     },
     {
-      icon: "strategy",
+      icon: "trending_up",
       gradient: "from-orange-500 to-red-500",
       title: "Executive Strategy",
       description: "Digital transformation workshops for C-Suite.",

@@ -10,9 +10,18 @@ Keep this repo's design and move the live site's content into it.
 - Invented placements and events replaced with events from the live gallery
 - Unsupported staff and lab figures removed
 
-## Phase 2: main pages
+## Phase 2: main pages (done)
 
-About and Team, Centre of Excellence, Courses, Workeva, Workux, Contact.
+| Page | Source on the live site |
+|---|---|
+| `/about` | `aboutmain.html`, `infinite-team.html` |
+| `/centre-of-excellence` | `COE.html` |
+| `/courses` | `PBL.html`, `more-courses.html` |
+| `/workeva` | `Workeva.html` |
+| `/workux` | `workux.html` |
+| `/contact` | `contact page.html` |
+
+The navbar and footer are now in the shared layout. Add new pages to `site.pages` in `lib/site.ts` to put them in the menu, footer and sitemap. The course list is in `lib/courses.ts`.
 
 ## Phase 3: supporting content
 
@@ -32,3 +41,10 @@ Redirect old addresses such as `/COE.html`, test, then move the domain.
 - **Contact form:** it still sends nothing until phase 4. Do not launch before then.
 - **Legal links:** the footer points to the current live site. Migrate those pages before moving the domain, or the links will break.
 - **Marketing copy to confirm:** the hiring section's AI matching and psychometric profiling, and the staff section's shared-success pay model.
+- **Phase 2 details to confirm as current:** the team list and roles, Workux facility figures, Workeva's free training with food and lodging, and no fee for employers.
+
+## Claims left out on purpose
+
+- "100% employment guarantee" (PBL and COE pages): a guarantee needs evidence and terms.
+- 40K candidates placed, 85K projects and 100K students trained: these don't fit the homepage's 10,800+ candidates trained.
+- "3,583 happy users", course star ratings and the 37% sales increase: no source given.

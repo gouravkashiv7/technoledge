@@ -2,14 +2,29 @@
 
 import { motion } from "framer-motion";
 import { Instagram, Youtube } from "lucide-react";
-import { FadeIn } from "./MotionWrappers";
+import Link from "next/link";
 import { site } from "@/lib/site";
+import { FadeIn } from "./MotionWrappers";
 
 export default function Footer() {
   return (
     <FadeIn>
       <footer className="bg-surface-alt text-text-muted py-12 border-t border-slate-200 dark:border-white/10">
         <div className="container mx-auto px-4">
+          <nav
+            aria-label="Footer"
+            className="flex flex-wrap justify-center gap-x-6 gap-y-3 pb-8 mb-8 border-b border-slate-200 dark:border-white/10"
+          >
+            {site.pages.map((page) => (
+              <Link
+                key={page.href}
+                href={page.href}
+                className="transition hover:text-accent"
+              >
+                {page.label}
+              </Link>
+            ))}
+          </nav>
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="mb-4 md:mb-0">
               <span className="font-display font-bold text-2xl text-text-primary">
@@ -24,7 +39,7 @@ export default function Footer() {
               {[
                 { label: "Privacy Policy", href: site.legal.privacy },
                 { label: "Terms of Service", href: site.legal.terms },
-                { label: "Support", href: "#contact" },
+                { label: "Support", href: "/contact" },
               ].map((link) => (
                 <motion.a
                   key={link.label}

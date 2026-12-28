@@ -19,6 +19,7 @@ This repository is public, so the form inbox address is not written here. Set it
 |---|---|---|
 | Phone | +91 70652 22752 | Home, Contact |
 | Email | info@technoledgeindia.com | Home, Contact |
+| HR and trainer email | hr@technoledgeindia.com | PBL |
 | Address | Incubation Cell, Plot No. 4, Surajpur-Kasna Road, Institutional Area, Knowledge Park I, Greater Noida, Uttar Pradesh 201310 | Home, Contact |
 | Candidates trained | 10,800+ | Home |
 | Academic associations | 72+ | Home |

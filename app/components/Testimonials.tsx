@@ -10,31 +10,31 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
 
-export default function Testimonials() {
-  const testimonials = [
-    {
-      name: "Dr. Rohit Garg",
-      initials: "RG",
-      role: "Director, MIT Moradabad",
-      quote:
-        "I was impressed with the knowledge of the faculty and staff at Technoledge. COE has helped us to improve the standard of education here at MIT.",
-    },
-    {
-      name: "Dr. Sunil Kota",
-      initials: "SK",
-      role: "Chairman, RIT Berhampur",
-      quote:
-        "I was thoroughly impressed with the amount of activities and educational resources that are available with COE. The approach they take with each student to ensure their success is unparalleled.",
-    },
-    {
-      name: "Priyanka Choudhary",
-      initials: "PC",
-      role: "Capgemini",
-      quote:
-        "We have worked with Technoledge team for a number of years sourcing candidates with coding skills and have an excellent working relationship.",
-    },
-  ];
+const featured = [
+  {
+    name: "Dr. Rohit Garg",
+    initials: "RG",
+    role: "Director, MIT Moradabad",
+    quote:
+      "I was impressed with the knowledge of the faculty and staff at Technoledge. COE has helped us to improve the standard of education here at MIT.",
+  },
+  {
+    name: "Dr. Sunil Kota",
+    initials: "SK",
+    role: "Chairman, RIT Berhampur",
+    quote:
+      "I was thoroughly impressed with the amount of activities and educational resources that are available with COE. The approach they take with each student to ensure their success is unparalleled.",
+  },
+  {
+    name: "Priyanka Choudhary",
+    initials: "PC",
+    role: "Capgemini",
+    quote:
+      "We have worked with Technoledge team for a number of years sourcing candidates with coding skills and have an excellent working relationship.",
+  },
+];
 
+export default function Testimonials({ items = featured }) {
   return (
     <section className="py-24 bg-primary relative overflow-hidden">
       <div className="absolute inset-0 bg-linear-to-r from-accent/5 to-transparent"></div>
@@ -48,7 +48,7 @@ export default function Testimonials() {
           stagger={0.2}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12"
         >
-          {testimonials.map((t) => (
+          {items.map((t) => (
             <StaggerItem key={t.name}>
               <motion.div
                 whileHover={{ y: -10 }}

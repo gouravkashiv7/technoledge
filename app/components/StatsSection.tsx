@@ -8,14 +8,14 @@ import {
 } from "./MotionWrappers";
 import { motion } from "framer-motion";
 
-export default function StatsSection() {
-  const stats = [
-    { value: 200, suffix: "+", label: "Industry Partners" },
-    { value: 72, suffix: "+", label: "Academic Associations" },
-    { value: 24, suffix: "+", label: "Centres of Excellence" },
-    { value: 10800, suffix: "+", label: "Candidates Trained" },
-  ];
+const companyStats = [
+  { value: 200, suffix: "+", label: "Industry Partners" },
+  { value: 72, suffix: "+", label: "Academic Associations" },
+  { value: 24, suffix: "+", label: "Centres of Excellence" },
+  { value: 10800, suffix: "+", label: "Candidates Trained" },
+];
 
+export default function StatsSection({ stats = companyStats }) {
   return (
     <section className="py-20 bg-primary relative overflow-hidden">
       <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>

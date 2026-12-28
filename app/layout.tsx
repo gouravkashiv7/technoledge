@@ -1,6 +1,8 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { Outfit, Space_Grotesk } from "next/font/google";
 import { site } from "@/lib/site";
+import Footer from "./components/Footer";
+import Navbar from "./components/Navbar";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -17,7 +19,10 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Technoledge - Leading Multi-disciplinary Research & Excellence",
+  title: {
+    default: "Technoledge - Leading Multi-disciplinary Research & Excellence",
+    template: "%s | Technoledge",
+  },
   description:
     "Technoledge bridges the gap between academic theory and industrial reality through cutting-edge smart labs, IoT sensor arrays, and expert mentorship.",
   keywords: [
@@ -85,7 +90,9 @@ export default function RootLayout({
       <body
         className={`${outfit.variable} ${spaceGrotesk.variable} font-sans transition-colors duration-300 overflow-x-hidden`}
       >
-        {children}
+        <Navbar />
+        <main className="relative w-full overflow-x-hidden">{children}</main>
+        <Footer />
       </body>
     </html>
   );
