@@ -125,7 +125,14 @@ export default function WorkevaPage() {
       <Testimonials items={testimonials} />
       <TrustedPartners />
       <CallToAction
+        title="Looking for a job?"
+        text="Send us your details and a link to your CV."
+        href="/contact?topic=job-application"
+        label="Apply Now"
+      />
+      <CallToAction
         title="Hire with Workeva"
+        href="/contact?topic=hiring"
         text="Tell us about your vacancies and we'll help you find the right people."
       />
     </>

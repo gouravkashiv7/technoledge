@@ -1,0 +1,53 @@
+# Forms
+
+One form handles every enquiry. It is on the homepage and `/contact`, and sends email with [Nodemailer](https://nodemailer.com).
+
+| Topic | Link that preselects it |
+|---|---|
+| General enquiry | `/contact` |
+| Centre of Excellence | `/contact?topic=centre-of-excellence` |
+| Course registration | `/contact?topic=courses` |
+| Hire through Workeva | `/contact?topic=hiring` |
+| Job application (adds a CV link field) | `/contact?topic=job-application` |
+| Workux office space | `/contact?topic=office-space` |
+
+Replying to an enquiry email replies to the visitor.
+
+## Set up Gmail sending
+
+1. Turn on 2-Step Verification for the Google account that will send the email.
+2. Create an app password at https://myaccount.google.com/apppasswords. Do not use the normal account password.
+3. Add these environment variables in the hosting dashboard, then redeploy:
+
+| Variable | Value |
+|---|---|
+| `SMTP_USER` | The Gmail address that sends the email |
+| `SMTP_PASS` | The 16-character app password |
+| `CONTACT_FORM_TO` | The inbox that receives enquiries (defaults to `SMTP_USER`) |
+
+For local development, copy `.env.example` to `.env.local` and fill it in. Git ignores `.env.local`. Never commit real values, because this repository is public.
+
+To use another mail provider, also set `SMTP_HOST` and `SMTP_PORT`. Port 465 uses TLS from the start; other ports must support STARTTLS.
+
+## Hosting
+
+The form runs on the server, so the site needs hosting that runs Node.js and allows outgoing SMTP. Static file hosting will not work.
+
+## Spam protection
+
+- A hidden field that catches simple bots
+- Checks on every field, on the server as well as in the browser
+- A limit of 5 messages in 10 minutes per visitor
+
+The limit is kept in memory on each server instance, so it only slows down simple abuse. If spam becomes a problem, add a CAPTCHA such as Cloudflare Turnstile.
+
+## If sending fails
+
+Visitors see an error with the company email and phone number, and what they typed is kept. The cause is in the server log under "Enquiry could not be sent".
+
+## Code
+
+- `app/components/EnquiryForm.tsx`: the form
+- `app/actions.ts`: submission, spam checks and rate limit
+- `lib/enquiry.ts`: topics and validation
+- `lib/mailer.ts`: Nodemailer setup and email content

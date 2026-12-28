@@ -11,7 +11,7 @@
 | Reuse of photos, logos and testimonials | Permitted |
 | Form submissions | Go to the owner's chosen inbox |
 
-This repository is public, so the form inbox address is not written here. Set it as an environment variable when the forms are built.
+This repository is public, so the form inbox address is not written here. Set it as `CONTACT_FORM_TO` in the hosting dashboard. See [forms.md](forms.md).
 
 ## Taken from the live site
 

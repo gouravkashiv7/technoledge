@@ -86,6 +86,7 @@ export default function CoursesPage() {
       </Section>
       <CallToAction
         title="Join a course"
+        href="/contact?topic=courses"
         text="Tell us what you want to learn and we'll help you get started."
         label="Enquire Now"
       />

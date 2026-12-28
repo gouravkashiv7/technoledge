@@ -1,3 +1,4 @@
+import { isEnquiryTopic } from "@/lib/enquiry";
 import { pageMetadata } from "@/lib/metadata";
 import ContactSection from "../components/ContactSection";
 import FraudAlert from "../components/FraudAlert";
@@ -9,13 +10,19 @@ export const metadata = pageMetadata(
   "/contact",
 );
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: PageProps<"/contact">) {
+  const { topic } = await searchParams;
+
   return (
     <>
       <PageHero eyebrow="Contact Us" title="We're available for innovation">
         Call us, send an email or visit our office in Greater Noida.
       </PageHero>
-      <ContactSection />
+      <ContactSection
+        defaultTopic={isEnquiryTopic(topic) ? topic : undefined}
+      />
       <FraudAlert />
     </>
   );
