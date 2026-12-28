@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type MouseEvent, useRef, useState } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import ThemeSwitcher from "./ThemeSwitcher";
 import { Button } from "@/components/ui/button";
@@ -8,7 +8,30 @@ import { Button } from "@/components/ui/button";
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const navLinks = ["Home", "Solutions", "Careers", "Labs"];
+  const navLinks = [
+    { label: "Home", href: "#home" },
+    { label: "Solutions", href: "#services" },
+    { label: "Careers", href: "#hiring" },
+    { label: "Labs", href: "#labs" },
+  ];
+
+  // Closing the drawer cancels the browser's smooth scroll to an anchor,
+  // so scroll only after the exit animation has finished.
+  const pendingHash = useRef<string | null>(null);
+
+  const followDrawerLink = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    pendingHash.current = event.currentTarget.hash;
+    setMobileOpen(false);
+  };
+
+  const scrollToPendingHash = () => {
+    const hash = pendingHash.current;
+    if (!hash) return;
+    pendingHash.current = null;
+    window.history.pushState(null, "", hash);
+    document.querySelector(hash)?.scrollIntoView();
+  };
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -44,22 +67,23 @@ export default function Navbar() {
           <div className="hidden md:flex space-x-8 items-center">
             {navLinks.map((item, i) => (
               <motion.a
-                key={item}
+                key={item.label}
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 + i * 0.1 }}
                 whileHover={{ y: -2, color: "var(--accent)" }}
                 className="text-slate-600 dark:text-slate-300 font-medium transition"
-                href={`#${item.toLowerCase()}`}
+                href={item.href}
               >
-                {item}
+                {item.label}
               </motion.a>
             ))}
             <Button
+              asChild
               size="lg"
               className="rounded-full bg-accent hover:bg-accent-dark text-text-inverse font-bold shadow-glow border-none group px-8"
             >
-              Get Started
+              <a href="#contact">Get Started</a>
             </Button>
             <ThemeSwitcher />
           </div>
@@ -100,7 +124,7 @@ export default function Navbar() {
       />
 
       {/* Mobile drawer */}
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={scrollToPendingHash}>
         {mobileOpen && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
@@ -112,22 +136,25 @@ export default function Navbar() {
             <div className="px-6 py-6 space-y-4">
               {navLinks.map((item, i) => (
                 <motion.a
-                  key={item}
+                  key={item.label}
                   initial={{ x: -20, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ delay: i * 0.08 }}
                   className="block text-lg font-medium text-slate-700 dark:text-slate-200 hover:text-accent transition-colors py-2 border-b border-slate-100 dark:border-white/10"
-                  href={`#${item.toLowerCase()}`}
-                  onClick={() => setMobileOpen(false)}
+                  href={item.href}
+                  onClick={followDrawerLink}
                 >
-                  {item}
+                  {item.label}
                 </motion.a>
               ))}
               <Button
+                asChild
                 size="lg"
                 className="w-full h-14 bg-accent hover:bg-accent-dark text-text-inverse font-bold rounded-full shadow-glow"
               >
-                Get Started
+                <a href="#contact" onClick={followDrawerLink}>
+                  Get Started
+                </a>
               </Button>
             </div>
           </motion.div>

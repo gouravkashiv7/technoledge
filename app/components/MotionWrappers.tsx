@@ -233,7 +233,10 @@ export function AnimatedCounter({
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-60px" });
   const count = useMotionValue(0);
-  const rounded = useTransform(count, (v) => `${Math.round(v)}${suffix}`);
+  const rounded = useTransform(
+    count,
+    (v) => `${Math.round(v).toLocaleString("en-IN")}${suffix}`,
+  );
 
   useEffect(() => {
     if (isInView) {

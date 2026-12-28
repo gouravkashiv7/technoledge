@@ -11,9 +11,9 @@ import { motion } from "framer-motion";
 export default function StatsSection() {
   const stats = [
     { value: 200, suffix: "+", label: "Industry Partners" },
-    { value: 100, suffix: "+", label: "Academic Ties" },
-    { value: 50, suffix: "+", label: "Labs Set Up" },
-    { value: 10, suffix: "k+", label: "Students Impacted" },
+    { value: 72, suffix: "+", label: "Academic Associations" },
+    { value: 24, suffix: "+", label: "Centres of Excellence" },
+    { value: 10800, suffix: "+", label: "Candidates Trained" },
   ];
 
   return (
@@ -30,7 +30,7 @@ export default function StatsSection() {
                 whileHover={{ y: -5, scale: 1.05 }}
                 className="text-center group p-6 rounded-3xl bg-surface/30 border border-white/5 hover:border-accent/20 transition-all duration-500 hover:shadow-glow"
               >
-                <div className="text-4xl md:text-6xl font-display font-bold text-transparent bg-clip-text bg-linear-to-b from-accent to-accent-dark drop-shadow-md">
+                <div className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-display font-bold text-transparent bg-clip-text bg-linear-to-b from-accent to-accent-dark drop-shadow-md">
                   <AnimatedCounter target={stat.value} suffix={stat.suffix} />
                 </div>
                 <div className="h-1 w-8 mx-auto bg-accent/20 rounded-full my-4 group-hover:w-16 group-hover:bg-accent transition-all duration-500"></div>

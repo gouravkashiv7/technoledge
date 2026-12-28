@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { Outfit, Space_Grotesk } from "next/font/google";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -15,7 +16,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://technoledge.in"),
+  metadataBase: new URL(site.url),
   title: "Technoledge - Leading Multi-disciplinary Research & Excellence",
   description:
     "Technoledge bridges the gap between academic theory and industrial reality through cutting-edge smart labs, IoT sensor arrays, and expert mentorship.",
@@ -30,12 +31,12 @@ export const metadata: Metadata = {
     "Hiring",
   ],
   authors: [{ name: "Technoledge" }],
-  creator: "Technoledge India",
-  publisher: "Technoledge",
+  creator: site.legalName,
+  publisher: site.legalName,
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://technoledge.in",
+    url: site.url,
     title: "Technoledge - Multi-disciplinary Research & Excellence",
     description:
       "Experience the synergy of innovation and education. We provide turn-key Smart Labs and career fast-tracks.",
@@ -46,10 +47,10 @@ export const metadata: Metadata = {
     title: "Technoledge - Innovation Meets Education",
     description:
       "Bridging the gap between academia and industry with state-of-the-art infrastructure.",
-    creator: "@technoledge",
+    creator: "@technoledgeIND",
   },
   alternates: {
-    canonical: "https://technoledge.in",
+    canonical: site.url,
   },
   robots: {
     index: true,

@@ -10,6 +10,7 @@ export default function AudienceCards() {
     {
       icon: "account_balance",
       title: "Institutes",
+      href: "#labs",
       description:
         "Upgrade infrastructure and curriculum to meet modern industry standards.",
       borderColor: "bg-accent-light",
@@ -19,6 +20,7 @@ export default function AudienceCards() {
     {
       icon: "school",
       title: "Students",
+      href: "#training",
       description:
         "Gain practical skills, mentorship, and direct placement opportunities.",
       borderColor: "bg-accent",
@@ -28,6 +30,7 @@ export default function AudienceCards() {
     {
       icon: "apartment",
       title: "Corporates",
+      href: "#hiring",
       description:
         "Access job-ready talent and collaborate on research and development.",
       borderColor: "bg-accent-dark",
@@ -87,10 +90,16 @@ export default function AudienceCards() {
                     </p>
                     <div className="mt-8">
                       <Badge
+                        asChild
                         variant="outline"
                         className="border-accent/20 text-accent font-bold text-[10px] tracking-widest uppercase py-1 px-3"
                       >
-                        View More
+                        <a
+                          href={a.href}
+                          aria-label={`View more for ${a.title}`}
+                        >
+                          View More
+                        </a>
                       </Badge>
                     </div>
                   </CardContent>

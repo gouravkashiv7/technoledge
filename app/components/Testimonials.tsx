@@ -13,31 +13,25 @@ import { motion } from "framer-motion";
 export default function Testimonials() {
   const testimonials = [
     {
-      name: "Dr. Arjun Mehta",
-      role: "Dean, MIT Engineering",
+      name: "Dr. Rohit Garg",
+      initials: "RG",
+      role: "Director, MIT Moradabad",
       quote:
-        "The CoE setup by Technoledge has transformed our research capabilities. Students are now working on real-world industry problems.",
-      image:
-        "https://lh3.googleusercontent.com/aida-public/AB6AXuApibJ8lslGDRlScnq7zMAyt1J62gkiWTI2Zk1i5HjdGKhVE-2Y5a0_DKWok3egsFt4V5_GUrSYXn-KZnsavcVUy4NQcQszzSJWE-gykPiWAeOME6dn2_uH8SMtH4SC5WBPtqBctHTrtOr7ZBHX9II5cl4Qv-lwtJ5NAtD7zWXk2DUjGgy8axJb0xtdYWoqk69Z0Yp3vgs3eXX8iL4fZ6_aMBfVrVt4eTjD0uOxF6s--GighTpeMTwjTVGS7jmjAmWMd6JzZi9Lak1D",
-      extra: "mt-8",
+        "I was impressed with the knowledge of the faculty and staff at Technoledge. COE has helped us to improve the standard of education here at MIT.",
     },
     {
-      name: "Sarah Jenkins",
-      role: "B.Tech Student",
+      name: "Dr. Sunil Kota",
+      initials: "SK",
+      role: "Chairman, RIT Berhampur",
       quote:
-        "I got placed at a top MNC thanks to the specialized training program. The mentorship was invaluable.",
-      image:
-        "https://lh3.googleusercontent.com/aida-public/AB6AXuBvg2aCWJ-PYitBGzKIWqk0pj5lzZdNIYfX6y_ysdK96qXzxrXZmO6sC7iQP7DJVi2tMhvoYoYaMXBq3-tjC1HSK-KPlawlrGXxlNc4bX955tWCfduoOB9i57GOzfXQowXpSGhVfcqtNT1rhMCQRevNYmC1jP-d5D1e-Y6Ys50vvRcVnf6HnDCzWcs5wVOGEuMYzZXto4q25IWxg-FR3x60x2RI_thOST0UBnD6F8lETYbxqNqpE8l5G1tuNeLNZl4p6bIGUzSZuIWy",
-      extra: "mt-8 md:mt-0 lg:mt-16",
+        "I was thoroughly impressed with the amount of activities and educational resources that are available with COE. The approach they take with each student to ensure their success is unparalleled.",
     },
     {
-      name: "Vikram Singh",
-      role: "HR Director, TechCorp",
+      name: "Priyanka Choudhary",
+      initials: "PC",
+      role: "Capgemini",
       quote:
-        "Technoledge bridges the talent gap effectively. We have hired over 50 graduates from their partner colleges.",
-      image:
-        "https://lh3.googleusercontent.com/aida-public/AB6AXuBhMjXeZoS4-DXgBa1Ld0lk0BY06c9lFC3ZdffWXTadkuemwcJF-IyE6CFf3Go5oyKxjsmUivUK7QThrOxH_8BmXl-mq4uPB6wnLCFZi0RJJ9aDfNU5QdR_wIilkt0-b-tcGd5RrjetOGqaX89Zl4PUpi_6GAgV2RDtidkHWCVYemEk6vdtCV6yT2FQkQKe9mm0I36-iFMuPpe0CP-N-HuKaPqFiSAMGlmUhWuXuPEu50i7t6ajr1NAvwncNUZjwwzxX64pMGmeKjmI",
-      extra: "mt-8",
+        "We have worked with Technoledge team for a number of years sourcing candidates with coding skills and have an excellent working relationship.",
     },
   ];
 
@@ -65,12 +59,12 @@ export default function Testimonials() {
                   <div className="absolute -top-10 left-8 group-hover:scale-110 transition-transform duration-500">
                     <div className="relative">
                       <div className="absolute inset-0 bg-accent rounded-full blur-md opacity-20 group-hover:opacity-40 transition-opacity"></div>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        alt={t.name}
-                        className="w-20 h-20 rounded-full border-4 border-surface object-cover shadow-2xl relative z-10"
-                        src={t.image}
-                      />
+                      <div
+                        aria-hidden="true"
+                        className="w-20 h-20 rounded-full border-4 border-surface bg-linear-to-br from-accent to-accent-dark text-text-inverse font-display font-bold text-2xl flex items-center justify-center shadow-2xl relative z-10"
+                      >
+                        {t.initials}
+                      </div>
                     </div>
                   </div>
 

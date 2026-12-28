@@ -11,6 +11,7 @@ export default function ServicesGrid() {
     {
       icon: "science",
       title: "Centre of Excellence",
+      href: "#labs",
       description:
         "State-of-the-art labs equipped with industry-standard hardware and software.",
       gradient: "from-accent to-accent-dark",
@@ -19,6 +20,7 @@ export default function ServicesGrid() {
     {
       icon: "school",
       title: "Training & Dev",
+      href: "#training",
       description:
         "Comprehensive curriculum designed by industry experts for students and faculty.",
       gradient: "from-blue-400 to-blue-600",
@@ -27,6 +29,7 @@ export default function ServicesGrid() {
     {
       icon: "business_center",
       title: "Placement Assistance",
+      href: "#hiring",
       description:
         "Connecting skilled talent with top-tier corporate partners globally.",
       gradient: "from-purple-400 to-purple-600",
@@ -35,6 +38,7 @@ export default function ServicesGrid() {
     {
       icon: "search",
       title: "Research",
+      href: "#labs",
       description:
         "Fostering innovation through dedicated R&D facilities and funding support.",
       gradient: "from-orange-400 to-orange-600",
@@ -43,6 +47,7 @@ export default function ServicesGrid() {
     {
       icon: "psychology",
       title: "Mentorship",
+      href: "#training",
       description:
         "1-on-1 guidance from industry veterans to shape future careers.",
       gradient: "from-pink-400 to-pink-600",
@@ -51,6 +56,7 @@ export default function ServicesGrid() {
     {
       icon: "hub",
       title: "Innovation Hub",
+      href: "#contact",
       description:
         "A collaborative space for startups and students to build next-gen products.",
       gradient: "from-teal-400 to-teal-600",
@@ -103,17 +109,23 @@ export default function ServicesGrid() {
                     </p>
 
                     <Button
+                      asChild
                       variant="ghost"
                       className={`p-0 h-auto hover:bg-transparent justify-start ${service.linkColor} font-bold text-sm group/btn`}
                     >
-                      Learn More
-                      <motion.span
-                        className="material-icons-round text-sm ml-2"
-                        animate={{ x: [0, 4, 0] }}
-                        transition={{ repeat: Infinity, duration: 1.5 }}
+                      <a
+                        href={service.href}
+                        aria-label={`Learn more about ${service.title}`}
                       >
-                        arrow_forward
-                      </motion.span>
+                        Learn More
+                        <motion.span
+                          className="material-icons-round text-sm ml-2"
+                          animate={{ x: [0, 4, 0] }}
+                          transition={{ repeat: Infinity, duration: 1.5 }}
+                        >
+                          arrow_forward
+                        </motion.span>
+                      </a>
                     </Button>
                   </CardContent>
                 </Card>

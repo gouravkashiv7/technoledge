@@ -55,22 +55,26 @@ export default function SmartLab() {
           </FadeIn>
           <FadeIn delay={0.2}>
             <p className="text-lg text-text-secondary leading-relaxed mb-8">
-              Step into the future with our turn-key Smart Labs. From
-              high-performance computing clusters to IoT sensor arrays, we
-              provide the physical backbone for digital innovation.
+              Step into the future with our turn-key Smart Labs. From 3D
+              printers and advanced workstations to robotics and IoT equipment,
+              we provide the tools for hands-on research.
             </p>
           </FadeIn>
           <FadeIn delay={0.3}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Card className="p-4 rounded-2xl bg-surface/40 backdrop-blur-md border-white/10 hover:border-accent/30 transition-all group overflow-hidden relative">
                 <div className="absolute top-0 right-0 w-16 h-16 bg-accent opacity-5 blur-xl group-hover:opacity-20 transition-opacity"></div>
-                <h4 className="font-bold text-2xl text-accent">10Gbps</h4>
-                <p className="text-sm text-text-muted">Fiber Backbone</p>
+                <h4 className="font-bold text-2xl text-accent">3D Lab</h4>
+                <p className="text-sm text-text-muted">Printers and scanners</p>
               </Card>
               <Card className="p-4 rounded-2xl bg-surface/40 backdrop-blur-md border-white/10 hover:border-accent-dark/30 transition-all group overflow-hidden relative">
                 <div className="absolute top-0 right-0 w-16 h-16 bg-accent-dark opacity-5 blur-xl group-hover:opacity-20 transition-opacity"></div>
-                <h4 className="font-bold text-2xl text-accent-dark">Tier 3</h4>
-                <p className="text-sm text-text-muted">Data Center Standard</p>
+                <h4 className="font-bold text-2xl text-accent-dark">
+                  Robotics &amp; IoT
+                </h4>
+                <p className="text-sm text-text-muted">
+                  Humanoids, automation and sensors
+                </p>
               </Card>
             </div>
           </FadeIn>

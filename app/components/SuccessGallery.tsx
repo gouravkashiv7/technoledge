@@ -11,48 +11,43 @@ export default function SuccessGallery() {
 
   const items = [
     {
+      icon: "groups",
       tag: "Placement",
       tagColor: "text-accent",
-      title: "Adobe Hiring Drive",
-      desc: "20 students placed with 15LPA package.",
-      image:
-        "https://lh3.googleusercontent.com/aida-public/AB6AXuCnL7VbnaYISaio3Z7V0X0uUwfZzn2kRCPtwNACU5HF3G0KRC9BKhZqtGMM02waBrSEnSTiMl6XAX_bTw3ZeF33XD9Kn036WkRl_LemDmb5ZSl8Iauh8ja5sgxNoyJh6CFc25virMS-WYhyAPGcwy2yJdi8a3yG_1jub8NTs03gjn3kCN9CEvcJqOkOPvb8SuQQwhkE2DSrBaFcOuAfi3tVYmAvm-0rdfQYDLNW-L7TXIbBa87AR3a2WTBCCdCHYkUxUF7lqqBO-Wt8",
+      title: "Campus Drive at RIT, Berhampur",
+      desc: "More than 600 students met 8 companies in April 2022.",
       extra: "",
     },
     {
-      tag: "Lab Setup",
+      icon: "lightbulb",
+      tag: "Workshop",
       tagColor: "text-blue-500",
-      title: "IoT Lab at IIT Delhi",
-      desc: "Advanced sensor technology lab inaugurated.",
-      image:
-        "https://lh3.googleusercontent.com/aida-public/AB6AXuBYruoR1YC1GC5tCAIudk3kBbk5E-xy0M1jNmMyV3XMh78gFYwynLdIUQR93xPUqEf-UBGH9W0fHxgDC_kVGhbNqck_58Oq-YcAKxyx4L6qCJcre6F5IHR6nqzOKkVvl6evPWzeyxGbWLOp43jA1b1zNwD4dG2sdE0bqWnJdjFqwd1nXR1qUvLoIlVyo9eRDz91-PNrTO0UaIupaEbwGXVfOMXdCbgA5n4e8DNQd02rc1pGHYOXmlbRkPd1_KnZVXlVL9lrb_qPF3OA",
+      title: "IPR Awareness at MIT, Moradabad",
+      desc: "500 students attended the intellectual property programme in January 2022.",
       extra: "mt-12",
     },
     {
+      icon: "directions_car",
       tag: "Training",
       tagColor: "text-purple-500",
-      title: "AI Workshop Series",
-      desc: "5-day intensive boot camp for faculty.",
-      image:
-        "https://lh3.googleusercontent.com/aida-public/AB6AXuBWJM81TUQ2ZRxK1JiPQeyFHoXAPbJ3D-t-iAvZXonRnm7cWSh5zW_cHlhN3pDlqwRrLR0UHUK0z4uiZgf_SBCQ4UjWSWYzf-JPoTzWO20MpVEyr_Pz8tVfFMuhH0TRNicFlD96rySbLFy0Ca3cDonPG68y2aO_ZWzDqeT2ALC-aihpOfC3FdlvfVXwKyo1kVbaQ2mKw7pVUG7wrTVEMpKyH--Wj8v34OhoVJD_9ekUdaOCkPVxsKwTwSs6t1KPwENPiXzo1tVu-UaU",
+      title: "Car Assembly at MIT, Aurangabad",
+      desc: "80+ students joined a 15-day short-term training programme in 2019.",
       extra: "",
     },
     {
-      tag: "Event",
+      icon: "solar_power",
+      tag: "Training",
       tagColor: "text-orange-500",
-      title: `Tech Summit ${new Date().getFullYear()}`,
-      desc: "Bringing industry leaders together.",
-      image:
-        "https://lh3.googleusercontent.com/aida-public/AB6AXuCg9m6hGEazcYPrGt296P26q_5gU8qF9z6CL5p0-5sUz_lf15ShnCpW1hnDqT7U0dOjReujapE4eNurakKY4YeSWy3KHt-MyoQbHd87r60WW88nSOVAfdVWkqXoqg9CHc2qRqXIP5aEtKNHD_vdfgLJzHjgruVRvf30v6MRBapq1r0nq-55wYUcrn1IluMgSqBfwwmkuHVHB3ax11lLGw4Jp_fkRsLCJ0rU8xnxTuYjYowDAF1NdaYFq3XO7i7NrGznaIPc3Gxza3gq",
+      title: "Solar Installation at CU Shah University",
+      desc: "Practical solar installation training in Gujarat, October 2019.",
       extra: "mt-12",
     },
     {
-      tag: "Innovation",
+      icon: "work",
+      tag: "Event",
       tagColor: "text-pink-500",
-      title: "Annual Hackathon",
-      desc: "48 hours of non-stop coding.",
-      image:
-        "https://lh3.googleusercontent.com/aida-public/AB6AXuBpyWD-n5Y9aYUgRGYASg8b6RlGctJ3YmX4hJGZ6kszf49Xkua_jTW5Y1oD-v4i-eOsKRav7a60KdVa1n08XiIdwCMY6fVUn7o_H_zCk3bYj5QrUTnDBTZzOKCLPgTWtmRpUPOsQJpbJsiM6bDoo3kKtJqno63ruFrAGQBo65vb03wpHU54qW3NyiQ1DLZKW6ja408GdPWZ5iWa3Z0B8ONMmGeDjysIFNUh20pxEBi9wilQ-p3fbYE7oSr-MNuZ4UNpTc0-AQ1sYVZl",
+      title: "Bihar Rozgaar Mela, Patna",
+      desc: "Almost 3,500 young people took part in the January 2018 job fair.",
       extra: "",
     },
   ];
@@ -85,12 +80,14 @@ export default function SuccessGallery() {
               >
                 <Card className="h-full glass-card border-none overflow-hidden rounded-2xl p-2 bg-surface/30 backdrop-blur-md">
                   <div className="relative aspect-video overflow-hidden rounded-xl">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      alt={item.title}
-                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
-                      src={item.image}
-                    />
+                    <div className="w-full h-full bg-linear-to-br from-accent/20 to-accent-dark/30 flex items-center justify-center">
+                      <span
+                        aria-hidden="true"
+                        className={`material-icons-round text-7xl ${item.tagColor}`}
+                      >
+                        {item.icon}
+                      </span>
+                    </div>
                   </div>
                   <CardHeader className="p-4 pb-2">
                     <Badge
