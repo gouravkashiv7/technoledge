@@ -27,9 +27,9 @@ The navbar and footer are now in the shared layout. Add new pages to `site.pages
 
 IT service pages, gallery, government registrations, careers, blog, legal pages.
 
-## Phase 4: forms
+## Phase 4: forms (built, needs email settings)
 
-Contact, course registration and job applications, with spam protection. Needs an email-sending service and its API key.
+Contact, course registration and job applications use one form with spam protection. See [forms.md](forms.md) for setup.
 
 ## Phase 5: switch over
 
@@ -38,7 +38,9 @@ Redirect old addresses such as `/COE.html`, test, then move the domain.
 ## Open items
 
 - **Photos and logos:** the live server refused direct image downloads (403). Phase 1 uses icons and initials. We need the original files from the owner.
-- **Contact form:** it still sends nothing until phase 4. Do not launch before then.
+- **Form email settings:** add `SMTP_USER`, `SMTP_PASS` and `CONTACT_FORM_TO` in the hosting dashboard, then send a real test message before launch.
+- **Hosting:** the new site needs hosting that runs Node.js. Confirm where it will run before phase 5.
+- **CV uploads:** job applicants send a link for now. File uploads can come with the careers page in phase 3.
 - **Legal links:** the footer points to the current live site. Migrate those pages before moving the domain, or the links will break.
 - **Marketing copy to confirm:** the hiring section's AI matching and psychometric profiling, and the staff section's shared-success pay model.
 - **Phase 2 details to confirm as current:** the team list and roles, Workux facility figures, Workeva's free training with food and lodging, and no fee for employers.

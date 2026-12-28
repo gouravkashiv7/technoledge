@@ -137,6 +137,7 @@ export default function CentreOfExcellencePage() {
       <Testimonials items={testimonials} />
       <CallToAction
         title="Set up a Centre of Excellence"
+        href="/contact?topic=centre-of-excellence"
         text="Talk to us about bringing a smart lab to your institution."
       />
     </>

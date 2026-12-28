@@ -97,6 +97,7 @@ export default function WorkuxPage() {
       </Section>
       <CallToAction
         title="Find your space"
+        href="/contact?topic=office-space"
         text="Tell us the size of your team and we'll suggest an office."
         label="Book a Visit"
       />
