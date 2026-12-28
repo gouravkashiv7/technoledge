@@ -48,7 +48,7 @@ export default function ServicesGrid() {
     {
       icon: "psychology",
       title: "Mentorship",
-      href: "/centre-of-excellence#careers",
+      href: "/centre-of-excellence#career-development",
       description:
         "1-on-1 guidance from industry veterans to shape future careers.",
       gradient: "from-pink-400 to-pink-600",

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
@@ -179,5 +180,30 @@ export function CallToAction({
         </div>
       </FadeIn>
     </section>
+  );
+}
+
+export function LogoGrid({
+  logos,
+}: {
+  logos: { name: string; src: string }[];
+}) {
+  return (
+    <ul className="flex flex-wrap justify-center gap-4 max-w-5xl mx-auto">
+      {logos.map((logo) => (
+        <li
+          key={logo.src}
+          className="relative w-40 h-24 rounded-2xl bg-white border border-accent/10"
+        >
+          <Image
+            src={logo.src}
+            alt={logo.name}
+            fill
+            sizes="160px"
+            className="object-contain p-4"
+          />
+        </li>
+      ))}
+    </ul>
   );
 }

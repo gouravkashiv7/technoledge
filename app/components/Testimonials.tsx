@@ -1,33 +1,34 @@
 "use client";
 
-import { FadeIn, StaggerContainer, StaggerItem } from "./MotionWrappers";
+import { motion } from "framer-motion";
+import Image from "next/image";
+import { Badge } from "@/components/ui/badge";
 import {
   Card,
-  CardHeader,
   CardContent,
   CardFooter,
+  CardHeader,
 } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { motion } from "framer-motion";
+import { FadeIn, StaggerContainer, StaggerItem } from "./MotionWrappers";
 
 const featured = [
   {
     name: "Dr. Rohit Garg",
-    initials: "RG",
+    image: "/images/testimonials/rohit-garg.webp",
     role: "Director, MIT Moradabad",
     quote:
       "I was impressed with the knowledge of the faculty and staff at Technoledge. COE has helped us to improve the standard of education here at MIT.",
   },
   {
     name: "Dr. Sunil Kota",
-    initials: "SK",
+    image: "/images/testimonials/sunil-kota.webp",
     role: "Chairman, RIT Berhampur",
     quote:
       "I was thoroughly impressed with the amount of activities and educational resources that are available with COE. The approach they take with each student to ensure their success is unparalleled.",
   },
   {
     name: "Priyanka Choudhary",
-    initials: "PC",
+    image: "/images/testimonials/priyanka-choudhary.webp",
     role: "Capgemini",
     quote:
       "We have worked with Technoledge team for a number of years sourcing candidates with coding skills and have an excellent working relationship.",
@@ -59,12 +60,13 @@ export default function Testimonials({ items = featured }) {
                   <div className="absolute -top-10 left-8 group-hover:scale-110 transition-transform duration-500">
                     <div className="relative">
                       <div className="absolute inset-0 bg-accent rounded-full blur-md opacity-20 group-hover:opacity-40 transition-opacity"></div>
-                      <div
-                        aria-hidden="true"
-                        className="w-20 h-20 rounded-full border-4 border-surface bg-linear-to-br from-accent to-accent-dark text-text-inverse font-display font-bold text-2xl flex items-center justify-center shadow-2xl relative z-10"
-                      >
-                        {t.initials}
-                      </div>
+                      <Image
+                        src={t.image}
+                        alt=""
+                        width={80}
+                        height={80}
+                        className="w-20 h-20 rounded-full border-4 border-surface object-cover shadow-2xl relative z-10"
+                      />
                     </div>
                   </div>
 

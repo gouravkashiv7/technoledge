@@ -1,8 +1,9 @@
 "use client";
 
-import { SlideIn, FadeIn } from "./MotionWrappers";
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { Card } from "@/components/ui/card";
+import { FadeIn, SlideIn } from "./MotionWrappers";
 
 export default function ProjectOutsourcing() {
   return (
@@ -23,6 +24,12 @@ export default function ProjectOutsourcing() {
             visualize your project blueprint and deploy the exact expertise
             required to build it, from microservices to monoliths.
           </p>
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-2 font-bold text-accent-dark hover:underline mt-6"
+          >
+            View all services
+          </Link>
         </SlideIn>
         <SlideIn
           from="right"

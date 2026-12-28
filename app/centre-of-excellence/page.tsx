@@ -1,8 +1,10 @@
+import Image from "next/image";
 import { pageMetadata } from "@/lib/metadata";
 import InnovationLabs from "../components/InnovationLabs";
 import {
   CallToAction,
   FeatureGrid,
+  LogoGrid,
   PageHero,
   Section,
   TagList,
@@ -53,6 +55,41 @@ const equipment = [
   "Tools and equipment",
 ];
 
+const labPhotos = [
+  {
+    src: "/images/events/iec-lab.webp",
+    alt: "Rows of computers in the lab at IEC Group of Institutions",
+  },
+  {
+    src: "/images/events/ngf-lab.webp",
+    alt: "Students in a session at the NGF College lab",
+  },
+];
+
+const institutions = [
+  { name: "NGF College", src: "/images/institutions/ngf.webp" },
+  { name: "MIT Aurangabad", src: "/images/institutions/mit-aurangabad.webp" },
+  {
+    name: "SR Institute of Management and Technology",
+    src: "/images/institutions/srimt.webp",
+  },
+  {
+    name: "GNIOT Group of Institutions",
+    src: "/images/institutions/gniot.webp",
+  },
+  { name: "Amity University", src: "/images/institutions/amity.webp" },
+  {
+    name: "Gujarat Technological University",
+    src: "/images/institutions/gtu.webp",
+  },
+  { name: "Jamia Hamdard", src: "/images/institutions/jamia-hamdard.webp" },
+  { name: "IIT Delhi", src: "/images/institutions/iit-delhi.webp" },
+  { name: "IIT Madras", src: "/images/institutions/iit-madras.webp" },
+  { name: "NIT Tiruchirappalli", src: "/images/institutions/nit-trichy.webp" },
+  { name: "SRM Institute", src: "/images/institutions/srm.webp" },
+  { name: "Vishwaniketan", src: "/images/institutions/vishwaniketan.webp" },
+];
+
 const careers = [
   {
     icon: "engineering",
@@ -83,21 +120,21 @@ const careers = [
 const testimonials = [
   {
     name: "Dr. Rohit Garg",
-    initials: "RG",
+    image: "/images/testimonials/rohit-garg.webp",
     role: "Director, MIT Moradabad",
     quote:
       "I was impressed with the knowledge of the faculty and staff at Technoledge. COE has helped us to improve the standard of education here at MIT.",
   },
   {
     name: "Dr. Sunil Kota",
-    initials: "SK",
+    image: "/images/testimonials/sunil-kota.webp",
     role: "Chairman, RIT Berhampur",
     quote:
       "I was thoroughly impressed with the amount of activities and educational resources that are available with COE. The approach they take with each student to ensure their success is unparalleled.",
   },
   {
     name: "Dr. Vivek Pandey",
-    initials: "VP",
+    image: "/images/testimonials/vivek-pandey.webp",
     role: "HMRIT, New Delhi",
     quote:
       "COE has helped in credit points for consultancy projects in all departments. We are thankful for their services.",
@@ -121,19 +158,35 @@ export default function CentreOfExcellencePage() {
       <Section
         title="Inside the Smart Lab"
         intro="Equipment for hands-on projects across disciplines. Our course design puts 60% of learning into practice."
-        id="smart-lab"
+        id="smart-labs"
       >
         <TagList items={equipment} />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mt-12">
+          {labPhotos.map((photo) => (
+            <Image
+              key={photo.src}
+              src={photo.src}
+              alt={photo.alt}
+              width={1000}
+              height={750}
+              sizes="(min-width: 768px) 440px, 100vw"
+              className="w-full aspect-4/3 object-cover rounded-2xl"
+            />
+          ))}
+        </div>
       </Section>
       <Section
         title="Career Development and Placement"
         intro="Skills, guidance and industry exposure that support students beyond the classroom."
-        id="careers"
+        id="career-development"
         alt
       >
         <FeatureGrid items={careers} columns={4} />
       </Section>
       <InnovationLabs />
+      <Section title="Our Academic Clients" alt>
+        <LogoGrid logos={institutions} />
+      </Section>
       <Testimonials items={testimonials} />
       <CallToAction
         title="Set up a Centre of Excellence"

@@ -1,24 +1,17 @@
 import type { NextConfig } from "next";
+import { oldPages } from "./lib/redirects";
 
 const nextConfig: NextConfig = {
-  async redirects() {
-    // Addresses used on the previous website.
-    return [
-      { source: "/privacy.html", destination: "/privacy", permanent: true },
-      { source: "/termsofuse.html", destination: "/terms", permanent: true },
-    ];
+  experimental: {
+    // Room for a 3 MB CV (see lib/enquiry.ts) plus the rest of the form.
+    serverActions: { bodySizeLimit: "4mb" },
   },
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "lh3.googleusercontent.com",
-      },
-      {
-        protocol: "https",
-        hostname: "www.transparenttextures.com",
-      },
-    ],
+  async redirects() {
+    return Object.entries(oldPages).map(([page, destination]) => ({
+      source: `/${encodeURIComponent(page)}`,
+      destination,
+      permanent: true,
+    }));
   },
 };
 

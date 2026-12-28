@@ -34,7 +34,7 @@ export async function submitEnquiry(
   // Honeypot: people never see this field, so only bots fill it in.
   if (form.get("website")) return { status: "sent" };
 
-  const result = parseEnquiry(form);
+  const result = await parseEnquiry(form);
   if ("errors" in result) {
     return {
       status: "error",

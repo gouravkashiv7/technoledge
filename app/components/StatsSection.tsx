@@ -1,12 +1,12 @@
 "use client";
 
+import { motion } from "framer-motion";
 import {
-  StaggerContainer,
-  StaggerItem,
   AnimatedCounter,
   FadeIn,
+  StaggerContainer,
+  StaggerItem,
 } from "./MotionWrappers";
-import { motion } from "framer-motion";
 
 const companyStats = [
   { value: 200, suffix: "+", label: "Industry Partners" },
@@ -18,7 +18,6 @@ const companyStats = [
 export default function StatsSection({ stats = companyStats }) {
   return (
     <section className="py-20 bg-primary relative overflow-hidden">
-      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
       <div className="container mx-auto px-4 relative z-10">
         <StaggerContainer
           stagger={0.15}

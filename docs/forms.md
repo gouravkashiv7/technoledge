@@ -7,11 +7,14 @@ One form handles every enquiry. It is on the homepage and `/contact`, and sends 
 | General enquiry | `/contact` |
 | Centre of Excellence | `/contact?topic=centre-of-excellence` |
 | Course registration | `/contact?topic=courses` |
+| IT services | `/contact?topic=it-services` |
 | Hire through Workeva | `/contact?topic=hiring` |
-| Job application (adds a CV link field) | `/contact?topic=job-application` |
+| Job application (adds a CV upload) | `/contact?topic=job-application` |
 | Workux office space | `/contact?topic=office-space` |
 
 Replying to an enquiry email replies to the visitor.
+
+CVs arrive as email attachments and are not stored on the server. The form accepts PDF, DOC and DOCX files up to 3 MB. Open attachments with care, because the form checks the file type but does not scan for viruses.
 
 ## Set up Gmail sending
 
