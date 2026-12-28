@@ -4,18 +4,25 @@ import { site } from "@/lib/site";
 
 /** Sends an enquiry to the company inbox. Settings are described in docs/forms.md. */
 export async function sendEnquiry(enquiry: Enquiry) {
-  const { SMTP_USER, SMTP_PASS, SMTP_HOST, SMTP_PORT, CONTACT_FORM_TO } =
-    process.env;
-  if (!SMTP_USER || !SMTP_PASS)
-    throw new Error("SMTP_USER and SMTP_PASS must be set to send enquiries");
+  const {
+    EMAIL_USER,
+    EMAIL_APP_PASSWORD,
+    EMAIL_HOST,
+    EMAIL_PORT,
+    CONTACT_FORM_TO,
+  } = process.env;
+  if (!EMAIL_USER || !EMAIL_APP_PASSWORD)
+    throw new Error(
+      "EMAIL_USER and EMAIL_APP_PASSWORD must be set to send enquiries",
+    );
 
-  const port = Number(SMTP_PORT || 465);
+  const port = Number(EMAIL_PORT || 465);
   const transport = nodemailer.createTransport({
-    host: SMTP_HOST || "smtp.gmail.com",
+    host: EMAIL_HOST || "smtp.gmail.com",
     port,
     secure: port === 465,
     requireTLS: port !== 465,
-    auth: { user: SMTP_USER, pass: SMTP_PASS },
+    auth: { user: EMAIL_USER, pass: EMAIL_APP_PASSWORD },
     connectionTimeout: 10_000,
     greetingTimeout: 10_000,
     socketTimeout: 15_000,
@@ -27,8 +34,8 @@ export async function sendEnquiry(enquiry: Enquiry) {
     enquiry.topic;
 
   await transport.sendMail({
-    from: { name: `${site.name} website`, address: SMTP_USER },
-    to: CONTACT_FORM_TO || SMTP_USER,
+    from: { name: `${site.name} website`, address: EMAIL_USER },
+    to: CONTACT_FORM_TO || EMAIL_USER,
     replyTo: { name, address: enquiry.email },
     subject: `${topic}: ${name}`,
     text: [

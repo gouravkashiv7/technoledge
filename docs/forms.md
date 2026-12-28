@@ -16,7 +16,9 @@ Replying to an enquiry email replies to the visitor.
 
 CVs arrive as email attachments and are not stored on the server. The form accepts PDF, DOC and DOCX files up to 3 MB. Open attachments with care, because the form checks the file type but does not scan for viruses.
 
-## Set up Gmail sending
+## Set up email sending
+
+The form signs in to the mail server with an app password, not OAuth 2.0. These steps are for Gmail and Google Workspace.
 
 1. Turn on 2-Step Verification for the Google account that will send the email.
 2. Create an app password at https://myaccount.google.com/apppasswords. Do not use the normal account password.
@@ -24,13 +26,13 @@ CVs arrive as email attachments and are not stored on the server. The form accep
 
 | Variable | Value |
 |---|---|
-| `SMTP_USER` | The Gmail address that sends the email |
-| `SMTP_PASS` | The 16-character app password |
-| `CONTACT_FORM_TO` | The inbox that receives enquiries (defaults to `SMTP_USER`) |
+| `EMAIL_USER` | The address that sends the email |
+| `EMAIL_APP_PASSWORD` | The 16-character app password |
+| `CONTACT_FORM_TO` | Optional: the inbox that receives enquiries (defaults to `EMAIL_USER`) |
 
 For local development, copy `.env.example` to `.env.local` and fill it in. Git ignores `.env.local`. Never commit real values, because this repository is public.
 
-To use another mail provider, also set `SMTP_HOST` and `SMTP_PORT`. Port 465 uses TLS from the start; other ports must support STARTTLS.
+If Google does not host the address, use the mailbox password from your email provider and also set `EMAIL_HOST` and `EMAIL_PORT`. Port 465 uses TLS from the start; other ports must support STARTTLS.
 
 ## Hosting
 
