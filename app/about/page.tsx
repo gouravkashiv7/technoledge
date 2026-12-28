@@ -1,11 +1,12 @@
+import Image from "next/image";
 import { Card } from "@/components/ui/card";
 import { pageMetadata } from "@/lib/metadata";
 import {
   CallToAction,
   FeatureGrid,
+  LogoGrid,
   PageHero,
   Section,
-  TagList,
 } from "../components/PageSections";
 import Timeline from "../components/Timeline";
 
@@ -39,49 +40,49 @@ const values = [
 const team = [
   {
     name: "Anand Thakur",
-    initials: "AT",
+    image: "/images/team/anand-thakur.webp",
     role: "Founder",
     bio: "Leads financial and corporate development, and is passionate about closing the skills gap in education.",
   },
   {
     name: "Dr. Vikas Dhawan",
-    initials: "VD",
+    image: "/images/team/vikas-dhawan.webp",
     role: "Chief Operating Officer",
     bio: "Brings an academic and operations background to our cross-functional learning and development teams.",
   },
   {
     name: "Dr. Sandeep Inamdar",
-    initials: "SI",
+    image: "/images/team/sandeep-inamdar.webp",
     role: "Key Advisor",
     bio: "Advises on Project Based Learning. Former steering committee member of a European Commission project under Erasmus Mundus.",
   },
   {
     name: "GN Wang",
-    initials: "GW",
+    image: "/images/team/gn-wang.webp",
     role: "Resource Advisor",
     bio: "CEO of Hans Robot. Provides strategic advice on AI-based market research and business relations.",
   },
   {
     name: "Rehan Haque",
-    initials: "RH",
+    image: "/images/team/rehan-haque.webp",
     role: "IT Lead",
     bio: "Leads the IT team and ERP software, covering development, web design and product design.",
   },
   {
     name: "Satyanshu Srivastava",
-    initials: "SS",
+    image: "/images/team/satyanshu-srivastava.webp",
     role: "Strategic Manager",
     bio: "Guides brand, product and advertising strategy across consumer and enterprise work.",
   },
   {
     name: "Mohit Dhawan",
-    initials: "MD",
+    image: "/images/team/mohit-dhawan.webp",
     role: "Strategic Manager",
     bio: "Aligns growth strategy with our mission to deliver agile, high-quality technology solutions.",
   },
   {
     name: "Shweta Jha",
-    initials: "SJ",
+    image: "/images/team/shweta-jha.webp",
     role: "Talent Acquisition Manager",
     bio: "Oversees human resources, talent acquisition and development, and employee experience.",
   },
@@ -111,12 +112,13 @@ export default function AboutPage() {
           {team.map((person) => (
             <li key={person.name}>
               <Card className="h-full gap-2 p-6 rounded-2xl bg-surface border-accent/10 text-center items-center">
-                <div
-                  aria-hidden="true"
-                  className="w-20 h-20 rounded-full bg-linear-to-br from-accent to-accent-dark text-text-inverse font-display font-bold text-2xl flex items-center justify-center mb-2"
-                >
-                  {person.initials}
-                </div>
+                <Image
+                  src={person.image}
+                  alt=""
+                  width={112}
+                  height={112}
+                  className="w-28 h-28 rounded-full object-cover border-4 border-accent/20 mb-2"
+                />
                 <h3 className="font-bold text-lg text-text-primary">
                   {person.name}
                 </h3>
@@ -130,16 +132,28 @@ export default function AboutPage() {
         </ul>
       </Section>
       <Section title="Registrations and Affiliations" id="registrations">
-        <TagList
-          items={[
-            "MSME",
-            "Startup India",
-            "Government e-Marketplace (GeM)",
-            "NSDC",
-            "TSSC",
-            "UPDESCO",
-            "ASME",
-            "ISO",
+        <LogoGrid
+          logos={[
+            { name: "MSME", src: "/images/registrations/msme.webp" },
+            {
+              name: "Startup India",
+              src: "/images/registrations/startup.webp",
+            },
+            {
+              name: "Government e-Marketplace",
+              src: "/images/registrations/gem.webp",
+            },
+            {
+              name: "National Skill Development Corporation",
+              src: "/images/registrations/nsdc.webp",
+            },
+            {
+              name: "Telecom Sector Skill Council",
+              src: "/images/registrations/tssc.webp",
+            },
+            { name: "UPDESCO", src: "/images/registrations/updesco.webp" },
+            { name: "ASME", src: "/images/registrations/asme.webp" },
+            { name: "ISO 9001:2015", src: "/images/registrations/iso.webp" },
           ]}
         />
       </Section>

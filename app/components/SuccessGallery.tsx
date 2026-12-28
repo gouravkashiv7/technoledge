@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -12,7 +13,7 @@ export default function SuccessGallery() {
 
   const items = [
     {
-      icon: "groups",
+      image: "rit-campus-drive",
       tag: "Placement",
       tagColor: "text-accent",
       title: "Campus Drive at RIT, Berhampur",
@@ -20,7 +21,7 @@ export default function SuccessGallery() {
       extra: "",
     },
     {
-      icon: "lightbulb",
+      image: "mit-ipr-awareness",
       tag: "Workshop",
       tagColor: "text-blue-500",
       title: "IPR Awareness at MIT, Moradabad",
@@ -28,7 +29,7 @@ export default function SuccessGallery() {
       extra: "mt-12",
     },
     {
-      icon: "directions_car",
+      image: "car-assembly-training",
       tag: "Training",
       tagColor: "text-purple-500",
       title: "Car Assembly at MIT, Aurangabad",
@@ -36,7 +37,7 @@ export default function SuccessGallery() {
       extra: "",
     },
     {
-      icon: "solar_power",
+      image: "solar-training",
       tag: "Training",
       tagColor: "text-orange-500",
       title: "Solar Installation at CU Shah University",
@@ -44,7 +45,7 @@ export default function SuccessGallery() {
       extra: "mt-12",
     },
     {
-      icon: "work",
+      image: "bihar-rozgaar-mela",
       tag: "Event",
       tagColor: "text-pink-500",
       title: "Bihar Rozgaar Mela, Patna",
@@ -81,14 +82,14 @@ export default function SuccessGallery() {
               >
                 <Card className="h-full glass-card border-none overflow-hidden rounded-2xl p-2 bg-surface/30 backdrop-blur-md">
                   <div className="relative aspect-video overflow-hidden rounded-xl">
-                    <div className="w-full h-full bg-linear-to-br from-accent/20 to-accent-dark/30 flex items-center justify-center">
-                      <span
-                        aria-hidden="true"
-                        className={`material-icons-round text-7xl ${item.tagColor}`}
-                      >
-                        {item.icon}
-                      </span>
-                    </div>
+                    <Image
+                      src={`/images/events/${item.image}.webp`}
+                      alt=""
+                      fill
+                      sizes="320px"
+                      draggable={false}
+                      className="object-cover transition-transform duration-500 hover:scale-110"
+                    />
                   </div>
                   <CardHeader className="p-4 pb-2">
                     <Badge

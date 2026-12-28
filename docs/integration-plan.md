@@ -28,7 +28,7 @@ The navbar and footer are now in the shared layout. Add new pages to `site.pages
 | Page | Notes |
 |---|---|
 | `/services` and 8 service pages | Same services as the live site, with new wording. Content is in `lib/services.ts` |
-| `/gallery` | 19 dated events, no photos yet. Content is in `lib/gallery.ts` |
+| `/gallery` | 19 dated events, 18 with photos. Content is in `lib/gallery.ts` |
 | `/careers` | How to apply, with CV upload. No vacancies are listed |
 | `/blog` and 3 posts | New posts on the live blog's topics. Content is in `lib/posts.ts` |
 | `/privacy`, `/terms`, `/refund-policy` | See "Legal review" below |
@@ -47,7 +47,8 @@ Follow [launch.md](launch.md) to move the domain.
 
 ## Open items
 
-- **Photos and logos:** the live server refused direct image downloads (403). Phase 1 uses icons and initials. We need the original files from the owner.
+- **Photos and logos:** all images come from technoledgeindia.com and are in `public/images`. Check that you have consent from the people shown and permission to show each client, institution and registration logo. The academic logos include IIT Delhi, IIT Madras and NIT Tiruchirappalli.
+- **Workux photos:** the live site uses stock photos from a website template, so none are shown. Add real campus photos when you have them.
 - **Form email settings:** add `SMTP_USER`, `SMTP_PASS` and `CONTACT_FORM_TO` in the hosting dashboard, then send a real test message before launch.
 - **Hosting:** the new site needs hosting that runs Node.js. Confirm where it will run before phase 5.
 - **Legal review:** the privacy policy and terms are new. The live versions name a different company, cite US law, describe accounts and payments this site doesn't have, and allow personal data to be sold. The refund policy keeps the live rules in simpler words. A lawyer should review all three before launch, including the governing law, data retention and grievance contact details that Indian law may require.

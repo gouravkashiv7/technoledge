@@ -85,21 +85,21 @@ const cities = [
 const testimonials = [
   {
     name: "Puneet Bansal",
-    initials: "PB",
+    image: "/images/testimonials/puneet-bansal.webp",
     role: "Tech Mahindra",
     quote:
       "Technoledge team is my Go To company for all expertise I could envisage in Human Resource Management.",
   },
   {
     name: "Priyanka Choudhary",
-    initials: "PC",
+    image: "/images/testimonials/priyanka-choudhary.webp",
     role: "Capgemini",
     quote:
       "We have worked with Technoledge team for a number of years sourcing candidates with coding skills and have an excellent working relationship.",
   },
   {
     name: "Garima Kochar",
-    initials: "GK",
+    image: "/images/testimonials/garima-kochar.webp",
     role: "Ambuja Cements",
     quote:
       "I got the opportunity to work, in particular, with Technoledge on three projects for which the deliverables have been achieved with the full acceptance from our team.",

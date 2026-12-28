@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { galleryEvents } from "@/lib/gallery";
@@ -32,7 +33,18 @@ export default function GalleryPage() {
               .filter(({ date }) => date.startsWith(year))
               .map((event) => (
                 <li key={event.title} className="w-full sm:w-80">
-                  <Card className="h-full gap-3 p-6 rounded-2xl bg-surface border-accent/10">
+                  <Card className="h-full gap-3 p-6 rounded-2xl bg-surface border-accent/10 overflow-hidden">
+                    {event.image && (
+                      <div className="relative aspect-4/3 -mx-6 -mt-6 mb-2">
+                        <Image
+                          src={event.image.src}
+                          alt={event.image.alt}
+                          fill
+                          sizes="320px"
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
                     <Badge
                       variant="outline"
                       className="border-accent/30 text-accent"

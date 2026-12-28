@@ -3,7 +3,7 @@
 ## Before moving the domain
 
 - [ ] Get the policies reviewed and the open items in [integration-plan.md](integration-plan.md) settled
-- [ ] Add the original photos and logos
+- [ ] Confirm consent and permission for the photos and logos
 - [ ] Set up hosting that runs Node.js 20.9 or later and allows outgoing SMTP
 - [ ] Add the email settings from [forms.md](forms.md)
 - [ ] Deploy to a temporary address and send one test enquiry and one test job application with a CV

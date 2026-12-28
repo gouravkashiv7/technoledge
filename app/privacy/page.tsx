@@ -38,9 +38,9 @@ export default function PrivacyPage() {
         </li>
       </ul>
       <p>
-        Fonts and some images on this site load from Google and other external
-        services, which receive your IP address when your browser requests them.
-        This website does not set advertising or analytics cookies.
+        Icon fonts on this site load from Google, which receives your IP address
+        when your browser requests them. This website does not set advertising
+        or analytics cookies.
       </p>
       <h2>How we use your information</h2>
       <p>

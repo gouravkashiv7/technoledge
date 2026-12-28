@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -44,7 +45,13 @@ export default function Navbar() {
             transition={{ type: "spring", stiffness: 400 }}
           >
             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-linear-to-br from-accent to-accent-dark flex items-center justify-center shadow-glow">
-              <span className="text-white font-bold text-lg sm:text-xl">T</span>
+              <Image
+                src="/images/logo-shield.png"
+                alt=""
+                width={28}
+                height={28}
+                className="w-5 h-5 sm:w-7 sm:h-7 object-contain"
+              />
             </div>
             <span className="font-display font-bold text-lg sm:text-2xl tracking-tight text-text-primary">
               Technoledge

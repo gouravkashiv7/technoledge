@@ -1,37 +1,54 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FadeIn } from "./MotionWrappers";
+import Image from "next/image";
 import { Card } from "@/components/ui/card";
+import { FadeIn } from "./MotionWrappers";
 
 export default function InnovationLabs() {
   const labs = [
     {
       title: "IEC Group of Institutions",
+      image: "iec-lab-opening",
       place: "Greater Noida",
       date: "September 2022",
       extra: "",
     },
-    { title: "VITAM", place: "Odisha", date: "March 2022", extra: "mt-12" },
+    {
+      title: "VITAM",
+      image: "vitam-lab-opening",
+      place: "Odisha",
+      date: "March 2022",
+      extra: "mt-12",
+    },
     {
       title: "RIT",
+      image: "rit-lab-opening",
       place: "Berhampur, Odisha",
       date: "December 2021",
       extra: "",
     },
     {
       title: "NGF College of Engineering",
+      image: "ngf-lab-opening",
       place: "Palwal, Haryana",
       date: "April 2021",
       extra: "mt-12",
     },
     {
       title: "SR Group of Institutions",
+      image: "srgi-lab-opening",
       place: "Lucknow",
       date: "March 2021",
       extra: "",
     },
-    { title: "BNCET", place: "Lucknow", date: "March 2021", extra: "mt-12" },
+    {
+      title: "BNCET",
+      image: "bncet-lab-opening",
+      place: "Lucknow",
+      date: "March 2021",
+      extra: "mt-12",
+    },
   ];
 
   return (
@@ -63,14 +80,13 @@ export default function InnovationLabs() {
             >
               <Card className="h-full bg-surface/40 backdrop-blur-md rounded-2xl border-white/10 overflow-hidden relative group p-2">
                 <div className="w-full h-full bg-slate-200 dark:bg-slate-800 rounded-xl overflow-hidden relative">
-                  <div className="w-full h-full bg-linear-to-br from-accent to-accent-dark flex items-center justify-center">
-                    <span
-                      aria-hidden="true"
-                      className="material-icons-round text-8xl text-white/40"
-                    >
-                      biotech
-                    </span>
-                  </div>
+                  <Image
+                    src={`/images/events/${lab.image}.webp`}
+                    alt=""
+                    fill
+                    sizes="320px"
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
                   <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
                   <div className="absolute bottom-0 left-0 right-0 p-6">
                     <h4 className="text-white font-bold text-xl group-hover:text-accent transition-colors">

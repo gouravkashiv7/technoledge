@@ -1,22 +1,30 @@
 "use client";
 
-import { FadeIn } from "./MotionWrappers";
-import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
+import Image from "next/image";
+import { FadeIn } from "./MotionWrappers";
 
 export default function TrustedPartners() {
   const partners = [
-    "Denso Ten Minda",
-    "JBM",
-    "FuGenX Technologies",
-    "Mobulous Technologies",
-    "Hexagon Manufacturing Intelligence",
-    "Storemaven",
-    "Orpins",
-    "GreenSwapp",
-    "Tech Mahindra",
-    "Capgemini",
-    "Ambuja Cements",
+    { name: "Accenture", file: "accenture" },
+    { name: "Barclays", file: "barclays" },
+    { name: "Capgemini", file: "capgemini" },
+    { name: "Genpact", file: "genpact" },
+    { name: "Godrej", file: "godrej" },
+    { name: "HCL", file: "hcl" },
+    { name: "ACC", file: "acc" },
+    { name: "Power Grid", file: "powergrid" },
+    { name: "Allegiant", file: "allegiant" },
+    { name: "Maxar Technologies", file: "maxar" },
+    { name: "Maxwell Technologies", file: "maxwell" },
+    { name: "Cvent", file: "cvent" },
+    { name: "Serco", file: "serco" },
+    { name: "Abjayon", file: "abjayon" },
+    { name: "FuGenX", file: "fugenx" },
+    { name: "Storemaven", file: "storemaven" },
+    { name: "Orpins", file: "orpins" },
+    { name: "RiskLogic", file: "risklogic" },
+    { name: "Qualix", file: "qualix" },
   ];
 
   return (
@@ -30,19 +38,23 @@ export default function TrustedPartners() {
         <div className="relative w-full overflow-hidden mask-linear-fade">
           <motion.div
             animate={{ x: ["0%", "-50%"] }}
-            transition={{ ease: "linear", duration: 30, repeat: Infinity }}
-            className="flex *:mr-12 w-max items-center opacity-70 grayscale hover:grayscale-0 transition-all duration-500"
+            transition={{ ease: "linear", duration: 45, repeat: Infinity }}
+            className="flex *:mr-6 w-max items-center"
           >
-            {[...partners, ...partners].map((name, i) => (
-              <Badge
-                key={`${name}-${i}`}
-                variant="outline"
-                className="text-lg md:text-xl font-display font-medium text-slate-500 py-3 px-8 rounded-full border-white/5 bg-surface/30 backdrop-blur-sm whitespace-nowrap transition-all duration-500 hover:text-accent hover:border-accent group hover:scale-105"
+            {[...partners, ...partners].map(({ name, file }, i) => (
+              <div
+                key={`${name}-${i < partners.length}`}
+                aria-hidden={i >= partners.length}
+                className="relative w-40 h-24 shrink-0 rounded-2xl bg-white border border-accent/10"
               >
-                <span className="opacity-60 group-hover:opacity-100 transition-opacity">
-                  {name}
-                </span>
-              </Badge>
+                <Image
+                  src={`/images/clients/${file}.webp`}
+                  alt={name}
+                  fill
+                  sizes="160px"
+                  className="object-contain p-4"
+                />
+              </div>
             ))}
           </motion.div>
         </div>
