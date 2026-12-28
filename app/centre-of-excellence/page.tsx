@@ -121,14 +121,14 @@ export default function CentreOfExcellencePage() {
       <Section
         title="Inside the Smart Lab"
         intro="Equipment for hands-on projects across disciplines. Our course design puts 60% of learning into practice."
-        id="smart-lab"
+        id="smart-labs"
       >
         <TagList items={equipment} />
       </Section>
       <Section
         title="Career Development and Placement"
         intro="Skills, guidance and industry exposure that support students beyond the classroom."
-        id="careers"
+        id="career-development"
         alt
       >
         <FeatureGrid items={careers} columns={4} />

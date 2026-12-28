@@ -39,9 +39,11 @@ Registrations and affiliations are on `/about#registrations`.
 
 Contact, course registration and job applications use one form with spam protection. See [forms.md](forms.md) for setup.
 
-## Phase 5: switch over
+## Phase 5: switch over (code done, domain not moved)
 
-Redirect old addresses such as `/COE.html`, test, then move the domain.
+All 27 working page addresses on the old site redirect permanently to their new pages. The list is in `lib/redirects.ts`. The old login page has no replacement and shows the "page not found" page.
+
+Follow [launch.md](launch.md) to move the domain.
 
 ## Open items
 
@@ -56,6 +58,7 @@ Redirect old addresses such as `/COE.html`, test, then move the domain.
 
 ## Content left out on purpose
 
+- The 5 full blog posts (`post_1.html` to `post_5.html`): they include template filler, and their wording suggests they were copied. For example, one is addressed to "UK institutions". New posts cover the same topics.
 - "Complies with ISMS and SOC standards" (billing page) and "certified Salesforce consultants": add them once there is proof.
 - The original service page wording: one page names another company ("Itransition's team"), so it may have been copied.
 - A meeting with a political party official in the gallery: left out to keep the site neutral.
