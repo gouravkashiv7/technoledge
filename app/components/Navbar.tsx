@@ -14,7 +14,11 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const pathname = usePathname();
-  const navLinks = site.pages.filter((page) => page.href !== "/contact");
+  const navLinks = site.pages.filter((page) => page.menu);
+
+  // A service or blog post also highlights its parent page.
+  const isCurrent = (href: string) =>
+    pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -58,7 +62,7 @@ export default function Navbar() {
                 whileHover={{ y: -2, color: "var(--accent)" }}
                 className="text-slate-600 dark:text-slate-300 aria-[current=page]:text-accent! font-medium transition"
                 href={item.href}
-                aria-current={pathname === item.href ? "page" : undefined}
+                aria-current={isCurrent(item.href) ? "page" : undefined}
               >
                 {item.label}
               </MotionLink>
@@ -77,6 +81,7 @@ export default function Navbar() {
           <div className="flex xl:hidden items-center gap-2 sm:gap-3 shrink-0">
             <ThemeSwitcher />
             <button
+              type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
               className="w-10 h-10 flex flex-col items-center justify-center gap-1.5 rounded-lg bg-surface-alt transition-colors"
               aria-label="Toggle menu"
@@ -128,7 +133,7 @@ export default function Navbar() {
                   transition={{ delay: i * 0.08 }}
                   className="block text-lg font-medium text-slate-700 dark:text-slate-200 aria-[current=page]:text-accent! hover:text-accent transition-colors py-2 border-b border-slate-100 dark:border-white/10"
                   href={item.href}
-                  aria-current={pathname === item.href ? "page" : undefined}
+                  aria-current={isCurrent(item.href) ? "page" : undefined}
                   onClick={() => setMobileOpen(false)}
                 >
                   {item.label}

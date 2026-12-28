@@ -2,6 +2,7 @@ export const enquiryTopics = [
   { value: "general", label: "General enquiry" },
   { value: "centre-of-excellence", label: "Centre of Excellence" },
   { value: "courses", label: "Course registration" },
+  { value: "it-services", label: "IT services" },
   { value: "hiring", label: "Hire through Workeva" },
   { value: "job-application", label: "Job application" },
   { value: "office-space", label: "Workux office space" },
@@ -17,9 +18,11 @@ export const enquiryLimits = {
   name: 80,
   email: 254,
   phone: 20,
-  cvUrl: 500,
   message: 5000,
 } as const;
+
+/** The request limit in next.config.ts leaves room for this. */
+export const maxCvBytes = 3 * 1024 * 1024;
 
 export type EnquiryField =
   | "firstName"
@@ -27,7 +30,7 @@ export type EnquiryField =
   | "email"
   | "phone"
   | "topic"
-  | "cvUrl"
+  | "cv"
   | "message";
 
 export type EnquiryErrors = Partial<Record<EnquiryField, string>>;
@@ -38,7 +41,7 @@ export interface Enquiry {
   email: string;
   phone: string;
   topic: EnquiryTopic;
-  cvUrl: string;
+  cv?: { extension: string; content: Buffer };
   message: string;
 }
 
@@ -54,17 +57,30 @@ function readLine(form: FormData, field: string) {
     .trim();
 }
 
-function isWebUrl(value: string) {
-  try {
-    return ["http:", "https:"].includes(new URL(value).protocol);
-  } catch {
-    return false;
-  }
+/** Checks the file's first bytes, because its name and type can be faked. */
+const cvSignatures: Record<string, string> = {
+  pdf: "25504446",
+  docx: "504b0304",
+  doc: "d0cf11e0",
+};
+
+async function readCv(form: FormData) {
+  const file = form.get("cv");
+  if (!(file instanceof File) || file.size === 0) return {};
+  if (file.size > maxCvBytes) return { error: "Choose a file under 3 MB." };
+  const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
+  const content = Buffer.from(await file.arrayBuffer());
+  if (
+    !Object.hasOwn(cvSignatures, extension) ||
+    content.subarray(0, 4).toString("hex") !== cvSignatures[extension]
+  )
+    return { error: "Choose a PDF, DOC or DOCX file." };
+  return { cv: { extension, content } };
 }
 
-export function parseEnquiry(
+export async function parseEnquiry(
   form: FormData,
-): { enquiry: Enquiry } | { errors: EnquiryErrors } {
+): Promise<{ enquiry: Enquiry } | { errors: EnquiryErrors }> {
   const topic = readLine(form, "topic");
   const errors: EnquiryErrors = {};
   const values = {
@@ -72,7 +88,6 @@ export function parseEnquiry(
     lastName: readLine(form, "lastName"),
     email: readLine(form, "email"),
     phone: readLine(form, "phone"),
-    cvUrl: topic === "job-application" ? readLine(form, "cvUrl") : "",
     message: read(form, "message"),
   };
 
@@ -91,11 +106,9 @@ export function parseEnquiry(
     errors.email = "Enter a valid email address.";
   if (values.phone && !/^\+?[\d\s()-]{7,20}$/.test(values.phone))
     errors.phone = "Enter a valid phone number, or leave this blank.";
-  if (
-    values.cvUrl &&
-    (values.cvUrl.length > enquiryLimits.cvUrl || !isWebUrl(values.cvUrl))
-  )
-    errors.cvUrl = "Enter a full link that starts with https://.";
+  const { cv, error: cvError } =
+    topic === "job-application" ? await readCv(form) : {};
+  if (cvError) errors.cv = cvError;
   if (values.message.length < 10)
     errors.message = "Tell us a little more (at least 10 characters).";
   else if (values.message.length > enquiryLimits.message)
@@ -106,5 +119,5 @@ export function parseEnquiry(
     return { errors };
   }
   if (Object.keys(errors).length > 0) return { errors };
-  return { enquiry: { ...values, topic } };
+  return { enquiry: { ...values, topic, cv } };
 }

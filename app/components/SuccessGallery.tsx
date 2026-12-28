@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef } from "react";
-import { FadeIn } from "./MotionWrappers";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
+import Link from "next/link";
+import { useRef } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { FadeIn } from "./MotionWrappers";
 
 export default function SuccessGallery() {
   const carouselRef = useRef<HTMLDivElement>(null);
@@ -111,6 +112,14 @@ export default function SuccessGallery() {
           </motion.div>
         </div>
       </FadeIn>
+      <p className="text-center mt-8">
+        <Link
+          href="/gallery"
+          className="inline-flex items-center gap-2 font-bold text-accent-dark hover:underline"
+        >
+          View the full gallery
+        </Link>
+      </p>
     </section>
   );
 }

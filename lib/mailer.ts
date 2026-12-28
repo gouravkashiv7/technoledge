@@ -36,10 +36,15 @@ export async function sendEnquiry(enquiry: Enquiry) {
       `Name: ${name}`,
       `Email: ${enquiry.email}`,
       enquiry.phone && `Phone: ${enquiry.phone}`,
-      enquiry.cvUrl && `CV: ${enquiry.cvUrl}`,
       `\n${enquiry.message}`,
     ]
       .filter(Boolean)
       .join("\n"),
+    attachments: enquiry.cv && [
+      {
+        filename: `CV - ${name}.${enquiry.cv.extension}`,
+        content: enquiry.cv.content,
+      },
+    ],
   });
 }

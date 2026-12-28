@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   type ComponentProps,
   startTransition,
@@ -16,8 +17,8 @@ import {
   type EnquiryTopic,
   enquiryLimits,
   enquiryTopics,
+  maxCvBytes,
 } from "@/lib/enquiry";
-import { site } from "@/lib/site";
 import { submitEnquiry } from "../actions";
 
 const controlClass =
@@ -52,7 +53,7 @@ function TextField({
         name={name}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${name}-error` : undefined}
-        className={`${controlClass} h-12`}
+        className={`${controlClass} h-12 file:mr-3 file:h-full`}
         {...props}
       />
       <FieldError id={`${name}-error`} message={error} />
@@ -182,12 +183,17 @@ export default function EnquiryForm({
       </div>
       {topic === "job-application" && (
         <TextField
-          name="cvUrl"
-          label="Link to your CV (optional)"
-          type="url"
-          placeholder="https://"
-          maxLength={enquiryLimits.cvUrl}
-          error={errors.cvUrl}
+          name="cv"
+          label="CV (optional, PDF or Word, up to 3 MB)"
+          type="file"
+          accept=".pdf,.doc,.docx"
+          onChange={({ currentTarget }) => {
+            const tooLarge = (currentTarget.files?.[0]?.size ?? 0) > maxCvBytes;
+            currentTarget.setCustomValidity(
+              tooLarge ? "Choose a file under 3 MB." : "",
+            );
+          }}
+          error={errors.cv}
         />
       )}
       <div className="space-y-2">
@@ -231,9 +237,9 @@ export default function EnquiryForm({
       </Button>
       <p className="text-xs text-text-muted text-center">
         See our{" "}
-        <a href={site.legal.privacy} className="underline hover:text-accent">
+        <Link href="/privacy" className="underline hover:text-accent">
           privacy policy
-        </a>
+        </Link>
         .
       </p>
     </form>

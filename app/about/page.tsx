@@ -5,6 +5,7 @@ import {
   FeatureGrid,
   PageHero,
   Section,
+  TagList,
 } from "../components/PageSections";
 import Timeline from "../components/Timeline";
 
@@ -127,6 +128,20 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
+      </Section>
+      <Section title="Registrations and Affiliations" id="registrations">
+        <TagList
+          items={[
+            "MSME",
+            "Startup India",
+            "Government e-Marketplace (GeM)",
+            "NSDC",
+            "TSSC",
+            "UPDESCO",
+            "ASME",
+            "ISO",
+          ]}
+        />
       </Section>
       <CallToAction
         title="Work with us"

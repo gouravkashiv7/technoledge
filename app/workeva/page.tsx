@@ -126,9 +126,9 @@ export default function WorkevaPage() {
       <TrustedPartners />
       <CallToAction
         title="Looking for a job?"
-        text="Send us your details and a link to your CV."
-        href="/contact?topic=job-application"
-        label="Apply Now"
+        text="Send us your details and your CV."
+        href="/careers"
+        label="View Careers"
       />
       <CallToAction
         title="Hire with Workeva"

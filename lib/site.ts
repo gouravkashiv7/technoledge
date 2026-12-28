@@ -15,18 +15,27 @@ export const site = {
     instagram: "https://www.instagram.com/technoledgeindia/",
     youtube: "https://www.youtube.com/channel/UCw0FVJVB_JmP6lkkfNs_6Iw",
   },
+  /** Pages in the footer and sitemap. Those with `menu` are in the navbar too. */
   pages: [
-    { label: "Home", href: "/" },
-    { label: "About", href: "/about" },
-    { label: "Centre of Excellence", href: "/centre-of-excellence" },
-    { label: "Courses", href: "/courses" },
-    { label: "Workeva", href: "/workeva" },
-    { label: "Workux", href: "/workux" },
-    { label: "Contact", href: "/contact" },
+    { label: "Home", href: "/", menu: true },
+    { label: "About", href: "/about", menu: true },
+    {
+      label: "Centre of Excellence",
+      href: "/centre-of-excellence",
+      menu: true,
+    },
+    { label: "Courses", href: "/courses", menu: true },
+    { label: "Services", href: "/services", menu: true },
+    { label: "Workeva", href: "/workeva", menu: true },
+    { label: "Workux", href: "/workux", menu: true },
+    { label: "Gallery", href: "/gallery", menu: false },
+    { label: "Careers", href: "/careers", menu: false },
+    { label: "Blog", href: "/blog", menu: false },
+    { label: "Contact", href: "/contact", menu: false },
   ],
-  // Hosted on the current live site until these pages are migrated (phase 3).
-  legal: {
-    privacy: "https://www.technoledgeindia.com/privacy.html",
-    terms: "https://www.technoledgeindia.com/termsofuse.html",
-  },
+  legalPages: [
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms of Use", href: "/terms" },
+    { label: "Refund Policy", href: "/refund-policy" },
+  ],
 } as const;
