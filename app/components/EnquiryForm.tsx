@@ -10,7 +10,7 @@ import {
   useState,
 } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { controlClass, Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
   type EnquiryField,
@@ -21,13 +21,12 @@ import {
 } from "@/lib/enquiry";
 import { submitEnquiry } from "../actions";
 
-const controlClass =
-  "bg-surface/50 border-accent/20 focus:ring-accent focus:border-accent transition-all duration-300";
+const labelClass = "block text-sm font-medium text-graphite";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} className="text-sm text-red-600 dark:text-red-400">
+    <p id={id} className="text-sm text-red-700">
       {message}
     </p>
   );
@@ -45,7 +44,7 @@ function TextField({
 }) {
   return (
     <div className="space-y-2">
-      <label htmlFor={name} className="text-sm font-medium text-text-secondary">
+      <label htmlFor={name} className={labelClass}>
         {label}
       </label>
       <Input
@@ -53,7 +52,7 @@ function TextField({
         name={name}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${name}-error` : undefined}
-        className={`${controlClass} h-12 file:mr-3 file:h-full`}
+        className="file:mr-3 file:h-full file:font-medium file:text-blue-700"
         {...props}
       />
       <FieldError id={`${name}-error`} message={error} />
@@ -83,23 +82,9 @@ export default function EnquiryForm({
 
   if (state.status === "sent") {
     return (
-      <div
-        ref={sentRef}
-        tabIndex={-1}
-        className="text-center py-16 outline-none"
-      >
-        <span
-          aria-hidden="true"
-          className="material-icons-round text-6xl! text-accent"
-        >
-          check_circle
-        </span>
-        <h3 className="text-2xl font-bold text-text-primary mt-4">
-          Thank you for your message
-        </h3>
-        <p className="text-text-secondary mt-2">
-          Our team will reply to you by email.
-        </p>
+      <div ref={sentRef} tabIndex={-1} className="py-10 outline-none">
+        <h3 className="text-sub">Thank you for your message</h3>
+        <p className="mt-2">Our team will reply to you by email.</p>
       </div>
     );
   }
@@ -154,10 +139,7 @@ export default function EnquiryForm({
         />
       </div>
       <div className="space-y-2">
-        <label
-          htmlFor="topic"
-          className="text-sm font-medium text-text-secondary"
-        >
+        <label htmlFor="topic" className={labelClass}>
           Topic
         </label>
         <select
@@ -167,14 +149,10 @@ export default function EnquiryForm({
           onChange={(event) => setTopic(event.target.value)}
           aria-invalid={Boolean(errors.topic)}
           aria-describedby={errors.topic ? "topic-error" : undefined}
-          className={`${controlClass} h-12 w-full rounded-md border px-3 text-text-primary`}
+          className={`${controlClass} h-12`}
         >
           {enquiryTopics.map(({ value, label }) => (
-            <option
-              key={value}
-              value={value}
-              className="bg-surface text-text-primary"
-            >
+            <option key={value} value={value}>
               {label}
             </option>
           ))}
@@ -197,10 +175,7 @@ export default function EnquiryForm({
         />
       )}
       <div className="space-y-2">
-        <label
-          htmlFor="message"
-          className="text-sm font-medium text-text-secondary"
-        >
+        <label htmlFor="message" className={labelClass}>
           Message
         </label>
         <Textarea
@@ -211,33 +186,30 @@ export default function EnquiryForm({
           maxLength={enquiryLimits.message}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : undefined}
-          className={`${controlClass} min-h-30`}
         />
         <FieldError id="message-error" message={errors.message} />
       </div>
-      <div aria-hidden="true" className="absolute -left-2500 w-px h-px">
+      <div aria-hidden="true" className="absolute -left-[9999px] size-px">
         <label htmlFor="website">Leave this field empty</label>
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
       {state.message && (
         <p
           role="alert"
-          className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-text-primary"
+          className="rounded-control border border-red-700 bg-red-50 p-4 text-sm text-graphite"
         >
           {state.message}
         </p>
       )}
-      <Button
-        type="submit"
-        size="lg"
-        disabled={pending}
-        className="w-full h-14 bg-accent hover:bg-accent-dark text-text-inverse font-bold rounded-xl shadow-glow"
-      >
-        {pending ? "Sending…" : "Send Message"}
+      <Button type="submit" disabled={pending} className="w-full">
+        {pending ? "Sending…" : "Send enquiry"}
       </Button>
-      <p className="text-xs text-text-muted text-center">
+      <p className="text-sm">
         See our{" "}
-        <Link href="/privacy" className="underline hover:text-accent">
+        <Link
+          href="/privacy"
+          className="text-blue-700 underline underline-offset-4"
+        >
           privacy policy
         </Link>
         .

@@ -25,6 +25,9 @@ export const oldPages: Record<string, string> = {
   "post_3.html": "/blog/national-education-policy-2020",
   "post_4.html": "/blog/national-education-policy-2020",
   "post_5.html": "/blog/building-research-skills",
+  "blog-single-small.html": "/gallery",
+  "blog-single.html": "/gallery",
+  "portfolio-single-gallery.html": "/gallery",
   "privacy.html": "/privacy",
   "termsofuse.html": "/terms",
 };

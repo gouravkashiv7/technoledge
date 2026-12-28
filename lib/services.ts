@@ -2,11 +2,10 @@ import type { Feature } from "@/app/components/PageSections";
 
 export interface Service {
   slug: string;
-  icon: string;
   title: string;
   tagline: string;
   summary: string;
-  offerings: Omit<Feature, "icon">[];
+  offerings: Feature[];
   extrasTitle: string;
   extras: string[];
 }
@@ -14,24 +13,23 @@ export interface Service {
 export const services: Service[] = [
   {
     slug: "cloud",
-    icon: "cloud_queue",
-    title: "Cloud Services",
+    title: "Cloud services",
     tagline: "Architecture design and implementation",
     summary:
       "Plan, build and run cloud systems that fit your business, from the first readiness check to ongoing maintenance.",
     offerings: [
       {
-        title: "Strategy Consulting",
+        title: "Strategy consulting",
         description:
           "Set a clear cloud adoption plan before you move anything.",
       },
       {
-        title: "Infrastructure Analysis",
+        title: "Infrastructure analysis",
         description:
           "Review your current systems and estimate the effort and cost of moving.",
       },
       {
-        title: "Technology Selection",
+        title: "Technology selection",
         description:
           "Choose the cloud tools and platforms that suit your needs.",
       },
@@ -41,7 +39,7 @@ export const services: Service[] = [
           "Move existing software to the cloud and improve it along the way.",
       },
       {
-        title: "Cloud Development",
+        title: "Cloud development",
         description:
           "Build new applications designed for the cloud from the start.",
       },
@@ -51,7 +49,7 @@ export const services: Service[] = [
           "Connect cloud apps with your on-site systems and other clouds.",
       },
     ],
-    extrasTitle: "Deployment Models",
+    extrasTitle: "Deployment models",
     extras: [
       "Public cloud",
       "Private cloud",
@@ -61,7 +59,6 @@ export const services: Service[] = [
   },
   {
     slug: "salesforce",
-    icon: "groups",
     title: "Salesforce",
     tagline: "Consulting and development",
     summary:
@@ -73,17 +70,17 @@ export const services: Service[] = [
           "Clean and move your data, and map your workflows to Salesforce.",
       },
       {
-        title: "Custom Integration",
+        title: "Custom integration",
         description:
           "Tailor dashboards and apps, and connect your other data sources.",
       },
       {
-        title: "User Adoption",
+        title: "User adoption",
         description:
           "Help your team settle in with onboarding and continued support.",
       },
       {
-        title: "Process Automation",
+        title: "Process automation",
         description: "Save time and reduce errors in day-to-day operations.",
       },
       {
@@ -95,7 +92,7 @@ export const services: Service[] = [
         description: "Build web and mobile apps that extend Salesforce.",
       },
     ],
-    extrasTitle: "Where It Helps",
+    extrasTitle: "Where it helps",
     extras: [
       "Customer management",
       "Business process management",
@@ -105,7 +102,6 @@ export const services: Service[] = [
   },
   {
     slug: "blockchain",
-    icon: "link",
     title: "Blockchain",
     tagline: "Consulting and development",
     summary:
@@ -120,23 +116,23 @@ export const services: Service[] = [
         description: "Check design, logic, performance and resilience.",
       },
       {
-        title: "Security Assessment",
+        title: "Security assessment",
         description: "Find weak points and strengthen your solution.",
       },
       {
-        title: "Smart Contracts",
+        title: "Smart contracts",
         description: "Automate agreements and transactions.",
       },
       {
-        title: "Decentralised Apps",
+        title: "Decentralised apps",
         description: "Build and integrate dApps into your operations.",
       },
       {
-        title: "Private Blockchains",
+        title: "Private blockchains",
         description: "Share data between trusted parties on your own network.",
       },
     ],
-    extrasTitle: "Also Available",
+    extrasTitle: "Also available",
     extras: [
       "NFT development",
       "DeFi development",
@@ -146,30 +142,29 @@ export const services: Service[] = [
   },
   {
     slug: "analytics",
-    icon: "insights",
     title: "Analytics",
     tagline: "Data science and business intelligence",
     summary:
       "Turn your data into decisions, from simple dashboards to machine learning.",
     offerings: [
       {
-        title: "Data Strategy",
+        title: "Data strategy",
         description: "Find the use cases that will make the most difference.",
       },
       {
-        title: "Data Quality",
+        title: "Data quality",
         description: "Check whether your data is accurate and well structured.",
       },
       {
-        title: "Data Preparation",
+        title: "Data preparation",
         description: "Clean and organise data so you can rely on it.",
       },
       {
-        title: "Business Intelligence",
+        title: "Business intelligence",
         description: "Build reports and dashboards your teams will use.",
       },
       {
-        title: "Machine Learning",
+        title: "Machine learning",
         description:
           "Train and deploy models that find patterns and make forecasts.",
       },
@@ -178,7 +173,7 @@ export const services: Service[] = [
         description: "Collect and use data from connected devices.",
       },
     ],
-    extrasTitle: "Types of Analysis",
+    extrasTitle: "Types of analysis",
     extras: [
       "Descriptive",
       "Predictive",
@@ -188,40 +183,39 @@ export const services: Service[] = [
   },
   {
     slug: "education-software",
-    icon: "school",
-    title: "Education Software",
+    title: "Education software",
     tagline: "Learning and academic management",
     summary:
       "Software that helps institutions teach, assess and manage in one place.",
     offerings: [
       {
-        title: "Academic Software",
+        title: "Academic software",
         description: "Manage learning and track student progress.",
       },
       {
-        title: "Learning Management",
+        title: "Learning management",
         description: "Host lessons, quizzes and records in one system.",
       },
       {
-        title: "E-learning Platforms",
+        title: "E-learning platforms",
         description:
           "Give learners access from any device, in the cloud or on site.",
       },
       {
-        title: "Education Apps",
+        title: "Education apps",
         description:
           "Handle scheduling, attendance, online tests and accounts.",
       },
       {
-        title: "Business Training",
+        title: "Business training",
         description: "Onboard and train staff, and see how well it works.",
       },
       {
-        title: "Self-paced Learning",
+        title: "Self-paced learning",
         description: "Let learners study at their own speed.",
       },
     ],
-    extrasTitle: "What You Gain",
+    extrasTitle: "What you gain",
     extras: [
       "Engaged learners",
       "Supported teachers",
@@ -231,39 +225,38 @@ export const services: Service[] = [
   },
   {
     slug: "product-development",
-    icon: "rocket_launch",
-    title: "Product Development",
+    title: "Product development",
     tagline: "Software product engineering",
     summary:
       "Take a product from idea to launch, and keep improving it afterwards.",
     offerings: [
       {
-        title: "Product Consulting",
+        title: "Product consulting",
         description: "Test whether your idea works before you invest in it.",
       },
       {
-        title: "Product Design",
+        title: "Product design",
         description:
           "Create clear, attractive interfaces based on user research.",
       },
       {
-        title: "MVP Development",
+        title: "MVP development",
         description: "Build a first version and learn from real feedback.",
       },
       {
-        title: "Custom Development",
+        title: "Custom development",
         description: "Get a product built around your strategy.",
       },
       {
-        title: "Product Upgrades",
+        title: "Product upgrades",
         description: "Add features your customers ask for.",
       },
       {
-        title: "SaaS Development",
+        title: "SaaS development",
         description: "Build subscription software that can grow.",
       },
     ],
-    extrasTitle: "Also Available",
+    extrasTitle: "Also available",
     extras: [
       "Outsourced developers",
       "In-product analytics",
@@ -272,57 +265,55 @@ export const services: Service[] = [
   },
   {
     slug: "test-automation",
-    icon: "fact_check",
-    title: "Test Automation and Quality",
+    title: "Test automation and quality",
     tagline: "Software testing",
     summary:
       "Find problems before your users do, with manual and automated testing.",
     offerings: [
       {
-        title: "Functional Testing",
+        title: "Functional testing",
         description: "Check that every feature does what it should.",
       },
       {
-        title: "Performance Testing",
+        title: "Performance testing",
         description: "See how your software copes with heavy use.",
       },
       {
-        title: "Usability Testing",
+        title: "Usability testing",
         description: "Learn how easy your product is for real people.",
       },
       {
-        title: "Compatibility Testing",
+        title: "Compatibility testing",
         description: "Test across browsers, devices and operating systems.",
       },
       {
-        title: "Manual Testing",
+        title: "Manual testing",
         description: "Explore the product by hand to find hidden issues.",
       },
       {
-        title: "Automated Testing",
+        title: "Automated testing",
         description: "Repeat checks quickly each time you make a change.",
       },
     ],
-    extrasTitle: "What We Test",
+    extrasTitle: "What we test",
     extras: ["Web apps", "Desktop apps", "Mobile apps"],
   },
   {
     slug: "billing-insurance",
-    icon: "receipt_long",
-    title: "Billing and Insurance",
+    title: "Billing and insurance",
     tagline: "Medical billing support",
     summary: "Reduce paperwork for medical practices and keep claims moving.",
     offerings: [
       {
-        title: "Billing and Collection",
+        title: "Billing and collection",
         description: "Submit claims on time and follow up on older ones.",
       },
       {
-        title: "Insurance Verification",
+        title: "Insurance verification",
         description: "Confirm patient eligibility before treatment.",
       },
       {
-        title: "Denial Management",
+        title: "Denial management",
         description: "Find out why claims are refused and fix the cause.",
       },
       {
@@ -330,15 +321,15 @@ export const services: Service[] = [
         description: "Handle the paperwork to join insurance networks.",
       },
       {
-        title: "Patient Statements",
+        title: "Patient statements",
         description: "Send clear bills that patients can understand.",
       },
       {
-        title: "Revenue Reports",
+        title: "Revenue reports",
         description: "See how your billing performs, whenever you need to.",
       },
     ],
-    extrasTitle: "Also Available",
+    extrasTitle: "Also available",
     extras: [
       "Patient data entry",
       "Payment posting",

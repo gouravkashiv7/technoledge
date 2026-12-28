@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Card } from "@/components/ui/card";
 import { pageMetadata } from "@/lib/metadata";
 import { services } from "@/lib/services";
+import { Arrow } from "../components/Icons";
 import {
   CallToAction,
   PageHero,
@@ -18,36 +18,36 @@ export const metadata = pageMetadata(
 export default function ServicesPage() {
   return (
     <>
-      <PageHero eyebrow="IT Services" title="Technology that moves you forward">
-        Tell us what you want to achieve. Our teams can plan it, build it, test
-        it and support it.
+      <PageHero
+        eyebrow="Solutions"
+        title="Technology services and IT outsourcing"
+      >
+        Our teams plan, build, test and support software and data systems for
+        businesses and institutions.
       </PageHero>
-      <Section title="What We Do" alt>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <Section title="Services" split>
+        <ul className="border-b border-line">
           {services.map((service) => (
-            <li key={service.slug}>
-              <Card className="relative h-full gap-3 p-6 rounded-2xl bg-surface border-accent/10 hover:border-accent/50 focus-within:border-accent transition-colors">
-                <span
-                  aria-hidden="true"
-                  className="material-icons-round text-4xl! text-accent"
-                >
-                  {service.icon}
-                </span>
-                <h3 className="text-lg font-bold text-text-primary">
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="after:absolute after:inset-0"
-                  >
+            <li key={service.slug} className="reveal border-t border-line">
+              <Link
+                href={`/services/${service.slug}`}
+                className="group flex items-center justify-between gap-6 py-6"
+              >
+                <span>
+                  <h3 className="text-sub transition-colors duration-200 group-hover:text-blue-700">
                     {service.title}
-                  </Link>
-                </h3>
-                <p className="text-sm text-text-secondary">{service.tagline}</p>
-              </Card>
+                  </h3>
+                  <span className="mt-1 block">{service.summary}</span>
+                </span>
+                <span className="shrink-0 text-blue-700 transition-transform duration-200 group-hover:translate-x-1">
+                  <Arrow />
+                </span>
+              </Link>
             </li>
           ))}
         </ul>
       </Section>
-      <Section title="We Also Help With">
+      <Section title="Related capabilities" split alt>
         <TagList
           items={[
             "Cybersecurity",
@@ -59,8 +59,8 @@ export default function ServicesPage() {
         />
       </Section>
       <CallToAction
-        title="Start a project"
-        text="Share your requirements and we'll suggest a way forward."
+        title="Discuss your requirements"
+        text="Share your project, timeline and existing systems."
         href="/contact?topic=it-services"
       />
     </>

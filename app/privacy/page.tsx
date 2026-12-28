@@ -27,20 +27,13 @@ export default function PrivacyPage() {
         for job applications, your CV.
       </p>
       <h2>Information collected automatically</h2>
-      <ul>
-        <li>
-          Your IP address, which our server uses to limit repeated form
-          submissions. Our hosting provider may also record it in server logs.
-        </li>
-        <li>
-          Your colour theme, which is saved in your own browser and not sent to
-          us.
-        </li>
-      </ul>
       <p>
-        Icon fonts on this site load from Google, which receives your IP address
-        when your browser requests them. This website does not set advertising
-        or analytics cookies.
+        Our server uses your IP address to limit repeated form submissions. Our
+        hosting provider may also record it in server logs.
+      </p>
+      <p>
+        Fonts and images load from this website, not from other companies. This
+        website does not set advertising or analytics cookies.
       </p>
       <h2>How we use your information</h2>
       <p>

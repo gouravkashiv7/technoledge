@@ -1,8 +1,10 @@
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import {
   CallToAction,
-  FeatureGrid,
+  FeatureList,
   PageHero,
   Section,
   Steps,
@@ -10,31 +12,28 @@ import {
 
 export const metadata = pageMetadata(
   "Careers",
-  "Build your career with Technoledge. Send us your CV and tell us about the work you want to do.",
+  "Work with Technoledge. Send your CV and tell us about the work you want to do.",
   "/careers",
 );
 
 const reasons = [
   {
-    icon: "school",
-    title: "Keep Learning",
-    description: "A culture of continuous learning supports new ideas.",
+    title: "Learning",
+    description: "Continuous learning is part of how we work.",
   },
   {
-    icon: "emoji_events",
-    title: "Be Recognised",
-    description: "We recognise and reward talent that helps us move forward.",
+    title: "Recognition",
+    description: "We recognise and reward people who move our work forward.",
   },
   {
-    icon: "diversity_3",
-    title: "Grow Together",
-    description: "Your goals and our shared vision advance side by side.",
+    title: "Development",
+    description: "Your goals and the company\u2019s advance together.",
   },
 ];
 
 const steps = [
   {
-    title: "Tell us about you",
+    title: "Introduce yourself",
     description: "Send your details, the role you want and your experience.",
   },
   {
@@ -43,28 +42,37 @@ const steps = [
   },
   {
     title: "Hear from our team",
-    description: "If there's a match, we'll contact you about the next step.",
+    description:
+      "If there is a match, we will contact you about the next step.",
   },
 ];
 
 export default function CareersPage() {
   return (
     <>
-      <PageHero eyebrow="Careers" title="Build your future with us">
-        We look for capable, forward-looking self-starters who want to improve
-        education and skills in India.
+      <PageHero
+        eyebrow="Careers"
+        title="Work on technology and education across India"
+        actions={
+          <Button asChild>
+            <Link href="/contact?topic=job-application">Apply now</Link>
+          </Button>
+        }
+      >
+        We look for capable self-starters who want to improve education and
+        skills in India.
       </PageHero>
-      <Section title="Why Join Us" alt>
-        <FeatureGrid items={reasons} />
+      <Section title="Working here" split>
+        <FeatureList items={reasons} columns={1} />
       </Section>
-      <Section title="How to Apply">
+      <Section title="How to apply" alt>
         <Steps items={steps} />
       </Section>
       <CallToAction
         title="Send your application"
-        text={`Technoledge never asks for money for a job offer. Questions? Write to ${site.hrEmail}.`}
+        text={`Technoledge never asks for money for a job offer. For questions, write to ${site.hrEmail}.`}
         href="/contact?topic=job-application"
-        label="Apply Now"
+        label="Apply now"
       />
     </>
   );

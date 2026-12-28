@@ -8,34 +8,122 @@ export const site = {
   phone: { label: "+91 70652 22752", href: "tel:+917065222752" },
   address:
     "Incubation Cell, Plot No. 4, Surajpur-Kasna Road, Institutional Area, Knowledge Park I, Greater Noida, Uttar Pradesh 201310",
-  social: {
-    facebook: "https://www.facebook.com/technoledgeindia",
-    twitter: "https://twitter.com/technoledgeIND",
-    linkedin: "https://www.linkedin.com/company/technoledgeindia",
-    instagram: "https://www.instagram.com/technoledgeindia/",
-    youtube: "https://www.youtube.com/channel/UCw0FVJVB_JmP6lkkfNs_6Iw",
-  },
-  /** Pages in the footer and sitemap. Those with `menu` are in the navbar too. */
-  pages: [
-    { label: "Home", href: "/", menu: true },
-    { label: "About", href: "/about", menu: true },
+  social: [
     {
-      label: "Centre of Excellence",
-      href: "/centre-of-excellence",
-      menu: true,
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/technoledgeindia",
     },
-    { label: "Courses", href: "/courses", menu: true },
-    { label: "Services", href: "/services", menu: true },
-    { label: "Workeva", href: "/workeva", menu: true },
-    { label: "Workux", href: "/workux", menu: true },
-    { label: "Gallery", href: "/gallery", menu: false },
-    { label: "Careers", href: "/careers", menu: false },
-    { label: "Blog", href: "/blog", menu: false },
-    { label: "Contact", href: "/contact", menu: false },
-  ],
-  legalPages: [
-    { label: "Privacy Policy", href: "/privacy" },
-    { label: "Terms of Use", href: "/terms" },
-    { label: "Refund Policy", href: "/refund-policy" },
+    {
+      label: "YouTube",
+      href: "https://www.youtube.com/channel/UCw0FVJVB_JmP6lkkfNs_6Iw",
+    },
+    { label: "Facebook", href: "https://www.facebook.com/technoledgeindia" },
+    { label: "Instagram", href: "https://www.instagram.com/technoledgeindia/" },
+    { label: "X (Twitter)", href: "https://twitter.com/technoledgeIND" },
   ],
 } as const;
+
+export interface NavLink {
+  label: string;
+  href: string;
+  note?: string;
+}
+
+export interface NavItem extends NavLink {
+  children?: NavLink[];
+}
+
+/** The main menu. An item with children opens a panel. */
+export const navigation: NavItem[] = [
+  {
+    label: "Company",
+    href: "/about",
+    children: [
+      {
+        label: "About Technoledge",
+        href: "/about",
+        note: "Vision, mission and history",
+      },
+      {
+        label: "Leadership and team",
+        href: "/about#team",
+        note: "The people behind our work",
+      },
+      {
+        label: "Registrations",
+        href: "/about#registrations",
+        note: "Registrations and affiliations",
+      },
+      { label: "Careers", href: "/careers", note: "Work with us" },
+      {
+        label: "Insights",
+        href: "/blog",
+        note: "Articles on education and research",
+      },
+    ],
+  },
+  {
+    label: "Solutions",
+    href: "/services",
+    children: [
+      {
+        label: "Smart laboratories",
+        href: "/centre-of-excellence#smart-labs",
+        note: "Equipment and lab set-up",
+      },
+      {
+        label: "IT outsourcing",
+        href: "/services",
+        note: "Software, cloud, data and testing",
+      },
+      {
+        label: "Recruitment",
+        href: "/workeva",
+        note: "Hiring and campus drives",
+      },
+      {
+        label: "Corporate training",
+        href: "/courses",
+        note: "Technical and professional skills",
+      },
+      {
+        label: "Career development",
+        href: "/centre-of-excellence#career-development",
+        note: "Internships and placements",
+      },
+    ],
+  },
+  { label: "Centre of Excellence", href: "/centre-of-excellence" },
+  { label: "Training", href: "/courses" },
+  { label: "Our Work", href: "/gallery" },
+  {
+    label: "Platforms",
+    href: "/workeva",
+    children: [
+      {
+        label: "Workeva",
+        href: "/workeva",
+        note: "Recruitment and assessment",
+      },
+      { label: "Workux", href: "/workux", note: "Managed office spaces" },
+    ],
+  },
+];
+
+/** Every page that belongs in the sitemap, apart from services and posts. */
+export const sitePaths = [
+  "/",
+  "/about",
+  "/centre-of-excellence",
+  "/courses",
+  "/services",
+  "/workeva",
+  "/workux",
+  "/gallery",
+  "/careers",
+  "/blog",
+  "/contact",
+  "/privacy",
+  "/terms",
+  "/refund-policy",
+];

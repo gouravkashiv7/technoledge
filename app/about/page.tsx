@@ -1,39 +1,63 @@
 import Image from "next/image";
-import { Card } from "@/components/ui/card";
 import { pageMetadata } from "@/lib/metadata";
+import { registrations } from "@/lib/organisations";
 import {
   CallToAction,
-  FeatureGrid,
+  FeatureList,
   LogoGrid,
   PageHero,
   Section,
 } from "../components/PageSections";
-import Timeline from "../components/Timeline";
 
 export const metadata = pageMetadata(
-  "About Us",
-  "Meet Technoledge: our vision, mission, culture, history and the team helping institutions and students across India.",
+  "About Technoledge",
+  "Technoledge builds laboratories, trains people and delivers technology projects for institutions and businesses across India. Read about our history, values and team.",
   "/about",
 );
 
 const values = [
   {
-    icon: "visibility",
-    title: "Our Vision",
+    title: "Vision",
     description:
-      "Build strong customer relationships through exceptional service with integrity, honesty and fairness, while respecting deadlines and budgets.",
+      "Build strong customer relationships through service with integrity, honesty and fairness, while respecting deadlines and budgets.",
   },
   {
-    icon: "flag",
-    title: "Our Mission",
+    title: "Mission",
     description:
-      "Deliver work that is agile, on time, high in quality and cost-effective, supported by a team that never stops learning.",
+      "Deliver work that is agile, on time, high in quality and cost-effective, supported by a team that keeps learning.",
   },
   {
-    icon: "diversity_3",
-    title: "Our Culture",
+    title: "Culture",
     description:
-      "We value capable, forward-looking self-starters, and we recognise the talent that helps us achieve our shared goals.",
+      "We value capable, forward-looking self-starters, and we recognise the talent that helps us achieve shared goals.",
+  },
+];
+
+const history = [
+  {
+    year: "2010",
+    title: "Founded",
+    text: "Technoledge begins its work to connect academia and industry.",
+  },
+  {
+    year: "2015",
+    title: "Company registration",
+    text: "Moved out of incubation and registered as a company to serve academic institutions.",
+  },
+  {
+    year: "2017",
+    title: "Design and analysis",
+    text: "Added design and analysis services for industrial projects.",
+  },
+  {
+    year: "2019",
+    title: "Centre of Excellence",
+    text: "Launched the Centre of Excellence programme for educational institutions.",
+  },
+  {
+    year: "2021",
+    title: "Growth across India",
+    text: "Expanded to more than 24 Centres of Excellence for project based learning and research.",
   },
 ];
 
@@ -91,75 +115,77 @@ const team = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About Us" title="Empowering Excellence">
-        We are a company with an Indian mind, an Indian heart and an Indian
-        soul. Through applied education and well-equipped labs, we prepare
-        students to meet global challenges with confidence.
+      <PageHero
+        eyebrow="Company"
+        title="A technology and education company built on applied work"
+        image={{
+          src: "/images/events/srgi-lab-opening.webp",
+          alt: "Delegates outside SR Institute of Management and Technology, Lucknow",
+        }}
+      >
+        Since 2010 we have helped institutions teach through practice, with
+        laboratories, training and direct links to industry.
       </PageHero>
-      <Section title="What Drives Us" alt>
-        <FeatureGrid items={values} />
+      <Section title="What guides our work" split>
+        <FeatureList items={values} columns={1} />
       </Section>
-      <Section title="Our Story" id="story">
-        <Timeline />
+      <Section title="Our history" id="story" split alt>
+        <ol>
+          {history.map((item) => (
+            <li
+              key={item.year}
+              className="reveal grid gap-x-8 gap-y-1 border-t border-line py-6 sm:grid-cols-[6rem_1fr]"
+            >
+              <span className="font-display text-xl font-medium text-blue-700 tabular-nums">
+                {item.year}
+              </span>
+              <div>
+                <h3 className="text-xl tracking-[-0.015em]">{item.title}</h3>
+                <p className="mt-1">{item.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </Section>
       <Section
-        title="Our Team"
-        intro="The people who have shaped our growth."
+        title="Leadership and team"
+        intro="The people responsible for our laboratories, technology and partnerships."
         id="team"
-        alt
       >
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <ul className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-4">
           {team.map((person) => (
-            <li key={person.name}>
-              <Card className="h-full gap-2 p-6 rounded-2xl bg-surface border-accent/10 text-center items-center">
-                <Image
-                  src={person.image}
-                  alt=""
-                  width={112}
-                  height={112}
-                  className="w-28 h-28 rounded-full object-cover border-4 border-accent/20 mb-2"
-                />
-                <h3 className="font-bold text-lg text-text-primary">
-                  {person.name}
-                </h3>
-                <p className="text-sm font-bold text-accent">{person.role}</p>
-                <p className="text-sm text-text-secondary leading-relaxed">
-                  {person.bio}
-                </p>
-              </Card>
+            <li key={person.name} className="reveal">
+              <Image
+                src={person.image}
+                alt=""
+                width={400}
+                height={400}
+                sizes="(min-width: 64rem) 22vw, 45vw"
+                className="aspect-square w-full rounded-panel bg-surface object-cover"
+              />
+              <h3 className="mt-4 text-lg tracking-[-0.015em]">
+                {person.name}
+              </h3>
+              <p className="text-[0.9375rem] font-medium text-blue-700">
+                {person.role}
+              </p>
+              <p className="mt-2 text-[0.9375rem]">{person.bio}</p>
             </li>
           ))}
         </ul>
       </Section>
-      <Section title="Registrations and Affiliations" id="registrations">
-        <LogoGrid
-          logos={[
-            { name: "MSME", src: "/images/registrations/msme.webp" },
-            {
-              name: "Startup India",
-              src: "/images/registrations/startup.webp",
-            },
-            {
-              name: "Government e-Marketplace",
-              src: "/images/registrations/gem.webp",
-            },
-            {
-              name: "National Skill Development Corporation",
-              src: "/images/registrations/nsdc.webp",
-            },
-            {
-              name: "Telecom Sector Skill Council",
-              src: "/images/registrations/tssc.webp",
-            },
-            { name: "UPDESCO", src: "/images/registrations/updesco.webp" },
-            { name: "ASME", src: "/images/registrations/asme.webp" },
-            { name: "ISO 9001:2015", src: "/images/registrations/iso.webp" },
-          ]}
-        />
+      <Section
+        title="Registrations and affiliations"
+        intro="Shown for reference. A registration is not an endorsement."
+        id="registrations"
+        alt
+      >
+        <LogoGrid logos={registrations} columns={4} />
       </Section>
       <CallToAction
-        title="Work with us"
-        text="Bring applied learning and industry connections to your institution."
+        title="Work with Technoledge"
+        text="Talk to us about laboratories, training or technology services."
+        second={{ href: "/careers", label: "View careers" }}
       />
     </>
   );

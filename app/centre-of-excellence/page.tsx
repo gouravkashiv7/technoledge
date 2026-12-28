@@ -1,40 +1,44 @@
 import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { galleryEvents } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/metadata";
-import InnovationLabs from "../components/InnovationLabs";
+import { institutions } from "@/lib/organisations";
+import { institutionQuotes } from "@/lib/testimonials";
+import EventMeta from "../components/EventMeta";
+import LabExplorer from "../components/LabExplorer";
 import {
   CallToAction,
-  FeatureGrid,
+  FeatureList,
   LogoGrid,
   PageHero,
+  Quotes,
   Section,
   TagList,
+  TextLink,
 } from "../components/PageSections";
-import Testimonials from "../components/Testimonials";
 
 export const metadata = pageMetadata(
   "Centre of Excellence",
-  "Smart labs, applied research and career development for academic institutions, delivered through the Technoledge Centre of Excellence.",
+  "Smart laboratories, applied research and career development for academic institutions, set up on campus by Technoledge.",
   "/centre-of-excellence",
 );
 
-const pillars = [
+const purposes = [
   {
-    icon: "lightbulb",
-    title: "Discover Innovation",
+    title: "Applied research",
     description:
-      "Innovators and problem solvers work together on challenges faced by industry, NGOs, government and small businesses.",
+      "Teams work on problems from industry, government, NGOs and small businesses.",
   },
   {
-    icon: "rocket_launch",
-    title: "Incubate Business",
+    title: "Business incubation",
     description:
-      "Entrepreneurs get the resources, connections and expertise to test, validate and grow their ideas.",
+      "Entrepreneurs get the resources, connections and expertise to test and develop their ideas.",
   },
   {
-    icon: "school",
-    title: "Accelerate Learning",
+    title: "Practical learning",
     description:
-      "Smart learning tools and expert coaching prepare students for competitive exams and corporate interviews.",
+      "Learning tools and coaching prepare students for competitive examinations and corporate interviews.",
   },
 ];
 
@@ -58,140 +62,139 @@ const equipment = [
 const labPhotos = [
   {
     src: "/images/events/iec-lab.webp",
-    alt: "Rows of computers in the lab at IEC Group of Institutions",
+    alt: "Rows of computers in the laboratory at IEC Group of Institutions",
+    caption: "IEC Group of Institutions, Greater Noida",
   },
   {
     src: "/images/events/ngf-lab.webp",
-    alt: "Students in a session at the NGF College lab",
+    alt: "Students in a session at the NGF College laboratory",
+    caption: "NGF College of Engineering, Palwal",
   },
-];
-
-const institutions = [
-  { name: "NGF College", src: "/images/institutions/ngf.webp" },
-  { name: "MIT Aurangabad", src: "/images/institutions/mit-aurangabad.webp" },
-  {
-    name: "SR Institute of Management and Technology",
-    src: "/images/institutions/srimt.webp",
-  },
-  {
-    name: "GNIOT Group of Institutions",
-    src: "/images/institutions/gniot.webp",
-  },
-  { name: "Amity University", src: "/images/institutions/amity.webp" },
-  {
-    name: "Gujarat Technological University",
-    src: "/images/institutions/gtu.webp",
-  },
-  { name: "Jamia Hamdard", src: "/images/institutions/jamia-hamdard.webp" },
-  { name: "IIT Delhi", src: "/images/institutions/iit-delhi.webp" },
-  { name: "IIT Madras", src: "/images/institutions/iit-madras.webp" },
-  { name: "NIT Tiruchirappalli", src: "/images/institutions/nit-trichy.webp" },
-  { name: "SRM Institute", src: "/images/institutions/srm.webp" },
-  { name: "Vishwaniketan", src: "/images/institutions/vishwaniketan.webp" },
 ];
 
 const careers = [
   {
-    icon: "engineering",
-    title: "Problem Based Learning",
+    title: "Problem based learning",
     description:
-      "Students work in groups with industry to solve complex, real-world problems.",
+      "Student groups work with industry on complex, practical problems.",
   },
   {
-    icon: "badge",
     title: "Internships",
     description:
-      "On-the-job experience helps students become more employable and progress faster.",
+      "Time in a working environment makes students more employable.",
   },
   {
-    icon: "flight_takeoff",
-    title: "Study Abroad",
+    title: "Study abroad",
     description:
       "Counselling helps students choose a university that suits their goals, aptitude and interests.",
   },
   {
-    icon: "handshake",
     title: "Placements",
     description:
       "Our corporate network helps institutions create more placement opportunities.",
   },
 ];
 
-const testimonials = [
-  {
-    name: "Dr. Rohit Garg",
-    image: "/images/testimonials/rohit-garg.webp",
-    role: "Director, MIT Moradabad",
-    quote:
-      "I was impressed with the knowledge of the faculty and staff at Technoledge. COE has helped us to improve the standard of education here at MIT.",
-  },
-  {
-    name: "Dr. Sunil Kota",
-    image: "/images/testimonials/sunil-kota.webp",
-    role: "Chairman, RIT Berhampur",
-    quote:
-      "I was thoroughly impressed with the amount of activities and educational resources that are available with COE. The approach they take with each student to ensure their success is unparalleled.",
-  },
-  {
-    name: "Dr. Vivek Pandey",
-    image: "/images/testimonials/vivek-pandey.webp",
-    role: "HMRIT, New Delhi",
-    quote:
-      "COE has helped in credit points for consultancy projects in all departments. We are thankful for their services.",
-  },
-];
+const openings = galleryEvents.filter(({ type }) => type === "Inauguration");
 
 export default function CentreOfExcellencePage() {
   return (
     <>
       <PageHero
         eyebrow="Centre of Excellence"
-        title="Research and learning, on campus"
+        title="Research and practical learning, on your campus"
+        image={{
+          src: "/images/events/iec-lab-opening.webp",
+          alt: "Guests at the opening of the laboratory at IEC Group of Institutions",
+        }}
+        actions={
+          <Button asChild>
+            <Link href="/contact?topic=centre-of-excellence">
+              Request a discussion
+            </Link>
+          </Button>
+        }
       >
-        The Centre of Excellence for Multi-disciplinary Research gives academic
-        institutions an advanced, on-demand environment for scientific discovery
-        and practical learning.
+        The Centre of Excellence for Multidisciplinary Research gives academic
+        institutions an advanced environment for scientific study and hands-on
+        work.
       </PageHero>
-      <Section title="Turn Ideas Into Reality" id="research" alt>
-        <FeatureGrid items={pillars} />
+      <Section title="What the centre is for" id="research" split>
+        <FeatureList items={purposes} columns={1} />
       </Section>
+      <section className="on-dark bg-navy-950 section-y" id="smart-labs">
+        <div className="shell">
+          <div className="max-w-3xl">
+            <h2 className="text-section">Advanced laboratory infrastructure</h2>
+            <p className="mt-5 max-w-2xl text-lg">
+              Equipment for projects across disciplines. Our course design gives
+              60% of learning time to practice.
+            </p>
+          </div>
+          <div className="mt-10 lg:mt-14">
+            <LabExplorer />
+          </div>
+        </div>
+      </section>
       <Section
-        title="Inside the Smart Lab"
-        intro="Equipment for hands-on projects across disciplines. Our course design puts 60% of learning into practice."
-        id="smart-labs"
+        title="Equipment"
+        intro="Each laboratory is specified for the departments that will use it."
+        split
       >
         <TagList items={equipment} />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mt-12">
+      </Section>
+      <Section title="Inside our laboratories" alt>
+        <ul className="grid gap-8 md:grid-cols-2">
           {labPhotos.map((photo) => (
-            <Image
-              key={photo.src}
-              src={photo.src}
-              alt={photo.alt}
-              width={1000}
-              height={750}
-              sizes="(min-width: 768px) 440px, 100vw"
-              className="w-full aspect-4/3 object-cover rounded-2xl"
-            />
+            <li key={photo.src}>
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={1000}
+                height={750}
+                sizes="(min-width: 48rem) 48vw, 100vw"
+                className="aspect-3/2 w-full rounded-panel object-cover"
+              />
+              <p className="mt-3 text-[0.9375rem]">{photo.caption}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </Section>
       <Section
-        title="Career Development and Placement"
-        intro="Skills, guidance and industry exposure that support students beyond the classroom."
+        title="Career development and placement"
+        intro="Skills, guidance and industry exposure beyond the classroom."
         id="career-development"
+        split
+      >
+        <FeatureList items={careers} />
+      </Section>
+      <Section
+        title="Centres we have opened"
+        action={<TextLink href="/gallery">See all our work</TextLink>}
         alt
       >
-        <FeatureGrid items={careers} columns={4} />
+        <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+          {openings.map((event) => (
+            <li key={event.title} className="border-t border-line py-5">
+              <h3 className="text-lg tracking-[-0.015em]">
+                {event.title.replace("Centre of Excellence at ", "")}
+              </h3>
+              <EventMeta event={event} />
+            </li>
+          ))}
+        </ul>
       </Section>
-      <InnovationLabs />
-      <Section title="Our Academic Clients" alt>
+      <Section title="Institutions we have worked with">
         <LogoGrid logos={institutions} />
       </Section>
-      <Testimonials items={testimonials} />
+      <Section title="What institutions say" alt>
+        <Quotes items={institutionQuotes} />
+      </Section>
       <CallToAction
-        title="Set up a Centre of Excellence"
+        title="Plan a Centre of Excellence"
         href="/contact?topic=centre-of-excellence"
-        text="Talk to us about bringing a smart lab to your institution."
+        text="Tell us about your departments, space and goals."
+        label="Request a discussion"
       />
     </>
   );

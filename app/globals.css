@@ -1,358 +1,130 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:is(.dark *, .ocean *, .forest *));
-
 @theme inline {
-  --font-sans: "Outfit", sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
-
-  --color-accent: var(--accent);
-  --color-accent-dark: var(--accent-dark);
-  --color-accent-light: var(--accent-light);
-
-  --color-primary: var(--bg-primary);
-  --color-surface: var(--bg-surface);
-  --color-surface-alt: var(--bg-surface-alt);
-  --color-muted: var(--bg-muted);
-
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-muted: var(--text-muted);
-  --color-text-inverse: var(--text-inverse);
-
-  /* Animations */
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-float-delayed: float 6s ease-in-out 3s infinite;
-  --animate-spin-slow: spin 12s linear infinite;
-  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-network-pulse: networkPulse 3s infinite;
-  --animate-draw-line: drawLine 2s ease-out forwards;
-  --animate-logo-sway: logoSway 7s ease-in-out infinite;
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-20px);
-    }
-  }
-  @keyframes logoSway {
-    0%,
-    100% {
-      transform: rotateY(-22deg);
-    }
-    50% {
-      transform: rotateY(22deg);
-    }
-  }
-  @keyframes networkPulse {
-    0%,
-    100% {
-      opacity: 0.3;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 1;
-      transform: scale(1.2);
-    }
-  }
-  @keyframes drawLine {
-    0% {
-      height: 0%;
-    }
-    100% {
-      height: 100%;
-    }
-  }
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-geist), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
-/* ========================================
-   LIGHT THEME (default)
-   ======================================== */
-:root {
-  --bg-primary: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-surface-alt: #f1f5f9;
-  --bg-muted: #e2e8f0;
+@theme {
+  --color-navy-950: #071525;
+  --color-navy-900: #0c2037;
+  --color-navy-800: #16304d;
+  --color-blue-700: #0057d9;
+  --color-blue-800: #0047b3;
+  --color-blue-500: #377dff;
+  --color-blue-300: #8db4ff;
+  --color-graphite: #182230;
+  --color-slate: #526174;
+  --color-mist: #a9b8ca;
+  --color-surface: #f4f7fa;
+  --color-line: #dce3eb;
+  --color-line-dark: #20364f;
 
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
-  --text-inverse: #ffffff;
+  --radius-control: 6px;
+  --radius-panel: 8px;
 
-  --accent: #00d2aa;
-  --accent-dark: #00a888;
-  --accent-light: #80ffe6;
-  --accent-glow: rgba(0, 210, 170, 0.2);
-
-  --border-light: rgba(0, 0, 0, 0.05);
-  --border-subtle: rgba(0, 0, 0, 0.02);
-
-  --glass-bg: rgba(255, 255, 255, 0.8);
-  --glass-border: rgba(255, 255, 255, 0.5);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
-
-  --nav-bg: rgba(255, 255, 255, 0.85);
-  --nav-border: rgba(0, 0, 0, 0.05);
+  --text-hero: clamp(2.5rem, 1.55rem + 3.6vw, 4.5rem);
+  --text-hero--line-height: 1.04;
+  --text-title: clamp(2.375rem, 1.7rem + 2.6vw, 3.75rem);
+  --text-title--line-height: 1.07;
+  --text-section: clamp(1.875rem, 1.35rem + 2vw, 3rem);
+  --text-section--line-height: 1.12;
+  --text-sub: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  --text-sub--line-height: 1.25;
 }
 
-/* ========================================
-   DARK THEME
-   ======================================== */
-.dark {
-  --bg-primary: #18181b;
-  --bg-surface: #27272a;
-  --bg-surface-alt: #3f3f46;
-  --bg-muted: rgba(63, 63, 70, 0.5);
-
-  --text-primary: #fafafa;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
-  --text-inverse: #000000;
-
-  --accent: #6366f1;
-  --accent-dark: #4f46e5;
-  --accent-light: #818cf8;
-  --accent-glow: rgba(99, 102, 241, 0.3);
-
-  --border-light: rgba(255, 255, 255, 0.12);
-  --border-subtle: rgba(255, 255, 255, 0.05);
-
-  --glass-bg: rgba(39, 39, 42, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-
-  --nav-bg: rgba(24, 24, 27, 0.85);
-  --nav-border: rgba(255, 255, 255, 0.08);
-}
-
-/* ========================================
-   OCEAN THEME (deep blue - dark variant)
-   ======================================== */
-.ocean {
-  --bg-primary: #0f172a;
-  --bg-surface: #1e293b;
-  --bg-surface-alt: #334155;
-  --bg-muted: rgba(51, 65, 85, 0.5);
-
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --text-inverse: #0f172a;
-
-  --accent: #0ea5e9;
-  --accent-dark: #0284c7;
-  --accent-light: #38bdf8;
-  --accent-glow: rgba(14, 165, 233, 0.3);
-
-  --border-light: rgba(255, 255, 255, 0.1);
-  --border-subtle: rgba(255, 255, 255, 0.05);
-
-  --glass-bg: rgba(30, 41, 59, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-
-  --nav-bg: rgba(15, 23, 42, 0.85);
-  --nav-border: rgba(255, 255, 255, 0.08);
-}
-
-/* ========================================
-   SUNSET THEME (warm amber/rose - light variant)
-   ======================================== */
-.sunset {
-  --bg-primary: #fff7ed;
-  --bg-surface: #ffffff;
-  --bg-surface-alt: #ffedd5;
-  --bg-muted: #fed7aa;
-
-  --text-primary: #431407;
-  --text-secondary: #78716c;
-  --text-muted: #a8a29e;
-  --text-inverse: #ffffff;
-
-  --accent: #f97316;
-  --accent-dark: #c2410c;
-  --accent-light: #fdba74;
-  --accent-glow: rgba(249, 115, 22, 0.15);
-
-  --border-light: rgba(249, 115, 22, 0.1);
-  --border-subtle: rgba(249, 115, 22, 0.05);
-
-  --glass-bg: rgba(255, 255, 255, 0.8);
-  --glass-border: rgba(249, 115, 22, 0.15);
-  --glass-shadow: 0 8px 32px rgba(249, 115, 22, 0.06);
-
-  --nav-bg: rgba(255, 247, 237, 0.85);
-  --nav-border: rgba(249, 115, 22, 0.1);
-}
-
-/* ========================================
-   FOREST THEME (earthy green - dark variant)
-   ======================================== */
-.forest {
-  --bg-primary: #052e16;
-  --bg-surface: #14532d;
-  --bg-surface-alt: #166534;
-  --bg-muted: rgba(22, 101, 52, 0.5);
-
-  --text-primary: #f0fdf4;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
-  --text-inverse: #052e16;
-
-  --accent: #10b981;
-  --accent-dark: #059669;
-  --accent-light: #34d399;
-  --accent-glow: rgba(16, 185, 129, 0.3);
-
-  --border-light: rgba(16, 185, 129, 0.15);
-  --border-subtle: rgba(255, 255, 255, 0.05);
-
-  --glass-bg: rgba(20, 83, 45, 0.7);
-  --glass-border: rgba(16, 185, 129, 0.15);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-
-  --nav-bg: rgba(5, 46, 22, 0.85);
-  --nav-border: rgba(16, 185, 129, 0.1);
-}
-
-/* ========================================
-   LAVENDER THEME (soft purple - light variant)
-   ======================================== */
-.lavender {
-  --bg-primary: #f5f3ff;
-  --bg-surface: #ffffff;
-  --bg-surface-alt: #ede9fe;
-  --bg-muted: #ddd6fe;
-
-  --text-primary: #2e1065;
-  --text-secondary: #6b7280;
-  --text-muted: #9ca3af;
-  --text-inverse: #ffffff;
-
-  --accent: #8b5cf6;
-  --accent-dark: #6d28d9;
-  --accent-light: #c4b5fd;
-  --accent-glow: rgba(139, 92, 246, 0.15);
-
-  --border-light: rgba(139, 92, 246, 0.1);
-  --border-subtle: rgba(139, 92, 246, 0.05);
-
-  --glass-bg: rgba(255, 255, 255, 0.8);
-  --glass-border: rgba(139, 92, 246, 0.15);
-  --glass-shadow: 0 8px 32px rgba(139, 92, 246, 0.06);
-
-  --nav-bg: rgba(245, 243, 255, 0.85);
-  --nav-border: rgba(139, 92, 246, 0.1);
-}
-
-/* ========================================
-   GLASS & CARD UTILITIES
-   ======================================== */
-.glass-panel {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-}
-
-.glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-}
-
-/* ========================================
-   3D & TRANSFORM UTILITIES
-   ======================================== */
-.perspective-1000 {
-  perspective: 1000px;
-}
-.transform-style-3d {
-  transform-style: preserve-3d;
-}
-.rotate-3d-card {
-  transform-style: preserve-3d;
-  transition: transform 0.5s;
-}
-.rotate-3d-card:hover {
-  transform: rotateY(10deg) rotateX(5deg) scale(1.02);
-}
-
-/* ========================================
-   SHADOW UTILITIES
-   ======================================== */
-.shadow-glow {
-  box-shadow: 0 0 20px var(--accent-glow);
-}
-.shadow-neon {
-  box-shadow:
-    0 0 10px #00d2aa,
-    0 0 20px #00d2aa;
-}
-
-/* ========================================
-   BACKGROUND PATTERNS
-   ======================================== */
-.bg-grid-pattern {
-  background-image: url('data:image/svg+xml,%3Csvg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="%2300d2aa" fill-opacity="0.1" fill-rule="evenodd"%3E%3Cpath d="M0 40L40 0H20L0 20M40 40V20L20 40"/%3E%3C/g%3E%3C/svg%3E');
-}
-
-/* ========================================
-   MASK & SCROLLBAR
-   ======================================== */
-.mask-linear-fade {
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 10%,
-    black 90%,
-    transparent
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 10%,
-    black 90%,
-    transparent
-  );
-}
-
-.ticker-scroll::-webkit-scrollbar {
-  width: 4px;
-}
-.ticker-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-.ticker-scroll::-webkit-scrollbar-thumb {
-  background: rgba(0, 210, 170, 0.3);
-  border-radius: 4px;
-}
-
-/* ========================================
-   FORCE DARK SECTIONS (always dark bg, light text)
-   ======================================== */
-.dark-section,
-.dark-section * {
-  color: #ffffff !important;
-}
-.dark-section .dark-section-muted {
-  color: #94a3b8 !important;
-}
-.dark-section .dark-section-accent {
-  color: #00d2aa !important;
-}
-
-/* ========================================
-   BASE STYLES
-   ======================================== */
 @layer base {
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
   body {
     font-family: var(--font-sans);
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
+    background: #ffffff;
+    color: var(--color-slate);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
   }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--color-graphite);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blue-500);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-blue-700);
+    color: #ffffff;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility section-y {
+  padding-block: clamp(3.5rem, 2.25rem + 4.5vw, 6rem);
+}
+
+/* Dark sections: pair with a navy background. Headings turn white. */
+@utility on-dark {
+  color: var(--color-mist);
+  & h1,
+  & h2,
+  & h3 {
+    color: #ffffff;
+  }
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+/* Content eases in as it scrolls into view. Without support, or with reduced
+   motion, it is simply visible. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0.001;
+    translate: 0 20px;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@utility animate-fade {
+  animation: fade 450ms ease-out;
 }

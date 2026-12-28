@@ -1,77 +1,64 @@
 import Image from "next/image";
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
 import { galleryEvents } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/metadata";
+import EventMeta from "../components/EventMeta";
 import { CallToAction, PageHero, Section } from "../components/PageSections";
 
 export const metadata = pageMetadata(
-  "Gallery",
-  "Lab inaugurations, placement drives, training and events by Technoledge across India.",
+  "Our Work",
+  "Laboratory inaugurations, placement drives, training programmes and events delivered by Technoledge across India.",
   "/gallery",
 );
 
 const years = [...new Set(galleryEvents.map(({ date }) => date.slice(0, 4)))];
 
-const monthFormat = new Intl.DateTimeFormat("en-IN", {
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-});
-
 export default function GalleryPage() {
   return (
     <>
-      <PageHero eyebrow="Gallery" title="Moments that matter">
-        Lab openings, placement drives and training programmes we&apos;ve
-        delivered with institutions across India.
+      <PageHero
+        eyebrow="Our work"
+        title="Laboratories, training and placement drives across India"
+        image={{
+          src: "/images/events/bncet-lab-opening.webp",
+          alt: "Guests beside a student project vehicle at the BNCET laboratory opening, Lucknow",
+        }}
+      >
+        A record of the laboratories we have opened and the programmes we have
+        run with institutions since 2017.
       </PageHero>
       {years.map((year, i) => (
-        <Section key={year} title={year} alt={i % 2 === 0}>
-          <ul className="flex flex-wrap justify-center gap-6">
+        <Section key={year} title={year} alt={i % 2 === 1}>
+          <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {galleryEvents
               .filter(({ date }) => date.startsWith(year))
               .map((event) => (
-                <li key={event.title} className="w-full sm:w-80">
-                  <Card className="h-full gap-3 p-6 rounded-2xl bg-surface border-accent/10 overflow-hidden">
-                    {event.image && (
-                      <div className="relative aspect-4/3 -mx-6 -mt-6 mb-2">
-                        <Image
-                          src={event.image.src}
-                          alt={event.image.alt}
-                          fill
-                          sizes="320px"
-                          className="object-cover"
-                        />
-                      </div>
-                    )}
-                    <Badge
-                      variant="outline"
-                      className="border-accent/30 text-accent"
-                    >
-                      {event.type}
-                    </Badge>
-                    <h3 className="text-lg font-bold text-text-primary">
-                      {event.title}
-                    </h3>
-                    <p className="text-sm text-text-muted">
-                      <time dateTime={event.date}>
-                        {monthFormat.format(new Date(event.date))}
-                      </time>
-                      , {event.place}
-                    </p>
-                    <p className="text-sm text-text-secondary leading-relaxed">
-                      {event.description}
-                    </p>
-                  </Card>
+                <li key={event.title} className="reveal">
+                  {event.image && (
+                    <Image
+                      src={event.image.src}
+                      alt={event.image.alt}
+                      width={1000}
+                      height={750}
+                      sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 48vw, 100vw"
+                      className="mb-5 aspect-4/3 w-full rounded-panel object-cover"
+                    />
+                  )}
+                  <p className="text-sm font-medium text-blue-700">
+                    {event.type}
+                  </p>
+                  <h3 className="mt-1 text-xl tracking-[-0.015em]">
+                    {event.title}
+                  </h3>
+                  <EventMeta event={event} />
+                  <p className="mt-2">{event.description}</p>
                 </li>
               ))}
           </ul>
         </Section>
       ))}
       <CallToAction
-        title="Host an event with us"
-        text="Plan a placement drive, workshop or lab opening at your institution."
+        title="Plan a programme with us"
+        text="Arrange a placement drive, workshop or laboratory at your institution."
       />
     </>
   );

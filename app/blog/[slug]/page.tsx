@@ -37,7 +37,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         </section>
       ))}
       <p className="pt-6">
-        <Link href="/blog">Back to all posts</Link>
+        <Link href="/blog">All articles</Link>
       </p>
     </Article>
   );

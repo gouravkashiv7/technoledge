@@ -22,7 +22,7 @@ export function pageMetadata(
       type: "website",
       locale: "en_IN",
       url: path,
-      siteName: "Technoledge India",
+      siteName: site.name,
     },
     twitter: { ...social, card: "summary_large_image" },
   };

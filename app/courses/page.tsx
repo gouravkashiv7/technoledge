@@ -1,65 +1,58 @@
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import CourseCatalogue from "../components/CourseCatalogue";
 import {
   CallToAction,
-  FeatureGrid,
+  FeatureList,
   PageHero,
   Section,
 } from "../components/PageSections";
 
 export const metadata = pageMetadata(
-  "Courses",
-  "Project Based Learning courses in IT, engineering, architecture, management, commerce and science, online and offline.",
+  "Training",
+  "Project based training in IT, engineering, architecture, management, commerce and science, online and on campus.",
   "/courses",
 );
 
 const benefits = [
   {
-    icon: "build",
     title: "Practical",
-    description: "Connect theory to its application in a working environment.",
+    description: "Theory is applied in a working environment.",
   },
   {
-    icon: "assignment",
-    title: "Project Based",
+    title: "Project based",
     description:
-      "Work on case studies and live projects with professional mentors.",
+      "Participants work on case studies and live projects with professional mentors.",
   },
   {
-    icon: "verified",
     title: "Certified",
     description: "Certificates carry a unique ID that can be verified online.",
   },
   {
-    icon: "tune",
-    title: "Customised",
-    description:
-      "Institutions and companies can adapt the syllabus to their needs.",
+    title: "Adaptable",
+    description: "Institutions and companies can adapt the syllabus.",
   },
 ];
 
 const support = [
   {
-    icon: "menu_book",
-    title: "Credit Courses",
+    title: "Credit courses",
     description:
-      "In-house courses aligned to higher education curriculums, taught on your campus.",
+      "Courses aligned to higher education curriculums, taught on your campus.",
   },
   {
-    icon: "videocam",
-    title: "Class Recordings",
-    description: "Recorded sessions make revision and project work easier.",
+    title: "Class recordings",
+    description: "Recorded sessions support revision and project work.",
   },
   {
-    icon: "insights",
-    title: "Progress Tracking",
+    title: "Progress tracking",
     description:
       "ERP support for projects, assessments, training, internships and placements.",
   },
   {
-    icon: "biotech",
-    title: "Smart Lab Training",
+    title: "Laboratory training",
     description: "Hands-on access to an advanced research environment.",
   },
 ];
@@ -67,34 +60,59 @@ const support = [
 export default function CoursesPage() {
   return (
     <>
-      <PageHero eyebrow="Project Based Learning" title="Learn by building">
-        Future-proof your career with practical courses taught by industry
-        professionals, available online and offline.
+      <PageHero
+        eyebrow="Training"
+        title="Technical training programmes built around projects"
+        image={{
+          src: "/images/events/car-assembly-training.webp",
+          alt: "Students gathered around an engine during car assembly training",
+        }}
+        actions={
+          <>
+            <Button asChild>
+              <Link href="#catalogue">Explore programmes</Link>
+            </Button>
+            <Button asChild variant="ghost">
+              <Link href="/contact?topic=courses">Enquire</Link>
+            </Button>
+          </>
+        }
+      >
+        Courses for students, faculty and professionals, taught by people from
+        industry, online and on campus.
       </PageHero>
-      <Section title="Why Learn With Us" alt>
-        <FeatureGrid items={benefits} columns={4} />
+      <Section title="How we teach" split>
+        <FeatureList items={benefits} />
       </Section>
       <Section
-        title="Course Catalogue"
-        intro="Choose a field to find the courses that suit you."
+        title="Programme catalogue"
+        intro="Select a field to see its programmes."
         id="catalogue"
+        alt
       >
         <CourseCatalogue />
       </Section>
-      <Section title="Support for Institutions" alt>
-        <FeatureGrid items={support} columns={4} />
+      <Section title="Support for institutions" split>
+        <FeatureList items={support} />
+      </Section>
+      <Section title="Become a trainer" split alt>
+        <p className="text-lg">
+          We work with professionals who want to share their experience. Write
+          to{" "}
+          <a
+            href={`mailto:${site.hrEmail}?subject=Trainer%20application`}
+            className="font-medium text-blue-700 underline underline-offset-4"
+          >
+            {site.hrEmail}
+          </a>{" "}
+          with your field and a short summary of your work.
+        </p>
       </Section>
       <CallToAction
-        title="Join a course"
+        title="Discuss a training programme"
         href="/contact?topic=courses"
-        text="Tell us what you want to learn and we'll help you get started."
-        label="Enquire Now"
-      />
-      <CallToAction
-        title="Become a trainer"
-        text={`Share your experience and help people reach their potential. Write to ${site.hrEmail}.`}
-        href={`mailto:${site.hrEmail}?subject=Trainer%20application`}
-        label="Email Our Team"
+        text="Tell us who will take part and what they need to learn."
+        label="Enquire"
       />
     </>
   );

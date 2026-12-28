@@ -1,98 +1,93 @@
-import type { Metadata } from "next";
-import { Outfit, Space_Grotesk } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, IBM_Plex_Mono, Inter } from "next/font/google";
 import { site } from "@/lib/site";
 import Footer from "./components/Footer";
-import Navbar from "./components/Navbar";
+import Header from "./components/Header";
 import "./globals.css";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: "400",
+  preload: false,
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["300", "400", "600", "700"],
-});
+const title = "Technoledge | Technology, research and industry solutions";
+const description =
+  "Technoledge sets up Centres of Excellence and smart laboratories, and provides technical training, IT services and recruitment for institutions and businesses across India.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: "Technoledge - Leading Multi-disciplinary Research & Excellence",
-    template: "%s | Technoledge",
-  },
-  description:
-    "Technoledge bridges the gap between academic theory and industrial reality through cutting-edge smart labs, IoT sensor arrays, and expert mentorship.",
-  keywords: [
-    "Technoledge",
-    "Research",
-    "Smart Labs",
-    "IoT",
-    "Education",
-    "Excellence",
-    "Infrastructure",
-    "Hiring",
-  ],
-  authors: [{ name: "Technoledge" }],
+  title: { default: title, template: "%s | Technoledge" },
+  description,
   creator: site.legalName,
   publisher: site.legalName,
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: site.url,
-    title: "Technoledge - Multi-disciplinary Research & Excellence",
-    description:
-      "Experience the synergy of innovation and education. We provide turn-key Smart Labs and career fast-tracks.",
-    siteName: "Technoledge India",
+    url: "/",
+    title,
+    description,
+    siteName: site.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Technoledge - Innovation Meets Education",
-    description:
-      "Bridging the gap between academia and industry with state-of-the-art infrastructure.",
+    title,
+    description,
     creator: "@technoledgeIND",
   },
-  alternates: {
-    canonical: site.url,
-  },
+  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+    googleBot: { "max-image-preview": "large", "max-snippet": -1 },
   },
+};
+
+export const viewport: Viewport = { themeColor: "#ffffff" };
+
+const organisation = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  legalName: site.legalName,
+  url: site.url,
+  logo: `${site.url}/brand/technoledge-monogram-512.png`,
+  description,
+  foundingDate: "2010",
+  email: site.email,
+  telephone: site.phone.href.replace("tel:", ""),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress:
+      "Incubation Cell, Plot No. 4, Surajpur-Kasna Road, Institutional Area, Knowledge Park I",
+    addressLocality: "Greater Noida",
+    addressRegion: "Uttar Pradesh",
+    postalCode: "201310",
+    addressCountry: "IN",
+  },
+  sameAs: site.social.map(({ href }) => href),
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <head>
-        <link
-          href="https://fonts.googleapis.com/icon?family=Material+Icons+Round"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body
-        className={`${outfit.variable} ${spaceGrotesk.variable} font-sans transition-colors duration-300 overflow-x-hidden`}
-      >
-        <Navbar />
-        <main className="relative w-full overflow-x-hidden">{children}</main>
+    <html
+      lang="en-IN"
+      className={`${geist.variable} ${inter.variable} ${plexMono.variable}`}
+    >
+      <body>
+        <Header />
+        <main id="main">{children}</main>
         <Footer />
+        <script
+          type="application/ld+json"
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: our own static data
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }}
+        />
       </body>
     </html>
   );
