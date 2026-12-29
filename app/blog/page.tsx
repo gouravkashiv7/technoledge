@@ -2,11 +2,16 @@ import Link from "next/link";
 import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
 import { posts } from "@/lib/posts";
-import { PageHero, Section } from "../components/PageSections";
+import { site } from "@/lib/site";
+import { updates } from "@/lib/updates";
+import { PageHero, Section, TextLink } from "../components/PageSections";
+import Updates from "../components/Updates";
+
+const linkedIn = site.social[0];
 
 export const metadata = pageMetadata(
   "Insights",
-  "Articles on education policy, project based learning and research skills from Technoledge.",
+  "Articles and company updates on education policy, practical learning, smart laboratories and Centres of Excellence from Technoledge.",
   "/blog",
 );
 
@@ -35,6 +40,15 @@ export default function BlogPage() {
             </li>
           ))}
         </ul>
+      </Section>
+      <Section
+        title="Updates from LinkedIn"
+        intro="Recent posts from our company page, shortened. Each one links to the original."
+        id="updates"
+        action={<TextLink href={linkedIn.href}>Follow us on LinkedIn</TextLink>}
+        alt
+      >
+        <Updates items={updates} />
       </Section>
     </>
   );

@@ -52,6 +52,9 @@ Follow [launch.md](launch.md) to move the domain.
 - **Form email settings:** `EMAIL_USER` and `EMAIL_APP_PASSWORD` were added in Vercel for Production on 29 December 2026. Preview deployments do not have them, so their forms show the "could not send" message.
 - **Hosting:** the new site needs hosting that runs Node.js. Confirm where it will run before phase 5.
 - **Legal review:** the privacy policy and terms are new. The live versions name a different company, cite US law, describe accounts and payments this site doesn't have, and allow personal data to be sold. The refund policy keeps the live rules in simpler words. A lawyer should review all three before launch, including the governing law, data retention and grievance contact details that Indian law may require.
+- **LinkedIn updates:** 9 posts from November and December 2026 are in `lib/updates.ts`, shortened, with their graphics. They do not refresh by themselves. The graphics carry the shield logo.
+- **LinkedIn details that differ from this site:** the page gives H 151, Sector 63, Noida as the headquarters and 2022 as the founding year. This site uses the Greater Noida address and 2010.
+- **RIMT University:** its website describes a Centre of Excellence on Advanced Emerging Technologies run with Technoledge Eduresearch. Add it to `lib/gallery.ts` once the opening month and photos are confirmed.
 - **Blog posts:** approve the 3 posts and set their publication dates in `lib/posts.ts`.
 - **Registrations:** confirm each one is current, and add certificate numbers if you want them shown.
 - **Homepage wording to confirm:** how a Centre of Excellence project runs (discussion, scope, installation, staff training), and that faculty support is included.

@@ -3,12 +3,14 @@ import Link from "next/link";
 import { galleryEvents } from "@/lib/gallery";
 import { clients, institutions, registrations } from "@/lib/organisations";
 import { institutionQuotes } from "@/lib/testimonials";
+import { updates } from "@/lib/updates";
 import Enquiry from "./components/Enquiry";
 import EventMeta from "./components/EventMeta";
 import Hero from "./components/home/Hero";
 import LabExplorer from "./components/LabExplorer";
 import { LogoGrid, Quotes, Section, TextLink } from "./components/PageSections";
 import TechnologyIndex from "./components/TechnologyIndex";
+import Updates from "./components/Updates";
 
 const figures = [
   { value: "2010", label: "Year founded" },
@@ -326,10 +328,18 @@ export default function Home() {
       </Section>
 
       <Section
+        title="Latest updates"
+        intro="Recent posts from our LinkedIn page."
+        action={<TextLink href="/blog#updates">See all updates</TextLink>}
+        alt
+      >
+        <Updates items={updates.slice(0, 3)} />
+      </Section>
+
+      <Section
         title="Events and impact"
         intro="Training, placement drives and national events since 2017."
         action={<TextLink href="/gallery">View the full record</TextLink>}
-        alt
       >
         <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-12">
           {moments.map((event, i) => (
@@ -357,7 +367,7 @@ export default function Home() {
         </ul>
       </Section>
 
-      <Section title="What institutions say">
+      <Section title="What institutions say" alt>
         <Quotes items={institutionQuotes} />
       </Section>
 

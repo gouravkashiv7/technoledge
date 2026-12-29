@@ -21,7 +21,7 @@ export default function Enquiry({
   defaultTopic?: EnquiryTopic;
 }) {
   return (
-    <section className="section-y bg-surface" id="enquiry">
+    <section className="section-y" id="enquiry">
       <div className="shell grid gap-x-8 gap-y-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <h2 className="text-section">{title}</h2>

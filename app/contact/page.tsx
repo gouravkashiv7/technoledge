@@ -25,7 +25,7 @@ export default async function ContactPage({
         title="Send an enquiry"
         defaultTopic={isEnquiryTopic(topic) ? topic : undefined}
       />
-      <Section title="Recruitment fraud notice" id="fraud-notice" split>
+      <Section title="Recruitment fraud notice" id="fraud-notice" split alt>
         <p className="text-lg">
           Technoledge never asks for money in exchange for a job offer. People
           sometimes pretend to represent companies, so check any message that
