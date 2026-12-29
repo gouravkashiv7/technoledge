@@ -53,7 +53,7 @@ export default function Footer() {
       <div className="shell">
         <div className="grid gap-x-8 gap-y-12 py-16 lg:grid-cols-12 lg:py-20">
           <div className="lg:col-span-4">
-            <Wordmark className="h-7 w-auto text-white" />
+            <Wordmark onDark className="h-7 w-auto" />
             <address className="mt-8 max-w-xs not-italic">
               {site.address}
             </address>

@@ -54,7 +54,7 @@ const organisation = {
   name: site.name,
   legalName: site.legalName,
   url: site.url,
-  logo: `${site.url}/brand/technoledge-monogram-512.png`,
+  logo: `${site.url}/brand/technoledge-icon-512.png`,
   description,
   foundingDate: "2010",
   email: site.email,

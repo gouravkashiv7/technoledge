@@ -149,11 +149,22 @@ export default function Home() {
 
       <section className="section-y bg-surface">
         <div className="shell">
-          <p className="reveal max-w-5xl font-display text-[clamp(1.5rem,1.1rem+1.7vw,2.5rem)] font-medium leading-[1.25] tracking-[-0.02em] text-balance text-graphite">
-            Technoledge is a multidisciplinary technology and education company.
-            We build laboratories, train people and deliver technology projects,
-            so that institutions teach what industry needs.
-          </p>
+          <div className="lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-8">
+            <p className="reveal font-display lg:col-span-8 text-[clamp(1.5rem,1.1rem+1.7vw,2.5rem)] font-medium leading-[1.25] tracking-[-0.02em] text-balance text-graphite">
+              Technoledge is a multidisciplinary technology and education
+              company. We build laboratories, train people and deliver
+              technology projects, so that institutions teach what industry
+              needs.
+            </p>
+            <Image
+              src="/brand/3d/technoledge-icon-3d.webp"
+              alt=""
+              width={900}
+              height={900}
+              sizes="(min-width: 64rem) 22rem, 12rem"
+              className="reveal mt-8 -ml-4 size-44 lg:col-span-3 lg:col-start-10 lg:mt-0 lg:ml-0 lg:h-auto lg:w-full"
+            />
+          </div>
           <dl className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:mt-20 lg:grid-cols-5">
             {figures.map(({ value, label }) => (
               <div
