@@ -49,7 +49,7 @@ Follow [launch.md](launch.md) to move the domain.
 
 - **Photos and logos:** all images come from technoledgeindia.com and are in `public/images`. Check that you have consent from the people shown and permission to show each client, institution and registration logo. The academic logos include IIT Delhi, IIT Madras and NIT Tiruchirappalli.
 - **Workux photos:** the live site uses stock photos from a website template, so none are shown. Add real campus photos when you have them.
-- **Form email settings:** add `EMAIL_USER` and `EMAIL_APP_PASSWORD` in the hosting dashboard, then send a real test message before launch.
+- **Form email settings:** `EMAIL_USER` and `EMAIL_APP_PASSWORD` were added in Vercel for Production on 29 December 2026. Preview deployments do not have them, so their forms show the "could not send" message.
 - **Hosting:** the new site needs hosting that runs Node.js. Confirm where it will run before phase 5.
 - **Legal review:** the privacy policy and terms are new. The live versions name a different company, cite US law, describe accounts and payments this site doesn't have, and allow personal data to be sold. The refund policy keeps the live rules in simpler words. A lawyer should review all three before launch, including the governing law, data retention and grievance contact details that Indian law may require.
 - **Blog posts:** approve the 3 posts and set their publication dates in `lib/posts.ts`.
