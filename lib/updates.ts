@@ -33,6 +33,14 @@ export const updates: Update[] = [
     "LinkedIn graphic listing four parts of our approach: people, process, infrastructure and technology",
   ),
   update(
+    "merry-christmas",
+    "7535333147492749314",
+    "2026-12",
+    "Merry Christmas from Team Technoledge",
+    "May this Christmas bring happiness, peace and inspiration, and encourage us to share knowledge, nurture ideas and create meaningful opportunities.",
+    "LinkedIn graphic wishing you a Merry Christmas, with a gift, a lantern and snow",
+  ),
+  update(
     "future-ready-ecosystems",
     "7535332905229877248",
     "2026-12",
