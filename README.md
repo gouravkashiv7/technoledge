@@ -25,6 +25,7 @@ Then open http://localhost:3000.
 | `pnpm start` | Runs the production version |
 | `pnpm lint` | Checks code style and common mistakes |
 | `pnpm format` | Fixes formatting |
+| `pnpm run verify` | Runs every check that Vercel runs before publishing |
 
 ## Email settings
 
@@ -58,8 +59,17 @@ Pictures go in `public/images`. When you add a page, also add its address to `si
 - `public/brand`: logo files, flat and 3D
 - `docs`: [design rules](docs/design.md), [company facts](docs/company-facts.md), [open items](docs/integration-plan.md) and the [launch checklist](docs/launch.md)
 
-## Before you push
+## Checks before a change goes live
 
-Run `pnpm lint` and `pnpm build`. A push to `main` goes straight to the live site.
+Every push to `main` goes to the live site, after these checks:
+
+| Where | What it checks | If it fails |
+|---|---|---|
+| Vercel, `pnpm run verify` | Code mistakes, the build, every page, link, picture and old address | The change is not published and the current site stays online |
+| GitHub, `.github/workflows/checks.yml` | The same, plus the layout at phone, tablet and desktop widths, and known security problems in the libraries. Also runs every Monday | GitHub marks the change as failed and emails whoever pushed it. The change may already be live |
+
+Run `pnpm run verify` before you push to see problems early. `pnpm run check:layout` checks the layout and needs a build first, and `pnpm exec playwright install chromium` once.
+
+The checks never send the enquiry form. After changing the form, send a test message from the live site.
 
 The laboratory pictures in `public/images/lab` are concept images. Keep their "Concept visualisation" label.

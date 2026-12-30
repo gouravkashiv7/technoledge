@@ -10,10 +10,12 @@ export default function WhatsAppButton() {
       href={site.whatsapp.href}
       target="_blank"
       rel="noopener"
-      aria-label="Chat with us on WhatsApp (opens in a new tab)"
       onClick={() => track("WhatsApp opened")}
       className="fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-full bg-whatsapp text-white shadow-[0_8px_24px_-8px_rgb(7_21_37/0.5)] transition-colors duration-200 hover:bg-whatsapp-dark sm:right-6 sm:bottom-6 print:hidden"
     >
+      <span className="sr-only">
+        Chat with us on WhatsApp (opens in a new tab)
+      </span>
       <svg
         viewBox="0 0 24 24"
         fill="currentColor"
