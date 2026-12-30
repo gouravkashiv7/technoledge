@@ -1,8 +1,10 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Geist, IBM_Plex_Mono, Inter } from "next/font/google";
 import { site } from "@/lib/site";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
+import WhatsAppButton from "./components/WhatsAppButton";
 import "./globals.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
@@ -83,6 +85,8 @@ export default function RootLayout({
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <WhatsAppButton />
+        <Analytics />
         <script
           type="application/ld+json"
           // biome-ignore lint/security/noDangerouslySetInnerHtml: our own static data

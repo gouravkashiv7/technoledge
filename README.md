@@ -36,7 +36,7 @@ This repository is public. Never commit passwords or real settings.
 
 | To change | Edit |
 |---|---|
-| Contact details, social links and the main menu | `lib/site.ts` |
+| Contact details, WhatsApp number, social links and the main menu | `lib/site.ts` |
 | Events and lab openings under Our Work | `lib/gallery.ts` |
 | LinkedIn updates | `lib/updates.ts` |
 | Articles | `lib/posts.ts` |

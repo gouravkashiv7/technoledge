@@ -105,7 +105,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-x-8 gap-y-4 border-t border-line-dark py-8 text-sm lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-x-8 gap-y-4 border-t border-line-dark pt-8 pb-24 text-sm lg:flex-row lg:items-center lg:justify-between">
           <p>
             &copy; {new Date().getFullYear()} {site.legalName}
           </p>

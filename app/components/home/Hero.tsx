@@ -69,7 +69,7 @@ export default function Hero() {
         <HeroScene className="absolute inset-0 hidden lg:block [&_canvas]:object-cover [&_canvas]:object-[72%_50%]" />
         <div className="absolute inset-0 hidden bg-linear-to-r from-navy-950 from-15% via-navy-950/85 via-44% to-transparent to-66% lg:block" />
         <div className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-navy-950 to-transparent lg:hidden" />
-        <p className="label absolute bottom-4 right-[clamp(1.25rem,4vw,3rem)] rounded bg-navy-950/80 px-2 py-1 text-white">
+        <p className="label absolute bottom-4 left-[clamp(1.25rem,4vw,3rem)] rounded bg-navy-950/80 px-2 py-1 text-white">
           Concept visualisation
         </p>
       </div>

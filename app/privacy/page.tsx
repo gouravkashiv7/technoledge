@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <Article
       title="Privacy Policy"
-      meta={`Last updated ${formatDate("2026-12-28")}`}
+      meta={`Last updated ${formatDate("2026-12-30")}`}
     >
       <p>
         This policy explains how {site.legalName} (&ldquo;Technoledge&rdquo;,
@@ -34,6 +34,24 @@ export default function PrivacyPage() {
       <p>
         Fonts and images load from this website, not from other companies. This
         website does not set advertising or analytics cookies.
+      </p>
+      <h2>Visitor statistics</h2>
+      <p>
+        We count visits with Vercel Web Analytics to see which pages are useful.
+        It records the page, the site that linked to it, the country, and the
+        type of device and browser. We also count how many enquiries are sent on
+        each topic and how often the WhatsApp button is used.
+      </p>
+      <p>
+        It works without cookies and does not show us who you are. To tell one
+        visit from another, it uses a code made from the request, which resets
+        every day.
+      </p>
+      <h2>WhatsApp</h2>
+      <p>
+        If you message us on WhatsApp, we receive your phone number, profile
+        name and message. WhatsApp also handles this information under its own
+        privacy policy. The button only opens WhatsApp when you select it.
       </p>
       <h2>How we use your information</h2>
       <p>

@@ -4,6 +4,7 @@ import EnquiryForm from "./EnquiryForm";
 
 const contacts = [
   { label: "Phone", text: site.phone.label, href: site.phone.href },
+  { label: "WhatsApp", text: site.whatsapp.label, href: site.whatsapp.href },
   { label: "Email", text: site.email, href: `mailto:${site.email}` },
   {
     label: "Recruitment and trainers",

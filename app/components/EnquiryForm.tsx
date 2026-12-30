@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import Link from "next/link";
 import {
   type ComponentProps,
@@ -79,6 +80,11 @@ export default function EnquiryForm({
         ?.querySelector<HTMLElement>('[aria-invalid="true"]')
         ?.focus();
   }, [state]);
+
+  // Counts enquiries by topic. No personal details are included.
+  useEffect(() => {
+    if (state.status === "sent") track("Enquiry sent", { topic });
+  }, [state.status, topic]);
 
   if (state.status === "sent") {
     return (

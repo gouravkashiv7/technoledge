@@ -6,6 +6,10 @@ export const site = {
   email: "info@technoledgeindia.com",
   hrEmail: "hr@technoledgeindia.com",
   phone: { label: "+91 70652 22752", href: "tel:+917065222752" },
+  whatsapp: {
+    label: "+91 70652 22752",
+    href: `https://wa.me/917065222752?text=${encodeURIComponent("Hello Technoledge, I have an enquiry about ")}`,
+  },
   address:
     "Incubation Cell, Plot No. 4, Surajpur-Kasna Road, Institutional Area, Knowledge Park I, Greater Noida, Uttar Pradesh 201310",
   social: [
