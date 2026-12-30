@@ -32,6 +32,11 @@ export default function PrivacyPage() {
         hosting provider may also record it in server logs.
       </p>
       <p>
+        To stop spam, Vercel BotID checks technical signals from your browser
+        when you use a page with our contact form. It decides only whether a
+        message comes from a person or an automated program.
+      </p>
+      <p>
         Fonts and images load from this website, not from other companies. This
         website does not set advertising or analytics cookies.
       </p>

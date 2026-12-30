@@ -19,6 +19,8 @@ export const enquiryLimits = {
   email: 254,
   phone: 20,
   message: 5000,
+  /** Spam often carries many links. */
+  links: 3,
 } as const;
 
 /** The request limit in next.config.ts leaves room for this. */
@@ -113,6 +115,11 @@ export async function parseEnquiry(
     errors.message = "Tell us a little more (at least 10 characters).";
   else if (values.message.length > enquiryLimits.message)
     errors.message = `Use ${enquiryLimits.message} characters or fewer.`;
+  else if (
+    (values.message.match(/https?:\/\/|www\./gi) ?? []).length >
+    enquiryLimits.links
+  )
+    errors.message = `Use no more than ${enquiryLimits.links} links.`;
 
   if (!isEnquiryTopic(topic)) {
     errors.topic = "Choose a topic.";

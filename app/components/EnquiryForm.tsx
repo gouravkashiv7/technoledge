@@ -20,7 +20,8 @@ import {
   enquiryTopics,
   maxCvBytes,
 } from "@/lib/enquiry";
-import { submitEnquiry } from "../actions";
+import { site } from "@/lib/site";
+import { type EnquiryState, submitEnquiry } from "../actions";
 
 const labelClass = "block text-sm font-medium text-graphite";
 
@@ -61,12 +62,37 @@ function TextField({
   );
 }
 
+const REPLY_TIMEOUT_MS = 30_000;
+
+/** Always gives an answer, even if a browser extension blocks the spam check. */
+async function send(
+  previous: EnquiryState,
+  form: FormData,
+): Promise<EnquiryState> {
+  let timer: number | undefined;
+  try {
+    return await Promise.race([
+      submitEnquiry(previous, form),
+      new Promise<never>((_, reject) => {
+        timer = window.setTimeout(reject, REPLY_TIMEOUT_MS);
+      }),
+    ]);
+  } catch {
+    return {
+      status: "error",
+      message: `We couldn't send your message. If you use an ad blocker, turn it off for this page and try again. You can also email ${site.email} or call ${site.phone.label}.`,
+    };
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
 export default function EnquiryForm({
   defaultTopic = "general",
 }: {
   defaultTopic?: EnquiryTopic;
 }) {
-  const [state, action, pending] = useActionState(submitEnquiry, {
+  const [state, action, pending] = useActionState(send, {
     status: "idle",
   });
   const [topic, setTopic] = useState<string>(defaultTopic);

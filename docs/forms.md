@@ -40,11 +40,17 @@ The form runs on the server, so the site needs hosting that runs Node.js and all
 
 ## Spam protection
 
+- **Vercel BotID, Basic level:** an invisible check that the message comes from a real browser. It is free on every Vercel plan and needs no keys. If the check itself fails, the message is allowed.
 - A hidden field that catches simple bots
 - Checks on every field, on the server as well as in the browser
+- No more than 3 links in a message
 - A limit of 5 messages in 10 minutes per visitor
 
-The limit is kept in memory on each server instance, so it only slows down simple abuse. If spam becomes a problem, add a CAPTCHA such as Cloudflare Turnstile.
+BotID runs only on Vercel, so local copies skip it. Pages with the form are listed in `instrumentation-client.ts`. Add any new page that gets the form there, or BotID will refuse its messages.
+
+The 10-minute limit is kept in memory on each server instance, so it only slows down simple abuse. If spam still gets through, change `basic` to `deepAnalysis` in `instrumentation-client.ts` and `app/actions.ts`. That needs a Vercel Pro plan and has a cost per check.
+
+Refused messages appear in the Vercel logs as "Enquiry refused by the bot check".
 
 ## If sending fails
 
@@ -54,5 +60,6 @@ Visitors see an error with the company email and phone number, and what they typ
 
 - `app/components/EnquiryForm.tsx`: the form
 - `app/actions.ts`: submission, spam checks and rate limit
+- `instrumentation-client.ts`: pages protected by BotID
 - `lib/enquiry.ts`: topics and validation
 - `lib/mailer.ts`: Nodemailer setup and email content

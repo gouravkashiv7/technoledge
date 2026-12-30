@@ -15,6 +15,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Set at build time, so the browser and the server always agree on it.
+  env: { BOT_CHECK: process.env.VERCEL ? "on" : "" },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
