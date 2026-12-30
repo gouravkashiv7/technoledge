@@ -42,7 +42,7 @@ export default async function ContactPage({
           or call{" "}
           <a
             href={site.phone.href}
-            className="font-medium text-blue-700 underline underline-offset-4"
+            className="whitespace-nowrap font-medium text-blue-700 underline underline-offset-4"
           >
             {site.phone.label}
           </a>

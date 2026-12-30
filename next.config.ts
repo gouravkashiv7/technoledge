@@ -1,7 +1,23 @@
 import type { NextConfig } from "next";
 import { oldPages } from "./lib/redirects";
 
+const securityHeaders = [
+  // Stops other sites from showing these pages inside their own.
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=()",
+  },
+];
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
   experimental: {
     // Room for a 3 MB CV (see lib/enquiry.ts) plus the rest of the form.
     serverActions: { bodySizeLimit: "4mb" },

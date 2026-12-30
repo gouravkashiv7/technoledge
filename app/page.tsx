@@ -172,7 +172,7 @@ export default function Home() {
                 className="flex flex-col-reverse justify-end border-t border-graphite pt-4"
               >
                 <dt className="mt-1">{label}</dt>
-                <dd className="font-display text-[clamp(2.25rem,1.6rem+2vw,3.5rem)] font-semibold leading-none tracking-[-0.04em] text-graphite tabular-nums">
+                <dd className="font-display text-[clamp(1.875rem,1.25rem+1.9vw,3.5rem)] font-semibold leading-none tracking-[-0.04em] text-graphite tabular-nums">
                   {value}
                 </dd>
               </div>

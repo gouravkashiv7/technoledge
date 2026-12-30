@@ -45,7 +45,7 @@ const legal = [
 ];
 
 const linkClass =
-  "inline-flex min-h-9 items-center transition-colors duration-200 hover:text-white max-lg:min-h-11";
+  "inline-flex min-h-9 items-center transition-colors duration-200 hover:text-white max-lg:min-h-11 pointer-coarse:min-h-11";
 
 export default function Footer() {
   return (
