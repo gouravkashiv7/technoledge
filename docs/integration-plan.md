@@ -56,7 +56,8 @@ Follow [launch.md](launch.md) to move the domain.
 - **Visitor statistics:** turn on Web Analytics for the project in Vercel, then redeploy. Counts of enquiries by topic and WhatsApp clicks need a Vercel Pro plan.
 - **LinkedIn updates:** 10 posts from November and December 2026 are in `lib/updates.ts`, shortened, with their graphics. They do not refresh by themselves. The graphics carry the shield logo.
 - **LinkedIn details that differ from this site:** the page gives H 151, Sector 63, Noida as the headquarters and 2022 as the founding year. This site uses the Greater Noida address and 2010.
-- **RIMT University:** its website describes a Centre of Excellence on Advanced Emerging Technologies run with Technoledge Eduresearch. Add it to `lib/gallery.ts` once the opening month and photos are confirmed.
+- **2026 collaborations:** IEC University and RIMT University are in `lib/gallery.ts`, from published reports. Add photos when you have the originals; the ones in the reports belong to their publishers. Move them to "Inauguration" when each centre opens.
+- **Posts by Dr Aditi Sharma:** wanted on the site in place of the company's LinkedIn posts, including the Telangana event. LinkedIn shows personal profiles only after sign-in, so the text and photos must be supplied, with her agreement. Also waiting for details: the IIMT University placement collaboration and UPITS 2026.
 - **Blog posts:** approve the 3 posts and set their publication dates in `lib/posts.ts`.
 - **Registrations:** confirm each one is current, and add certificate numbers if you want them shown.
 - **Homepage wording to confirm:** how a Centre of Excellence project runs (discussion, scope, installation, staff training), and that faculty support is included.

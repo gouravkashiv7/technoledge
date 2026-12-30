@@ -3,14 +3,13 @@ import Link from "next/link";
 import { galleryEvents } from "@/lib/gallery";
 import { clients, institutions, registrations } from "@/lib/organisations";
 import { institutionQuotes } from "@/lib/testimonials";
-import { updates } from "@/lib/updates";
 import Enquiry from "./components/Enquiry";
 import EventMeta from "./components/EventMeta";
+import EventSource from "./components/EventSource";
 import Hero from "./components/home/Hero";
 import LabExplorer from "./components/LabExplorer";
 import { LogoGrid, Quotes, Section, TextLink } from "./components/PageSections";
 import TechnologyIndex from "./components/TechnologyIndex";
-import Updates from "./components/Updates";
 
 const figures = [
   { value: "2010", label: "Year founded" },
@@ -99,6 +98,10 @@ const services = [
     link: "Recruitment services",
   },
 ];
+
+const collaborations = galleryEvents.filter(
+  ({ type }) => type === "Collaboration",
+);
 
 const openings = galleryEvents.filter(
   ({ type, image }) => type === "Inauguration" && image,
@@ -339,12 +342,26 @@ export default function Home() {
       </Section>
 
       <Section
-        title="Latest updates"
-        intro="Recent posts from our LinkedIn page."
-        action={<TextLink href="/blog#updates">See all updates</TextLink>}
+        title="New collaborations"
+        intro="Universities that signed with us in 2026 to set up Centres of Excellence."
+        action={<TextLink href="/blog#updates">See LinkedIn updates</TextLink>}
         alt
       >
-        <Updates items={updates.slice(0, 3)} />
+        <ul className="grid gap-x-8 gap-y-10 lg:grid-cols-2">
+          {collaborations.map((event) => (
+            <li
+              key={event.title}
+              className="reveal border-t border-graphite pt-6"
+            >
+              <h3 className="text-sub">
+                {event.title.replace("Collaboration with ", "")}
+              </h3>
+              <EventMeta event={event} />
+              <p className="mt-3 max-w-xl">{event.description}</p>
+              <EventSource event={event} />
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section

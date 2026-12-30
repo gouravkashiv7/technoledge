@@ -2,11 +2,12 @@ import Image from "next/image";
 import { galleryEvents } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/metadata";
 import EventMeta from "../components/EventMeta";
+import EventSource from "../components/EventSource";
 import { CallToAction, PageHero, Section } from "../components/PageSections";
 
 export const metadata = pageMetadata(
   "Our Work",
-  "Laboratory inaugurations, placement drives, training programmes and events delivered by Technoledge across India.",
+  "University collaborations, laboratory inaugurations, placement drives, training programmes and events delivered by Technoledge across India.",
   "/gallery",
 );
 
@@ -51,6 +52,7 @@ export default function GalleryPage() {
                   </h3>
                   <EventMeta event={event} />
                   <p className="mt-2">{event.description}</p>
+                  <EventSource event={event} />
                 </li>
               ))}
           </ul>
