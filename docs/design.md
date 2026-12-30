@@ -15,7 +15,7 @@ The name is the logo. The letters are based on Geist SemiBold (SIL Open Font Lic
 | `3d/` | 3D versions with transparent backgrounds, for slides, banners and video |
 
 - In code, use `app/components/Wordmark.tsx`, with `onDark` on navy.
-- On the site, the header and footer logo is flat and sharp at rest. Its letters turn in 3D when the page opens, every few seconds and under the pointer, and the red part leaves the T and locks back in. It stays still for visitors who ask for reduced motion.
+- On the site, the header and footer logo is flat and sharp at rest. Its letters sway slowly in 3D when the page opens, about every 16 seconds and under the pointer, and the red part lifts from the T and locks back in. The name stays readable throughout. Speeds are at the top of `Wordmark.tsx`. It stays still for visitors who ask for reduced motion.
 - In documents and at small sizes, use the flat logo. Use the 3D files only when they can be large.
 - Keep red for the logo. Buttons and links stay blue, because red reads as an error.
 - Don't add gradients, glows, outlines or extra icons.

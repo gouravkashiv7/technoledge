@@ -24,10 +24,18 @@ const DARK = {
 };
 
 const LETTERS = 11;
-const WAVE_MS = 1000;
-const STAGGER_MS = 55;
+const WAVE_MS = 2600;
+const STAGGER_MS = 120;
 const WAVE_END_MS = WAVE_MS + STAGGER_MS * LETTERS;
-const REST_MS = 7000;
+const REST_MS = 12_000;
+/** How far the letters turn, in radians. They stay readable throughout. */
+const OPENING_TURN = 0.7;
+const RESTING_TURN = 0.42;
+const HOVER_TURN = 0.75;
+/** How far the red part leaves the T, where 1 is a full letter away. */
+const ARM_TRAVEL = 0.5;
+/** Lower values follow the pointer more slowly. */
+const FOLLOW = 0.07;
 /** Room around the logo for letters that turn towards the viewer. */
 const MARGIN = 40;
 
@@ -37,7 +45,7 @@ const smooth = (t: number) => {
 };
 
 /**
- * The Technoledge logo. Its letters turn in 3D when the page opens, every few
+ * The Technoledge logo. Its letters sway in 3D when the page opens, every few
  * seconds, and under the pointer, while the red part leaves the T and locks
  * back in. Between moves, and with reduced motion, this is the flat logo.
  * Use `onDark` on navy backgrounds.
@@ -73,7 +81,7 @@ export default function Wordmark({
     let pointer: { x: number; y: number } | undefined;
     let nod = 0;
     let waveStart: number | undefined;
-    let fullTurn = true;
+    let strength = OPENING_TURN;
     let visible = false;
     let frame = 0;
     let timer = 0;
@@ -90,9 +98,9 @@ export default function Wordmark({
       const wake = () => {
         if (!frame && visible) frame = requestAnimationFrame(tick);
       };
-      const wave = (full: boolean) => {
+      const wave = (turn: number) => {
         window.clearTimeout(timer);
-        fullTurn = full;
+        strength = turn;
         waveStart = performance.now();
         wake();
       };
@@ -102,7 +110,7 @@ export default function Wordmark({
         if (!visible) return show(false);
         const time = waveStart === undefined ? WAVE_END_MS : now - waveStart;
         const waving = time < WAVE_END_MS;
-        nod += ((pointer ? -pointer.y * 0.5 : 0) - nod) * 0.14;
+        nod += ((pointer ? -pointer.y * 0.35 : 0) - nod) * FOLLOW;
         let moving = waving || Math.abs(nod) > 0.004;
 
         const ratio = window.devicePixelRatio || 1;
@@ -132,29 +140,27 @@ export default function Wordmark({
           const letter = solid.arm ? 0 : i;
           const progress = (time - letter * STAGGER_MS) / WAVE_MS;
           let turn = 0;
-          if (waving)
-            turn = fullTurn
-              ? smooth(progress) * 2 * Math.PI
-              : progress > 0 && progress < 1
-                ? Math.sin(progress * 2 * Math.PI) *
-                  Math.sin(progress * Math.PI) *
-                  0.95
-                : 0;
+          if (waving && progress > 0 && progress < 1)
+            turn =
+              Math.sin(progress * 2 * Math.PI) *
+              Math.sin(progress * Math.PI) *
+              strength;
           if (!solid.arm) {
             const near = pointer
               ? (solid.axis - pointer.x) / (width * 0.16)
               : 0;
             const target = pointer
-              ? -near * Math.exp(-near * near * 0.6) * 1.25
+              ? -near * Math.exp(-near * near * 0.6) * HOVER_TURN
               : 0;
-            hover[letter] += (target - hover[letter]) * 0.14;
+            hover[letter] += (target - hover[letter]) * FOLLOW;
             if (Math.abs(hover[letter]) > 0.004) moving = true;
           }
           // Out in the first half of the wave, locked again before it ends.
           const apart =
             solid.arm && waving
-              ? smooth(time / (WAVE_END_MS * 0.35)) *
-                (1 - smooth((time / WAVE_END_MS - 0.6) / 0.25))
+              ? ARM_TRAVEL *
+                smooth(time / (WAVE_END_MS * 0.4)) *
+                (1 - smooth((time / WAVE_END_MS - 0.5) / 0.4))
               : 0;
           drawSolid(
             context,
@@ -176,7 +182,7 @@ export default function Wordmark({
         show(false);
         waveStart = undefined;
         window.clearTimeout(timer);
-        timer = window.setTimeout(() => wave(false), REST_MS);
+        timer = window.setTimeout(() => wave(RESTING_TURN), REST_MS);
       };
 
       span.addEventListener(
@@ -205,7 +211,7 @@ export default function Wordmark({
       const observer = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
         if (!visible) return window.clearTimeout(timer);
-        wave(!opened);
+        wave(opened ? RESTING_TURN : OPENING_TURN);
         opened = true;
       });
       observer.observe(span);
