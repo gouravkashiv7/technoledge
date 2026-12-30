@@ -38,6 +38,7 @@ This repository is public. Never commit passwords or real settings.
 |---|---|
 | Contact details, WhatsApp number, social links and the main menu | `lib/site.ts` |
 | Events and lab openings under Our Work | `lib/gallery.ts` |
+| University and college collaborations | `lib/collaborations.ts` |
 | LinkedIn updates | `lib/updates.ts` |
 | Articles | `lib/posts.ts` |
 | IT services | `lib/services.ts` |

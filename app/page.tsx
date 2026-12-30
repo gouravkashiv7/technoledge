@@ -3,9 +3,9 @@ import Link from "next/link";
 import { galleryEvents } from "@/lib/gallery";
 import { clients, institutions, registrations } from "@/lib/organisations";
 import { institutionQuotes } from "@/lib/testimonials";
+import Collaborations from "./components/Collaborations";
 import Enquiry from "./components/Enquiry";
 import EventMeta from "./components/EventMeta";
-import EventSource from "./components/EventSource";
 import Hero from "./components/home/Hero";
 import LabExplorer from "./components/LabExplorer";
 import { LogoGrid, Quotes, Section, TextLink } from "./components/PageSections";
@@ -98,10 +98,6 @@ const services = [
     link: "Recruitment services",
   },
 ];
-
-const collaborations = galleryEvents.filter(
-  ({ type }) => type === "Collaboration",
-);
 
 const openings = galleryEvents.filter(
   ({ type, image }) => type === "Inauguration" && image,
@@ -343,25 +339,11 @@ export default function Home() {
 
       <Section
         title="New collaborations"
-        intro="Universities that signed with us in 2026 to set up Centres of Excellence."
+        intro="Universities and colleges working with us on Centres of Excellence, skills and placements."
         action={<TextLink href="/blog#updates">See LinkedIn updates</TextLink>}
         alt
       >
-        <ul className="grid gap-x-8 gap-y-10 lg:grid-cols-2">
-          {collaborations.map((event) => (
-            <li
-              key={event.title}
-              className="reveal border-t border-graphite pt-6"
-            >
-              <h3 className="text-sub">
-                {event.title.replace("Collaboration with ", "")}
-              </h3>
-              <EventMeta event={event} />
-              <p className="mt-3 max-w-xl">{event.description}</p>
-              <EventSource event={event} />
-            </li>
-          ))}
-        </ul>
+        <Collaborations />
       </Section>
 
       <Section

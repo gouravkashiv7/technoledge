@@ -3,39 +3,13 @@ export interface GalleryEvent {
   date: string;
   title: string;
   place: string;
-  type: "Collaboration" | "Inauguration" | "Placement" | "Training" | "Event";
+  type: "Inauguration" | "Placement" | "Training" | "Event";
   description: string;
   image?: { src: string; alt: string };
-  /** A published report of the event. */
-  source?: { label: string; href: string };
 }
 
 /** Newest first. */
 export const galleryEvents: GalleryEvent[] = [
-  {
-    date: "2026-07",
-    title: "Collaboration with IEC University",
-    place: "Himachal Pradesh",
-    type: "Collaboration",
-    description:
-      "An MoU to set up a Centre of Excellence on campus for robotics design, machine learning, automation and AI programming. It also covers live projects, internships and faculty training.",
-    source: {
-      label: "Himachal Tonite",
-      href: "https://himachaltonite.com/himachal/iec-university-partners-with-technoledge-eduresearch-for-ai-robotics-excellence/",
-    },
-  },
-  {
-    date: "2026-03",
-    title: "Collaboration with RIMT University",
-    place: "Mandi Gobindgarh, Punjab",
-    type: "Collaboration",
-    description:
-      "An MoU to set up a Centre of Excellence on Advanced Emerging Technologies, for collaborative research and practical training.",
-    source: {
-      label: "RIMT University",
-      href: "https://rimt.ac.in/rimt-university-partners-with-technoledge-for-industry-focused-technology-education/",
-    },
-  },
   {
     date: "2022-09",
     title: "Centre of Excellence at IEC Group of Institutions",

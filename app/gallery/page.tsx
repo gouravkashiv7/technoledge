@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { galleryEvents } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/metadata";
+import Collaborations from "../components/Collaborations";
 import EventMeta from "../components/EventMeta";
-import EventSource from "../components/EventSource";
 import { CallToAction, PageHero, Section } from "../components/PageSections";
 
 export const metadata = pageMetadata(
@@ -27,8 +27,11 @@ export default function GalleryPage() {
         A record of the laboratories we have opened and the programmes we have
         run with institutions since 2017.
       </PageHero>
+      <Section title="Collaborations" id="collaborations">
+        <Collaborations />
+      </Section>
       {years.map((year, i) => (
-        <Section key={year} title={year} alt={i % 2 === 1}>
+        <Section key={year} title={year} alt={i % 2 === 0}>
           <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {galleryEvents
               .filter(({ date }) => date.startsWith(year))
@@ -52,7 +55,6 @@ export default function GalleryPage() {
                   </h3>
                   <EventMeta event={event} />
                   <p className="mt-2">{event.description}</p>
-                  <EventSource event={event} />
                 </li>
               ))}
           </ul>
