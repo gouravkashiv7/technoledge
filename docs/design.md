@@ -15,7 +15,8 @@ The name is the logo. The letters are based on Geist SemiBold (SIL Open Font Lic
 | `3d/` | 3D versions with transparent backgrounds, for slides, banners and video |
 
 - In code, use `app/components/Wordmark.tsx`, with `onDark` on navy.
-- Use the flat logo at small sizes, in documents and in the header. Use the 3D logo only when it can be large.
+- On the site, the header and footer logo is flat and sharp at rest. Its letters turn in 3D when the page opens, every few seconds and under the pointer, and the red part leaves the T and locks back in. It stays still for visitors who ask for reduced motion.
+- In documents and at small sizes, use the flat logo. Use the 3D files only when they can be large.
 - Keep red for the logo. Buttons and links stay blue, because red reads as an error.
 - Don't add gradients, glows, outlines or extra icons.
 - The earlier shield logo is kept in `docs/brand-archive`. The 3D source is in `docs/logo-3d`.
@@ -50,7 +51,7 @@ Sections ease in with CSS as they enter the screen. Visitors control the campus 
 
 ## Lab images
 
-Use photographs of actual installations with campus names. Keep concept renders, 3D marks and illustrated social graphics off the site.
+Use photographs of actual installations with campus names. Keep concept renders, the 3D logo files and illustrated social graphics off the site. The moving logo in the header and footer is the one exception.
 
 ## Wording
 

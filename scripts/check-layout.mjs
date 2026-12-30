@@ -31,6 +31,7 @@ await checkSite(3211, async ({ origin, paths, report }) => {
           clipped: [...document.querySelectorAll("h1, h2, h3, dd, a, button")]
             .filter(
               (element) =>
+                element.textContent.trim() !== "" &&
                 getComputedStyle(element).display !== "inline" &&
                 element.clientWidth > 1 &&
                 element.scrollWidth > element.clientWidth + 2,
