@@ -6,7 +6,6 @@ import { pageMetadata } from "@/lib/metadata";
 import { institutions } from "@/lib/organisations";
 import { institutionQuotes } from "@/lib/testimonials";
 import EventMeta from "../components/EventMeta";
-import LabExplorer from "../components/LabExplorer";
 import {
   CallToAction,
   FeatureList,
@@ -19,7 +18,7 @@ import {
 } from "../components/PageSections";
 
 export const metadata = pageMetadata(
-  "Centre of Excellence",
+  "Centre of Excellence & Smart Labs for Colleges",
   "Smart laboratories, applied research and career development for academic institutions, set up on campus by Technoledge.",
   "/centre-of-excellence",
 );
@@ -101,8 +100,8 @@ export default function CentreOfExcellencePage() {
   return (
     <>
       <PageHero
-        eyebrow="Centre of Excellence"
-        title="Research and practical learning, on your campus"
+        eyebrow="For colleges and universities"
+        title="A Centre of Excellence for your campus"
         image={{
           src: "/images/events/iec-lab-opening.webp",
           alt: "Guests at the opening of the laboratory at IEC Group of Institutions",
@@ -122,28 +121,50 @@ export default function CentreOfExcellencePage() {
       <Section title="What the centre is for" id="research" split>
         <FeatureList items={purposes} columns={1} />
       </Section>
-      <section className="on-dark bg-navy-950 section-y" id="smart-labs">
-        <div className="shell">
-          <div className="max-w-3xl">
-            <h2 className="text-section">Advanced laboratory infrastructure</h2>
-            <p className="mt-5 max-w-2xl text-lg">
-              Equipment for projects across disciplines. Our course design gives
-              60% of learning time to practice.
-            </p>
-          </div>
-          <div className="mt-10 lg:mt-14">
-            <LabExplorer />
-          </div>
-        </div>
-      </section>
+      <Section
+        id="smart-labs"
+        title="What students can build in a smart lab"
+        intro="We plan equipment around the projects your departments want to teach. These examples show how a single project can span several disciplines."
+        alt
+      >
+        <FeatureList
+          items={[
+            {
+              title: "Design a part",
+              description:
+                "Students use a workstation to model a robotic gripper in CAD and check how far its jaws can open.",
+            },
+            {
+              title: "Make a prototype",
+              description:
+                "With a 3D printer, students can test the fit of the jaws, adjust the model and print a revised part.",
+            },
+            {
+              title: "Connect a sensor",
+              description:
+                "An electronics team can connect a sensor to a development board and measure when the gripper touches an object.",
+            },
+            {
+              title: "Test the control system",
+              description:
+                "Students program the gripper to pick up different objects and record which shapes it can hold reliably.",
+            },
+          ]}
+          columns={2}
+        />
+      </Section>
       <Section
         title="Equipment"
-        intro="Each laboratory is specified for the departments that will use it."
+        intro="We agree the equipment list with your faculty after reviewing available space, course requirements and budget."
         split
       >
         <TagList items={equipment} />
       </Section>
-      <Section title="Inside our laboratories" alt>
+      <Section
+        title="Inside our laboratories"
+        intro="We train faculty to use the lab and design courses with 60% of the time reserved for practical work."
+        alt
+      >
         <ul className="grid gap-8 md:grid-cols-2">
           {labPhotos.map((photo) => (
             <li key={photo.src}>

@@ -15,7 +15,7 @@ import {
 } from "../components/PageSections";
 
 export const metadata = pageMetadata(
-  "Workeva Recruitment",
+  "Workeva Recruitment & Campus Hiring",
   "Workeva connects employers with screened and trained candidates through assessments, upskilling and campus placement drives across India.",
   "/workeva",
 );

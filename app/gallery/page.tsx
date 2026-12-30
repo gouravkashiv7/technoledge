@@ -6,7 +6,7 @@ import EventMeta from "../components/EventMeta";
 import { CallToAction, PageHero, Section } from "../components/PageSections";
 
 export const metadata = pageMetadata(
-  "Our Work",
+  "Campus Labs, Training & Placement Gallery",
   "University collaborations, laboratory inaugurations, placement drives, training programmes and events delivered by Technoledge across India.",
   "/gallery",
 );

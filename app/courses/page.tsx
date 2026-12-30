@@ -11,7 +11,7 @@ import {
 } from "../components/PageSections";
 
 export const metadata = pageMetadata(
-  "Training",
+  "Project-Based Technical Training & Courses",
   "Project based training in IT, engineering, architecture, management, commerce and science, online and on campus.",
   "/courses",
 );

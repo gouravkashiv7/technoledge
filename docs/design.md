@@ -46,11 +46,11 @@ A 12-column grid up to 1,408 px wide. Ruled lists come before cards. Controls ha
 
 ## Motion
 
-Sections ease in with CSS as they enter the screen. The hero plays one slow camera move, then follows the pointer and scrolling. Phones, reduced motion and data saving get the still image.
+Sections ease in with CSS as they enter the screen. Visitors control the campus photographs with previous and next buttons.
 
 ## Lab images
 
-The files in `public/images/lab` are concept renders made for this site in Blender and must stay labelled "Concept visualisation". Never present them as a real installation. The model and render script are in `docs/lab-render`.
+Use photographs of actual installations with campus names. Keep concept renders, 3D marks and illustrated social graphics off the site.
 
 ## Wording
 

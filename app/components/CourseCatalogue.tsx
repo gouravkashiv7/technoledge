@@ -1,19 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { type CourseField, courseFields, courses } from "@/lib/courses";
+import { courseFields, courses } from "@/lib/courses";
 import { cn } from "@/lib/utils";
 
+const fields = ["All programmes", ...courseFields] as const;
+
 export default function CourseCatalogue() {
-  const [field, setField] = useState<CourseField>(courseFields[0]);
-  const visible = courses.filter((course) => course.fields.includes(field));
+  const [field, setField] = useState<(typeof fields)[number]>(fields[0]);
+  const visible =
+    field === fields[0]
+      ? courses
+      : courses.filter((course) => course.fields.includes(field));
 
   return (
     <div className="grid gap-x-8 gap-y-8 lg:grid-cols-12">
       <fieldset className="lg:col-span-3">
         <legend className="sr-only">Field</legend>
         <div className="flex flex-wrap gap-2 lg:flex-col lg:gap-0">
-          {courseFields.map((name) => (
+          {fields.map((name) => (
             <button
               key={name}
               type="button"

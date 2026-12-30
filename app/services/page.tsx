@@ -10,7 +10,7 @@ import {
 } from "../components/PageSections";
 
 export const metadata = pageMetadata(
-  "IT Services",
+  "IT Outsourcing & Software Development Services",
   "Cloud, Salesforce, blockchain, analytics, education software, product development, testing and medical billing services from Technoledge.",
   "/services",
 );

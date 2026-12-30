@@ -10,7 +10,7 @@ import {
 } from "../components/PageSections";
 
 export const metadata = pageMetadata(
-  "About Technoledge",
+  "Our History, Leadership & Academic Partnerships",
   "Technoledge builds laboratories, trains people and delivers technology projects for institutions and businesses across India. Read about our history, values and team.",
   "/about",
 );

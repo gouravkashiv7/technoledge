@@ -18,7 +18,14 @@ const nextConfig: NextConfig = {
   // Set at build time, so the browser and the server always agree on it.
   env: { BOT_CHECK: process.env.VERCEL ? "on" : "" },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: ".+\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+    ];
   },
   experimental: {
     // Room for a 3 MB CV (see lib/enquiry.ts) plus the rest of the form.

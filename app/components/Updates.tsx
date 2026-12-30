@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { formatMonth } from "@/lib/format";
 import type { Update } from "@/lib/updates";
 import { ArrowOut } from "./Icons";
@@ -8,16 +7,8 @@ export default function Updates({ items }: { items: Update[] }) {
   return (
     <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item) => (
-        <li key={item.href} className="reveal">
+        <li key={item.href} className="reveal border-t border-line">
           <a href={item.href} className="group block">
-            <Image
-              src={item.image.src}
-              alt={item.image.alt}
-              width={800}
-              height={999}
-              sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 48vw, 100vw"
-              className="w-full rounded-panel border border-line"
-            />
             <p className="mt-5 text-sm">
               LinkedIn,{" "}
               <time dateTime={item.month}>{formatMonth(item.month)}</time>

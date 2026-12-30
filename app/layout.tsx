@@ -16,9 +16,9 @@ const plexMono = IBM_Plex_Mono({
   preload: false,
 });
 
-const title = "Technoledge | Technology, research and industry solutions";
+const title = "Centres of Excellence & Smart Labs in India | Technoledge";
 const description =
-  "Technoledge sets up Centres of Excellence and smart laboratories, and provides technical training, IT services and recruitment for institutions and businesses across India.";
+  "Technoledge sets up campus labs, trains faculty and connects students with industry projects across India. Explore our centres, courses and hiring services.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
