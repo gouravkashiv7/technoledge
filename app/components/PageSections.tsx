@@ -222,34 +222,48 @@ export interface Quote {
   image: string;
 }
 
-export function Quotes({ items }: { items: Quote[] }) {
+function Attribution({ item }: { item: Quote }) {
   return (
-    <ul className="grid gap-x-8 gap-y-12 lg:grid-cols-3">
-      {items.map((item) => (
-        <li key={item.name} className="flex border-t border-line pt-6">
-          <figure className="flex flex-col">
-            <blockquote className="grow font-display text-xl leading-snug tracking-[-0.01em] text-heading">
+    <figcaption className="mt-6 flex items-center gap-4">
+      <Image
+        src={item.image}
+        alt=""
+        width={48}
+        height={48}
+        className="size-12 rounded-full object-cover"
+      />
+      <span>
+        <span className="block font-medium text-heading">{item.name}</span>
+        <span className="block text-sm">{item.role}</span>
+      </span>
+    </figcaption>
+  );
+}
+
+/** The first quote leads, and the others support it. */
+export function Quotes({ items: [lead, ...others] }: { items: Quote[] }) {
+  return (
+    <div className="grid gap-x-8 gap-y-12 lg:grid-cols-12">
+      <figure className="lg:col-span-7 lg:pr-8">
+        <blockquote className="font-display text-quote tracking-[-0.02em] text-heading">
+          <p>&ldquo;{lead.quote}&rdquo;</p>
+        </blockquote>
+        <Attribution item={lead} />
+      </figure>
+      <div className="grid gap-10 md:max-lg:grid-cols-2 lg:col-span-5">
+        {others.map((item) => (
+          <figure
+            key={item.name}
+            className="flex flex-col border-t border-line pt-6"
+          >
+            <blockquote className="text-heading">
               <p>&ldquo;{item.quote}&rdquo;</p>
             </blockquote>
-            <figcaption className="mt-8 flex items-center gap-4">
-              <Image
-                src={item.image}
-                alt=""
-                width={48}
-                height={48}
-                className="size-12 rounded-full object-cover"
-              />
-              <span>
-                <span className="block font-medium text-heading">
-                  {item.name}
-                </span>
-                <span className="block text-sm">{item.role}</span>
-              </span>
-            </figcaption>
+            <Attribution item={item} />
           </figure>
-        </li>
-      ))}
-    </ul>
+        ))}
+      </div>
+    </div>
   );
 }
 

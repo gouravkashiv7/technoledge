@@ -9,6 +9,27 @@ import Hero from "./components/home/Hero";
 import { LogoGrid, Quotes, Section, TextLink } from "./components/PageSections";
 import TechnologyIndex from "./components/TechnologyIndex";
 
+const stages = [
+  {
+    title: "Smart laboratories",
+    text: "We review your space and teaching goals, then select and install equipment for subjects such as robotics, electronics and 3D printing.",
+    href: "/centre-of-excellence#smart-labs",
+    link: "Lab equipment and uses",
+  },
+  {
+    title: "Project-based training",
+    text: "Faculty learn to use the equipment. Students spend 60% of their course time on practical work, from modelling parts in CAD to testing prototypes.",
+    href: "/courses#catalogue",
+    link: "Browse training programmes",
+  },
+  {
+    title: "Industry projects and placements",
+    text: "Companies bring problems to student teams and meet candidates through internships and campus recruitment drives.",
+    href: "/workeva",
+    link: "How campus recruitment works",
+  },
+];
+
 const services = [
   {
     title: "Corporate training",
@@ -28,15 +49,22 @@ const services = [
     href: "/workeva",
     link: "Recruitment services",
   },
+  {
+    title: "Managed offices",
+    text: "Workux offices from 1,000 to 15,000 sq ft on a serviced campus, with a hostel, transport and round-the-clock access.",
+    href: "/workux",
+    link: "Office spaces",
+  },
 ];
 
-const evidence = galleryEvents.filter(({ title }) =>
-  [
-    "Centre of Excellence at IEC Group of Institutions",
-    "Campus drive at RIT",
-    "Solar installation training at CU Shah University",
-  ].includes(title),
-);
+const campus = (title: string) =>
+  galleryEvents.find((event) => event.title === title);
+
+const evidence = [
+  "Centre of Excellence at Vikrant University",
+  "Students build robot cars at IEC College",
+  "Campus drive at RIT",
+].flatMap((title) => campus(title) ?? []);
 
 export default function Home() {
   return (
@@ -53,79 +81,93 @@ export default function Home() {
           </TextLink>
         }
       >
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-          <figure>
+        <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
+          <figure className="flex flex-col">
             <Image
-              src="/images/events/ngf-lab.webp"
-              alt="Students working at computers in the NGF laboratory"
-              width={1000}
-              height={750}
-              sizes="(min-width: 64rem) 46vw, 100vw"
-              className="aspect-3/2 w-full rounded-panel object-cover"
+              src="/images/events/iec-faculty-programme.webp"
+              alt="Teachers at computers during a faculty development session"
+              width={1200}
+              height={722}
+              sizes="(min-width: 88rem) 40rem, (min-width: 64rem) 46vw, 100vw"
+              className="aspect-3/2 w-full grow rounded-panel object-cover lg:aspect-auto lg:min-h-0 lg:basis-0"
             />
             <figcaption className="mt-3 text-sm">
-              NGF College of Engineering, Palwal
+              Faculty development programme, IEC College, Greater Noida, 2024
             </figcaption>
           </figure>
-          <div className="divide-y divide-line">
-            <div className="pb-5">
-              <h3 className="text-sub">Smart laboratories</h3>
-              <p className="mt-2">
-                We review your space and teaching goals, then select and install
-                equipment for subjects such as robotics, electronics and 3D
-                printing.
-              </p>
-              <TextLink href="/centre-of-excellence#smart-labs">
-                Lab equipment and uses
-              </TextLink>
-            </div>
-            <div className="py-5">
-              <h3 className="text-sub">Project-based training</h3>
-              <p className="mt-2">
-                Faculty learn to use the equipment. Students spend 60% of their
-                course time on practical work, from modelling parts in CAD to
-                testing prototypes.
-              </p>
-              <TextLink href="/courses#catalogue">
-                Browse training programmes
-              </TextLink>
-            </div>
-            <div className="pt-5">
-              <h3 className="text-sub">Industry projects and placements</h3>
-              <p className="mt-2">
-                Companies bring problems to student teams and meet candidates
-                through internships and campus recruitment drives.
-              </p>
-              <TextLink href="/workeva">How campus recruitment works</TextLink>
-            </div>
-          </div>
+          <ol className="divide-y divide-line">
+            {stages.map((stage, i) => (
+              <li key={stage.title} className="py-6 first:pt-0 last:pb-0">
+                <h3 className="flex gap-4 text-sub">
+                  <span aria-hidden="true" className="text-link tabular-nums">
+                    {i + 1}
+                  </span>
+                  {stage.title}
+                </h3>
+                <div className="sm:pl-8">
+                  <p className="mt-2">{stage.text}</p>
+                  <TextLink href={stage.href}>{stage.link}</TextLink>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </Section>
 
       <Section
         title="On campus"
+        intro="Openings, training and recruitment, photographed where they happened."
         alt
         action={<TextLink href="/gallery">View the full gallery</TextLink>}
       >
-        <ul className="grid gap-8 md:grid-cols-3">
-          {evidence.map((event) => (
-            <li key={event.title}>
+        <ul className="grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-12 lg:grid-rows-[auto_auto]">
+          {evidence.map((event, i) => (
+            <li
+              key={event.title}
+              className={
+                i === 0
+                  ? "md:col-span-2 lg:col-span-7 lg:row-span-2"
+                  : "lg:col-span-5"
+              }
+            >
               {event.image && (
                 <Image
                   src={event.image.src}
                   alt={event.image.alt}
-                  width={1000}
-                  height={750}
-                  sizes="(min-width: 48rem) 32vw, 100vw"
-                  className="aspect-4/3 w-full rounded-panel object-cover"
+                  width={event.image.width}
+                  height={event.image.height}
+                  sizes={
+                    i === 0
+                      ? "(min-width: 88rem) 47rem, (min-width: 64rem) 56vw, 100vw"
+                      : "(min-width: 88rem) 33rem, (min-width: 48rem) 46vw, 100vw"
+                  }
+                  className={`w-full rounded-panel object-cover ${i === 0 ? "aspect-3/2" : "aspect-3/2 lg:aspect-5/2"}`}
                 />
               )}
-              <h3 className="mt-5 text-xl">{event.title}</h3>
+              <h3
+                className={
+                  i === 0 ? "mt-5 text-sub" : "mt-4 text-xl tracking-[-0.015em]"
+                }
+              >
+                {event.title}
+              </h3>
               <EventMeta event={event} />
               <p className="mt-2">{event.description}</p>
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section
+        title="University agreements"
+        intro="What each agreement covers, from joint research to faculty training."
+        action={<TextLink href="/blog#updates">See LinkedIn updates</TextLink>}
+      >
+        <Collaborations />
+      </Section>
+
+      <Section title="What institutions say" alt>
+        <Quotes items={institutionQuotes} />
       </Section>
 
       <Section
@@ -140,15 +182,15 @@ export default function Home() {
         id="business"
         title="Services for business"
         alt
-        intro="Support for companies that need skills, software or people."
+        intro="Support for companies that need skills, software, people or space."
       >
-        <ul className="grid gap-x-8 gap-y-10 lg:grid-cols-3">
+        <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((item) => (
             <li
               key={item.title}
-              className="flex flex-col items-start border-t border-strong pt-6"
+              className="flex flex-col items-start border-t border-strong pt-5"
             >
-              <h3 className="text-sub">{item.title}</h3>
+              <h3 className="text-xl">{item.title}</h3>
               <p className="mt-3 mb-4 max-w-md">{item.text}</p>
               <TextLink href={item.href} className="mt-auto">
                 {item.link}
@@ -156,22 +198,12 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <h3 className="mt-16 text-xl">Organisations we have worked with</h3>
+        <h3 className="mt-14 text-xl lg:mt-16">
+          Organisations we have worked with
+        </h3>
         <div className="mt-6">
           <LogoGrid logos={clients.slice(0, 12)} />
         </div>
-      </Section>
-
-      <Section
-        title="University agreements"
-        intro="What each agreement covers, from joint research to faculty training."
-        action={<TextLink href="/blog#updates">See LinkedIn updates</TextLink>}
-      >
-        <Collaborations />
-      </Section>
-
-      <Section title="What institutions say" alt>
-        <Quotes items={institutionQuotes} />
       </Section>
 
       <Enquiry title="Discuss a lab, training programme or business project" />

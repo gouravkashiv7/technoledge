@@ -9,19 +9,19 @@ const photos = [
     file: "iec-lab-opening",
     alt: "Guests at the opening of the Centre of Excellence in the computer lab",
     campus: "IEC Group of Institutions",
-    caption: "Greater Noida, Uttar Pradesh",
+    caption: "Centre opening, Greater Noida, 2022",
   },
   {
-    file: "ngf-lab",
-    alt: "Students working at computers during a laboratory session",
-    campus: "NGF College of Engineering",
-    caption: "Palwal, Haryana",
+    file: "iec-college-lab",
+    alt: "Students in uniform at computers in a full campus lab",
+    campus: "IEC College",
+    caption: "Students in the campus lab, Greater Noida, 2026",
   },
   {
     file: "solar-training",
     alt: "Students practising solar panel installation outdoors",
     campus: "CU Shah University",
-    caption: "Solar installation training, Gujarat",
+    caption: "Solar installation training, Gujarat, 2019",
   },
 ];
 

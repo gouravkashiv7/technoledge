@@ -13,10 +13,33 @@ const KEY = "theme";
 const CHANGED = "themechange";
 
 /**
- * Runs before the page is drawn, so a saved theme never flashes. Without a
- * saved theme it does nothing, and the style sheet follows the device.
+ * Sets the theme on the page. Browsers use the first matching theme-color, so
+ * this adds one in front of those that React manages. It is also turned into
+ * text for the script below, so it can't use anything from outside itself.
  */
-export const themeScript = `(function(){try{var c=${JSON.stringify(themeColors)},t=localStorage.getItem("${KEY}");if(!Object.hasOwn(c,t))return;document.documentElement.dataset.theme=t;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=c[t]})}catch(e){}})()`;
+function paint(choice: string, colors: Record<string, string>) {
+  const root = document.documentElement;
+  let bar = document.querySelector<HTMLMetaElement>("meta[data-chosen]");
+  if (!Object.hasOwn(colors, choice)) {
+    delete root.dataset.theme;
+    bar?.remove();
+    return;
+  }
+  root.dataset.theme = choice;
+  if (!bar) {
+    bar = document.createElement("meta");
+    bar.name = "theme-color";
+    bar.dataset.chosen = "";
+    document.head.prepend(bar);
+  }
+  bar.content = colors[choice];
+}
+
+/**
+ * Runs before the page is drawn, so a saved theme never flashes. Without a
+ * saved theme the style sheet follows the device.
+ */
+export const themeScript = `try{(${paint})(localStorage.getItem("${KEY}")||"",${JSON.stringify(themeColors)})}catch(e){}`;
 
 export function readTheme(): ThemeChoice {
   const value = document.documentElement.dataset.theme;
@@ -24,15 +47,7 @@ export function readTheme(): ThemeChoice {
 }
 
 function show(choice: ThemeChoice) {
-  const root = document.documentElement;
-  if (choice === "system") delete root.dataset.theme;
-  else root.dataset.theme = choice;
-  for (const meta of document.querySelectorAll<HTMLMetaElement>(
-    'meta[name="theme-color"]',
-  )) {
-    const device = meta.media.includes("dark") ? "dark" : "light";
-    meta.content = themeColors[choice === "system" ? device : choice];
-  }
+  paint(choice, themeColors);
   window.dispatchEvent(new Event(CHANGED));
 }
 

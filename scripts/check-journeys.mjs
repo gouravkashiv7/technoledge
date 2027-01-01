@@ -14,9 +14,10 @@ const theme = (page) =>
   page.evaluate(() => ({
     attribute: document.documentElement.dataset.theme,
     background: getComputedStyle(document.body).backgroundColor,
-    bar: [...document.querySelectorAll('meta[name="theme-color"]')].map(
-      (meta) => meta.content,
-    ),
+    // Browsers use the first one that matches.
+    bar: [...document.querySelectorAll('meta[name="theme-color"]')].find(
+      (meta) => !meta.media || matchMedia(meta.media).matches,
+    )?.content,
   }));
 const black = "rgb(0, 0, 0)";
 const navy = "rgb(13, 24, 38)";
@@ -125,10 +126,10 @@ const journeys = {
             `${label} is ${now.attribute}, ${now.background} after ${visit}`,
           );
           await page.waitForLoadState();
-          const { bar: bars } = await theme(page);
+          const { bar: found } = await theme(page);
           expect(
-            bars.length > 0 && bars.every((colour) => colour === bar),
-            `The browser bar is ${bars} in ${label} after ${visit}`,
+            found === bar,
+            `The browser bar is ${found} in ${label} after ${visit}`,
           );
         }
       }
