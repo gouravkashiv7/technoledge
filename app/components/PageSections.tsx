@@ -36,7 +36,7 @@ export function PageHero({
   actions?: ReactNode;
 }) {
   return (
-    <section className="on-dark overflow-hidden border-b border-band-edge bg-band">
+    <section className="on-dark border-b border-band-edge bg-band">
       <div
         className={cn(
           "shell grid grid-cols-1 gap-x-12 gap-y-10 py-14 lg:py-20",
