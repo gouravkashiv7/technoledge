@@ -80,7 +80,7 @@ async function send(
   } catch {
     return {
       status: "error",
-      message: `We couldn't send your message. If you use an ad blocker, turn it off for this page and try again. You can also email ${site.email} or call ${site.phone.label}.`,
+      message: `We couldn’t send your message. If you use an ad blocker, turn it off for this page and try again. You can also email ${site.email} or call ${site.phone.label}.`,
     };
   } finally {
     window.clearTimeout(timer);

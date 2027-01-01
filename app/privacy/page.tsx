@@ -12,7 +12,7 @@ export const metadata = pageMetadata(
 export default function PrivacyPage() {
   return (
     <Article
-      title="Privacy Policy"
+      title="Privacy policy"
       meta={`Last updated ${formatDate("2026-12-30")}`}
     >
       <p>

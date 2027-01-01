@@ -69,8 +69,8 @@ export default function CourseCatalogue() {
           {visible.length === 1
             ? "1 programme"
             : `${visible.length} programmes`}
-          {field !== all && ` in ${field}`}. Select one to ask about dates and
-          fees.
+          {field !== all && ` in ${field}`}.
+          {visible.length > 0 && " Select one to ask about dates and fees."}
         </p>
         {visible.length > 0 ? (
           <ul className="grid gap-x-8 border-b border-line sm:grid-cols-2">
@@ -84,7 +84,9 @@ export default function CourseCatalogue() {
                   <h3 className="text-lg tracking-[-0.015em] transition-colors duration-200 group-hover:text-link group-hover:underline group-hover:underline-offset-4">
                     {course.title}
                   </h3>
-                  <p className="text-[0.9375rem]">{course.detail}</p>
+                  {course.detail && (
+                    <p className="text-[0.9375rem]">{course.detail}</p>
+                  )}
                 </Link>
               </li>
             ))}
@@ -92,8 +94,18 @@ export default function CourseCatalogue() {
         ) : (
           <div className="border-t border-line py-8">
             <p className="text-lg text-heading">
-              No programme matches &ldquo;{search}&rdquo;.
+              No programme{field !== all && ` in ${field}`} matches &ldquo;
+              {search}&rdquo;.
             </p>
+            {field !== all && (
+              <button
+                type="button"
+                onClick={() => setField(all)}
+                className="min-h-11 cursor-pointer font-medium text-link underline underline-offset-4"
+              >
+                Search all programmes
+              </button>
+            )}
             <p className="mt-1">
               We adapt courses to what a group needs.{" "}
               <Link

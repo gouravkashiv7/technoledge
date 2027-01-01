@@ -42,7 +42,7 @@ export default function NotFound() {
     <>
       <PageHero
         eyebrow="Error 404"
-        title="We can't find that page"
+        title="We can’t find that page"
         actions={
           <>
             <Button asChild>

@@ -53,9 +53,13 @@ await checkSite(3210, async ({ origin, paths, report }) => {
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
     if (canonical && new URL(canonical).pathname !== path)
       report(`${path} names ${canonical} as its canonical address`);
-    for (const [, json] of html.matchAll(
-      /<script type="application\/ld\+json">(.*?)<\/script>/gs,
-    )) {
+    const data = [
+      ...html.matchAll(
+        /<script type="application\/ld\+json">(.*?)<\/script>/gs,
+      ),
+    ];
+    if (data.length === 0) report(`${path} has no structured data`);
+    for (const [, json] of data) {
       try {
         if (!JSON.parse(json)["@context"])
           report(`${path} has structured data without a context`);
@@ -118,6 +122,8 @@ await checkSite(3210, async ({ origin, paths, report }) => {
     else if (section && !ids.get(path).has(section))
       report(`The old address /${page} leads to a missing section`);
   }
+
+  if (redirectCount === 0) report("No old addresses were checked");
 
   if ((await fetch(`${origin}/no-such-page`)).status !== 404)
     report("A missing page does not answer 404");

@@ -171,7 +171,8 @@ export function FeatureList({
     <ul
       className={cn(
         "grid gap-x-8",
-        columns > 1 && "sm:grid-cols-2",
+        columns > 1 && items.length !== 3 && "sm:grid-cols-2",
+        columns === 3 && items.length === 3 && "md:grid-cols-3",
         columns === 3 && "lg:grid-cols-3",
       )}
     >

@@ -26,6 +26,9 @@ Then open http://localhost:3000.
 | `pnpm lint` | Checks code style and common mistakes |
 | `pnpm format` | Fixes formatting |
 | `pnpm run verify` | Runs every check that Vercel runs before publishing |
+| `pnpm run check:layout` | Checks every page at 17 sizes in every theme |
+| `pnpm run check:access` | Tests every page for accessibility in every theme |
+| `pnpm run check:journeys` | Uses menus, themes, forms, filters and the keyboard as a visitor would |
 
 ## Email settings
 
@@ -46,6 +49,8 @@ This repository is public. Never commit passwords or real settings.
 | Training programmes | `lib/courses.ts` |
 | Client, institution and registration logos | `lib/organisations.ts` |
 | Testimonials | `lib/testimonials.ts` |
+| Founder, leadership and team | `lib/team.ts` |
+| Vision, mission, values, milestones and main figures | `lib/company.ts` |
 | Redirects from the previous website | `lib/redirects.ts` |
 | Page text | The page's folder in `app` |
 
@@ -57,7 +62,7 @@ Pictures go in `public/images`. When you add a page, also add its address to `si
 - `components/ui`: buttons and form fields
 - `lib`: content and helper code
 - `public/brand`: logo files, flat and 3D
-- `docs`: [design rules](docs/design.md), [company facts](docs/company-facts.md), [open items](docs/integration-plan.md) and the [launch checklist](docs/launch.md)
+- `docs`: [design rules and themes](docs/design.md), [quality reports](docs/quality/README.md), [company facts](docs/company-facts.md), [open items](docs/integration-plan.md) and the [launch checklist](docs/launch.md)
 
 ## Checks before a change goes live
 
@@ -66,9 +71,9 @@ Every push to `main` goes to the live site, after these checks:
 | Where | What it checks | If it fails |
 |---|---|---|
 | Vercel, `pnpm run verify` | Code mistakes, the build, every page, link, picture and old address | The change is not published and the current site stays online |
-| GitHub, `.github/workflows/checks.yml` | The same, plus the layout at phone, tablet and desktop widths, and known security problems in the libraries. Also runs every Monday | GitHub marks the change as failed and emails whoever pushed it. The change may already be live |
+| GitHub, `.github/workflows/checks.yml` | The same, plus the layout, accessibility and visitor journeys in a browser, and known security problems in the libraries. Also runs every Monday | GitHub marks the change as failed and emails whoever pushed it. The change may already be live |
 
-Run `pnpm run verify` before you push to see problems early. `pnpm run check:layout` checks the layout and needs a build first, and `pnpm exec playwright install chromium` once.
+Run `pnpm run verify` before you push to see problems early. The three browser checks need a build first, and `pnpm exec playwright install chromium` once. To test another browser, set `BROWSER=firefox` or `BROWSER=webkit`.
 
 The checks never send the enquiry form. After changing the form, send a test message from the live site.
 

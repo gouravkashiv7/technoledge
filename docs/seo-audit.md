@@ -1,5 +1,7 @@
 # Technoledge content and SEO audit
 
+> A record of 30 December 2026. For the current state see [quality/seo-report.md](quality/seo-report.md).
+
 30 December 2026 · Baseline at `b9dcbe6`
 
 ## Positioning

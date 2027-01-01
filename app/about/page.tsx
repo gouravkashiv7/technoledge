@@ -52,7 +52,7 @@ const work = [
 const details = [
   { label: "Legal name", value: site.legalName },
   { label: "Company number (CIN)", value: site.cin },
-  { label: "Founded", value: "2010" },
+  { label: "Founded", value: "2010. Present company incorporated in 2022" },
   { label: "Office", value: site.address },
 ];
 

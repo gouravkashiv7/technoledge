@@ -23,6 +23,37 @@ const black = "rgb(0, 0, 0)";
 const navy = "rgb(13, 24, 38)";
 const white = "rgb(255, 255, 255)";
 
+const tabThrough = (path) => [
+  { ...desktop, reducedMotion: "reduce" },
+  async (page) => {
+    await page.goto(path);
+    let stops = 0;
+    for (; stops < 200; stops++) {
+      await page.keyboard.press("Tab");
+      const problem = await page.evaluate(() => {
+        const focused = document.activeElement;
+        if (!focused || focused === document.body) return "end";
+        // The label stands in for a radio button that is visually hidden.
+        const shown = focused.closest("label") ?? focused;
+        const style = getComputedStyle(shown);
+        const bar = document.querySelector("header");
+        const box = shown.getBoundingClientRect();
+        const name = focused.textContent.trim().slice(0, 40);
+        if (style.outlineStyle === "none" || style.outlineWidth === "0px")
+          return `${name} shows no focus`;
+        if (
+          !bar.contains(focused) &&
+          box.bottom <= bar.getBoundingClientRect().bottom
+        )
+          return `${name} is behind the header`;
+      });
+      if (problem === "end") break;
+      expect(!problem, problem);
+    }
+    expect(stops > 40, `Tab reaches only ${stops} places`);
+  },
+];
+
 const journeys = {
   "desktop menus open by mouse and keyboard, and close with Escape": [
     desktop,
@@ -35,12 +66,11 @@ const journeys = {
         .first()
         .waitFor();
       await page.mouse.move(700, 700);
+      const menu = page.locator("#menu-company");
+      await menu.waitFor({ state: "hidden" });
       await company.focus();
       await page.keyboard.press("Enter");
-      expect(
-        (await company.getAttribute("aria-expanded")) === "true",
-        "Enter does not open the menu",
-      );
+      await menu.waitFor();
       await page.keyboard.press("Tab");
       await page.keyboard.press("Escape");
       expect(
@@ -77,36 +107,9 @@ const journeys = {
       );
     },
   ],
-  "every stop of the Tab key can be seen": [
-    { ...desktop, reducedMotion: "reduce" },
-    async (page) => {
-      for (const path of ["/", "/courses"]) {
-        await page.goto(path);
-        for (let stop = 0; stop < 200; stop++) {
-          await page.keyboard.press("Tab");
-          const problem = await page.evaluate(() => {
-            const focused = document.activeElement;
-            if (!focused || focused === document.body) return "end";
-            // The label stands in for a radio button that is visually hidden.
-            const shown = focused.closest("label") ?? focused;
-            const style = getComputedStyle(shown);
-            const bar = document.querySelector("header");
-            const box = shown.getBoundingClientRect();
-            const name = focused.textContent.trim().slice(0, 40);
-            if (style.outlineStyle === "none" || style.outlineWidth === "0px")
-              return `${name} shows no focus`;
-            if (
-              !bar.contains(focused) &&
-              box.bottom <= bar.getBoundingClientRect().bottom
-            )
-              return `${name} is behind the header`;
-          });
-          if (problem === "end") break;
-          expect(!problem, `On ${path}, ${problem}`);
-        }
-      }
-    },
-  ],
+  "every stop of the Tab key can be seen on the homepage": tabThrough("/"),
+  "every stop of the Tab key can be seen on a long list":
+    tabThrough("/courses"),
   "the phone menu opens, holds focus, closes and navigates": [
     phone,
     async (page) => {
@@ -132,6 +135,46 @@ const journeys = {
       await menu.getByRole("link", { name: "IT outsourcing" }).click();
       await page.waitForURL("**/services");
       expect(!(await menu.isVisible()), "The menu stays open after a choice");
+    },
+  ],
+  "going back closes the phone menu": [
+    phone,
+    async (page) => {
+      await page.goto("/careers");
+      await page
+        .locator("footer")
+        .getByRole("link", { name: "Insights" })
+        .click();
+      await page.waitForURL("**/blog");
+      await page.getByRole("button", { name: "Open menu" }).click();
+      await page.locator("#mobile-menu").waitFor();
+      await page.goBack();
+      await page.waitForURL("**/careers");
+      await page.locator("#mobile-menu").waitFor({ state: "hidden" });
+      expect(
+        await page.evaluate(() => !document.querySelector("main").inert),
+        "The page stays blocked after going back",
+      );
+    },
+  ],
+  "another link to the contact page starts the form again": [
+    desktop,
+    async (page) => {
+      await page.goto("/contact?topic=courses&course=IoT");
+      const topic = page.getByLabel("Topic");
+      expect((await topic.inputValue()) === "courses", "No topic is chosen");
+      await page
+        .locator("header")
+        .getByRole("link", { name: "Contact us" })
+        .click();
+      await page.waitForURL((url) => url.search === "");
+      await page.waitForFunction(
+        () => document.querySelector("#topic").value === "general",
+      );
+      expect(
+        (await page.getByLabel("Message").inputValue()) === "",
+        "The message still names the course",
+      );
     },
   ],
   "each theme is applied, kept and shown before the page is drawn": [
@@ -262,7 +305,7 @@ const journeys = {
       await page.getByRole("button", { name: "Send enquiry" }).click();
       await page
         .getByRole("alert")
-        .filter({ hasText: "We couldn't send your message" })
+        .filter({ hasText: "We couldn’t send your message" })
         .waitFor();
       expect(
         (await page.getByLabel("Message").inputValue()).startsWith("This is"),
@@ -317,11 +360,16 @@ const journeys = {
       await page.getByRole("button", { name: /^Civil/ }).click();
       const some = await count();
       expect(some > 0 && some < all, `Civil shows ${some} of ${all}`);
-      await page.getByRole("button", { name: /^All programmes/ }).click();
       const search = page.getByLabel("Search by subject or tool");
-      await search.fill("zzz");
+      await search.pressSequentially("python");
+      await page.getByText("No programme in Civil matches").waitFor();
+      await page.getByRole("button", { name: "Search all programmes" }).click();
+      expect((await count()) > 0, "Python is not found in all programmes");
+      await search.press("ControlOrMeta+a");
+      await search.pressSequentially("zzz");
       await page.getByText("No programme matches").waitFor();
-      await search.fill("raspberry");
+      await search.press("ControlOrMeta+a");
+      await search.pressSequentially("raspberry");
       expect((await count()) === 1, `"raspberry" finds ${await count()}`);
       await page.locator("#catalogue li a").click();
       await page.waitForURL("**/contact?topic=courses&course=IoT");
@@ -434,9 +482,11 @@ async function fill(page) {
 
 await checkSite(3213, async ({ origin, report }) => {
   const browser = await launch();
+  // Firefox gives keyboard focus to one window at a time.
+  const lanes = browser.browserType().name() === "firefox" ? 1 : 4;
   const jobs = Object.entries(journeys);
   await Promise.all(
-    Array.from({ length: 4 }, async () => {
+    Array.from({ length: lanes }, async () => {
       for (let job = jobs.shift(); job; job = jobs.shift()) {
         const [name, [options, run]] = job;
         const page = await openPage(browser, {

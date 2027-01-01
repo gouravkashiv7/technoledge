@@ -63,7 +63,7 @@ const campus = (title: string) =>
 const evidence = [
   "Centre of Excellence at Vikrant University",
   "Students build robot cars at IEC College",
-  "Campus drive at RIT",
+  "Career Carnival at St. Bede\u2019s College",
 ].flatMap((title) => campus(title) ?? []);
 
 export default function Home() {

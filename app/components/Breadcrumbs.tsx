@@ -15,7 +15,7 @@ export default function Breadcrumbs({
     <>
       <nav aria-label="Breadcrumb">
         <ol className="flex flex-wrap items-center text-[0.9375rem]">
-          {steps.map(({ label, href }) => (
+          {steps.map(({ label, href }, i) => (
             <li key={href} className="flex items-center">
               <Link
                 href={href}
@@ -23,9 +23,11 @@ export default function Breadcrumbs({
               >
                 {label}
               </Link>
-              <span aria-hidden="true" className="mx-2 opacity-60">
-                /
-              </span>
+              {i < steps.length - 1 && (
+                <span aria-hidden="true" className="mx-2 opacity-60">
+                  /
+                </span>
+              )}
             </li>
           ))}
           <li aria-current="page" className="sr-only">

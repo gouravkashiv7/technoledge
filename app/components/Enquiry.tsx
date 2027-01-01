@@ -26,14 +26,24 @@ export default function Enquiry({
 }) {
   return (
     <section className="section-y" id="enquiry">
-      <div className="shell grid gap-x-8 gap-y-12 lg:grid-cols-12">
+      <div className="shell grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
         <div className="lg:col-span-5">
           <h2 className="text-section">{title}</h2>
           <p className="mt-5 max-w-md text-lg">
             Tell us about your institution, company or goals. The right team
             will reply by email.
           </p>
-          <dl className="mt-10 max-w-md">
+        </div>
+        <div className="self-start rounded-panel border border-line bg-raised p-5 sm:p-10 lg:col-span-6 lg:col-start-7 lg:row-span-2">
+          <EnquiryForm
+            // Another link to this page starts the form again.
+            key={`${defaultTopic} ${defaultMessage}`}
+            defaultTopic={defaultTopic}
+            defaultMessage={defaultMessage}
+          />
+        </div>
+        <div className="lg:col-span-5">
+          <dl className="gap-x-8 sm:max-lg:grid sm:max-lg:grid-cols-2 lg:max-w-md">
             {contacts.map(({ label, text, href }) => (
               <div key={label} className="border-t border-line py-3">
                 <dt className="text-sm">{label}</dt>
@@ -61,12 +71,6 @@ export default function Enquiry({
               </dd>
             </div>
           </dl>
-        </div>
-        <div className="self-start rounded-panel border border-line bg-raised p-5 sm:p-10 lg:col-span-6 lg:col-start-7">
-          <EnquiryForm
-            defaultTopic={defaultTopic}
-            defaultMessage={defaultMessage}
-          />
         </div>
       </div>
     </section>

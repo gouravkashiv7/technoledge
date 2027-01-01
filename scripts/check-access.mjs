@@ -63,13 +63,28 @@ await checkSite(3212, async ({ origin, paths, report }) => {
         const where = `${path} at ${viewport.width}px, ${theme}`;
         await test(page, where);
         if (path === "/") {
-          for (const button of await page
+          const buttons = await page
             .locator("header button[aria-expanded]:visible")
-            .all()) {
+            .all();
+          if (buttons.length === 0) report(`${where}: no menus were found`);
+          for (const button of buttons) {
             await button.click();
             await test(page, `${where}, menu open`);
             await page.keyboard.press("Escape");
           }
+        }
+        if (path === "/gallery") {
+          await page.locator("button[aria-label^=Enlarge]").first().click();
+          await page.getByRole("dialog").waitFor();
+          await test(page, `${where}, photo open`);
+        }
+        if (path === "/contact") {
+          await page.evaluate(() => {
+            document.querySelector("form").noValidate = true;
+          });
+          await page.getByRole("button", { name: "Send enquiry" }).click();
+          await page.getByText("Enter your first name.").waitFor();
+          await test(page, `${where}, form with errors`);
         }
         await page.context().close();
       }

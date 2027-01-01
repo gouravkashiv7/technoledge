@@ -12,7 +12,7 @@ export const metadata = pageMetadata(
 export default function RefundPolicyPage() {
   return (
     <Article
-      title="Refund Policy"
+      title="Refund policy"
       meta={`Last updated ${formatDate("2026-12-28")}`}
     >
       <h2>Registration</h2>
@@ -42,12 +42,11 @@ export default function RefundPolicyPage() {
         We may cancel a class if too few students enrol. If we do, you will
         receive a full refund of all fees paid.
       </p>
-      <h2>Ending a student&apos;s place</h2>
+      <h2>Ending a student’s place</h2>
       <p>
-        We may end a student&apos;s place immediately for unsatisfactory
-        progress, breaking safety rules, disrupting other students, abusive
-        behaviour, being under the influence of alcohol or drugs, or late
-        payment of fees.
+        We may end a student’s place immediately for unsatisfactory progress,
+        breaking safety rules, disrupting other students, abusive behaviour,
+        being under the influence of alcohol or drugs, or late payment of fees.
       </p>
     </Article>
   );

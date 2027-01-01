@@ -79,7 +79,7 @@ const cities = [
   "New Delhi",
   "Kolkata",
   "Chennai",
-  "Bangalore",
+  "Bengaluru",
   "Vadodara",
   "Pune",
   "Patna",

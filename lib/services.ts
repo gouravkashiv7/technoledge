@@ -100,7 +100,7 @@ export const services: Service[] = [
     title: "Salesforce",
     tagline: "Consulting and development",
     summary:
-      "Get more from Salesforce, whether you're new to the platform or improving a setup you already use.",
+      "Get more from Salesforce, whether you’re new to the platform or improving a setup you already use.",
     offerings: [
       {
         title: "Migration",
@@ -359,7 +359,7 @@ export const services: Service[] = [
       "Is there an existing design or codebase to build on?",
       "When do you need it in front of users?",
     ],
-    courses: ["Full Stack Developer", "Flutter", "Android Developer"],
+    courses: ["Full Stack Development", "Flutter", "Android Development"],
   },
   {
     slug: "test-automation",

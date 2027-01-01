@@ -13,11 +13,11 @@ export const metadata = pageMetadata(
 export default function TermsPage() {
   return (
     <Article
-      title="Terms of Use"
+      title="Terms of use"
       meta={`Last updated ${formatDate("2026-12-28")}`}
     >
       <p>
-        These terms apply to this website, which is run by {site.legalName}. By
+        {site.legalName} runs this website, and these terms apply to it. By
         using the website, you agree to them.
       </p>
       <h2>Using the website</h2>

@@ -106,7 +106,7 @@ export const navigation: NavItem[] = [
   },
   { label: "Centre of Excellence", href: "/centre-of-excellence" },
   { label: "Training", href: "/courses" },
-  { label: "Our Work", href: "/gallery" },
+  { label: "Our work", href: "/gallery" },
   {
     label: "Platforms",
     href: "/workeva",

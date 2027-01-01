@@ -32,16 +32,17 @@ const columns = [
   {
     title: "IT services",
     links: services.map(({ title, slug }) => ({
-      label: title,
+      // Short enough for two columns on a phone.
+      label: title.replace(" and quality", ""),
       href: `/services/${slug}`,
     })),
   },
 ];
 
 const legal = [
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms of Use", href: "/terms" },
-  { label: "Refund Policy", href: "/refund-policy" },
+  { label: "Privacy policy", href: "/privacy" },
+  { label: "Terms of use", href: "/terms" },
+  { label: "Refund policy", href: "/refund-policy" },
 ];
 
 const linkClass =

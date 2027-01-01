@@ -19,7 +19,7 @@ export const founder = {
   role: "Founder",
   lead: "Technoledge was founded to close the distance between what colleges teach and what industry needs.",
   story: [
-    "The work began in 2010 and grew inside an incubation cell before Technoledge registered as a company in 2015. Four years later came the Centre of Excellence programme, which puts working laboratories on college campuses and trains the faculty who run them.",
+    "The work began in 2010 and grew inside an incubation cell before registering as a company in 2015. Four years later came the Centre of Excellence programme, which puts working laboratories on college campuses and trains the faculty who run them.",
     "As Founder, Anand leads the company\u2019s financial and corporate development. The purpose has stayed the same: to bridge the gap in skill education by giving students real equipment to learn on.",
   ],
   record: [

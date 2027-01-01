@@ -22,7 +22,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Solutions"
+        eyebrow="Services"
         title="Technology services and IT outsourcing"
         aside={
           <ul className="border-b border-band-line">

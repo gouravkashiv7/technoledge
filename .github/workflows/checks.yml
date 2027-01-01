@@ -29,10 +29,14 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Code, build, pages and links
         run: pnpm run verify
-      - name: Phone, tablet and desktop layout
-        run: |
-          pnpm exec playwright install --with-deps chromium
-          pnpm run check:layout
+      - name: Browser
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Layout at every size, in every theme
+        run: pnpm run check:layout
+      - name: Accessibility
+        run: pnpm run check:access
+      - name: Menus, themes, forms and keyboard
+        run: pnpm run check:journeys
 
   security:
     runs-on: ubuntu-latest

@@ -96,11 +96,18 @@ export default function Header() {
   const toggle = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
 
+  // Also closes the menu after the browser's back and forward buttons.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setMobileOpen(false);
+  }
+
   const isActive = ({ href, children }: NavItem) =>
     [href, ...(children ?? []).map((child) => pagePath(child.href))].some(
       (path) => pathname === path || pathname.startsWith(`${path}/`),
     );
-  // The first match wins, because some pages appear in two menus.
+  // Some pages appear in two menus. Then the last one is marked.
   const current =
     navigation.find((item) => pathname === item.href && !item.children) ??
     navigation.findLast(isActive);
@@ -179,6 +186,16 @@ export default function Header() {
             <Link href="/contact">Contact us</Link>
           </Button>
         </div>
+
+        <Button
+          asChild
+          size="compact"
+          className="ml-auto max-sm:hidden nav:hidden"
+        >
+          <Link href="/contact" onClick={() => setMobileOpen(false)}>
+            Contact us
+          </Link>
+        </Button>
 
         <button
           ref={toggle}

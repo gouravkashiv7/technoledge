@@ -78,7 +78,7 @@ export default async function ServicePage({
       </Section>
       <Section
         title="Before we talk"
-        intro="You don't need every answer. These are the questions that shape the work, so a few notes on each will make the first conversation more useful."
+        intro="You don’t need every answer. These are the questions that shape the work, so a few notes on each will make the first conversation more useful."
         split
         alt
       >
@@ -109,7 +109,7 @@ export default async function ServicePage({
             {training.map(({ title, detail }) => (
               <li key={title} className="border-t border-line py-4">
                 <h3 className="text-lg tracking-[-0.015em]">{title}</h3>
-                <p>{detail}</p>
+                {detail && <p>{detail}</p>}
                 <Link
                   href={`/contact?topic=courses&course=${encodeURIComponent(title)}`}
                   className="inline-flex min-h-11 items-center font-medium text-link underline-offset-4 hover:underline"

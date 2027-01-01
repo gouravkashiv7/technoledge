@@ -84,7 +84,6 @@ export default function Wordmark({
 
     const stop = new AbortController();
     const { signal } = stop;
-    let palette = LIGHT;
     const [left, top, width, height] = VIEW_BOX.split(" ").map(Number);
     const hover = Array.from({ length: LETTERS }, () => 0);
     let pointer: { x: number; y: number } | undefined;
@@ -110,7 +109,6 @@ export default function Wordmark({
       const wave = (turn: number) => {
         window.clearTimeout(timer);
         strength = turn;
-        palette = isLight(getComputedStyle(flat).color) ? DARK : LIGHT;
         waveStart = performance.now();
         wake();
       };
@@ -145,6 +143,8 @@ export default function Wordmark({
           (MARGIN - top) * scale,
         );
 
+        // Read each time, because the theme can change while it moves.
+        const palette = isLight(getComputedStyle(flat).color) ? DARK : LIGHT;
         solids.forEach((solid, i) => {
           // The arm belongs to the T, the first letter.
           const letter = solid.arm ? 0 : i;

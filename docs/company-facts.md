@@ -31,3 +31,17 @@ This repository is public, so the form inbox address is not written here. Set it
 - The privacy and terms pages name Technoledge Infotech Pvt. Ltd. They need review before they are migrated.
 - The COE page says 100K students trained, but the homepage says 10,800+ candidates. We use the homepage figure.
 - Two different second phone numbers appear (on Home and Contact). We use only the number both pages share.
+
+## Conflicts with technoledgeindia.com on 1 January 2027
+
+The domain now serves a newer website, last changed on 31 December 2026, which is not built from this repository. This site keeps the figures the owner confirmed on 28 December 2026. **The owner needs to decide which set is right.**
+
+| Fact | This site | technoledgeindia.com |
+|---|---|---|
+| Centres of Excellence | 24+ | 40+ |
+| People trained | 10,800+ candidates | 1,00,000+ students |
+| Partners | 200+ corporate partners | 750+ recruitment partners |
+| Office | Plot No. 4, Knowledge Park I, Greater Noida | IIMT Incubation, 19 and 20, Knowledge Park III, Greater Noida, and 1271, Kalkaji, New Delhi |
+| Recruitment service | Workeva | Workuva |
+
+Taken from that website and used here: the vision, mission and values, the company number (CIN), what each side brings to a centre, and dated events and photographs from 2023 to 2026. Sources are in [quality/content-audit.md](quality/content-audit.md). The CIN shows that Technoledge Eduresearch Pvt. Ltd. was incorporated in 2022, so don't write that this company was incorporated in 2010.

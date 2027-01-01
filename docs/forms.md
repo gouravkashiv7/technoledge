@@ -6,7 +6,7 @@ One form handles every enquiry. It is on the homepage and `/contact`, and sends 
 |---|---|
 | General enquiry | `/contact` |
 | Centre of Excellence | `/contact?topic=centre-of-excellence` |
-| Course registration | `/contact?topic=courses` |
+| Course registration | `/contact?topic=courses`, or add `&course=Java` to name a programme in the message |
 | IT services | `/contact?topic=it-services` |
 | Hire through Workeva | `/contact?topic=hiring` |
 | Job application (adds a CV upload) | `/contact?topic=job-application` |
@@ -59,6 +59,7 @@ Visitors see an error with the company email and phone number, and what they typ
 ## Code
 
 - `app/components/EnquiryForm.tsx`: the form
+- `scripts/check-journeys.mjs`: tests of the form that can't send anything
 - `app/actions.ts`: submission, spam checks and rate limit
 - `instrumentation-client.ts`: pages protected by BotID
 - `lib/enquiry.ts`: topics and validation

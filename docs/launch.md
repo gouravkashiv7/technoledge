@@ -1,5 +1,7 @@
 # Launch checklist
 
+> On 1 January 2027 the domain already served a newer website that is not built from this repository. Settle which site should be live, and the [conflicting facts](company-facts.md), before following this list. Its addresses, such as `/about/` and `/centres-of-excellence/robotics/`, would also need redirects.
+
 ## Before moving the domain
 
 - [ ] Get the policies reviewed and the open items in [integration-plan.md](integration-plan.md) settled

@@ -66,33 +66,35 @@ export default function GalleryBrowser({ events }: { events: GalleryEvent[] }) {
         >
           <h3 className="text-section tabular-nums lg:col-span-2">{year}</h3>
           <div className="lg:col-span-10">
-            <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
-              {pictured.map((event) => (
-                <li key={event.title}>
-                  {event.image && (
-                    <button
-                      type="button"
-                      aria-label={`Enlarge photo: ${event.title}`}
-                      onClick={() => setOpen(event)}
-                      className="group relative block w-full cursor-zoom-in overflow-hidden rounded-panel"
-                    >
-                      <Image
-                        src={event.image.src}
-                        alt={event.image.alt}
-                        width={event.image.width}
-                        height={event.image.height}
-                        sizes="(min-width: 80rem) 24rem, (min-width: 64rem) 38vw, (min-width: 40rem) 46vw, 100vw"
-                        className="aspect-4/3 w-full object-cover"
-                      />
-                      <span className="absolute right-3 bottom-3 grid size-9 place-items-center rounded-control bg-scrim/80 text-white transition-colors duration-200 group-hover:bg-scrim">
-                        <ExpandIcon />
-                      </span>
-                    </button>
-                  )}
-                  <EventText event={event} className="mt-4" />
-                </li>
-              ))}
-            </ul>
+            {pictured.length > 0 && (
+              <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
+                {pictured.map((event) => (
+                  <li key={event.title}>
+                    {event.image && (
+                      <button
+                        type="button"
+                        aria-label={`Enlarge photo: ${event.title}`}
+                        onClick={() => setOpen(event)}
+                        className="group relative block w-full cursor-zoom-in overflow-hidden rounded-panel"
+                      >
+                        <Image
+                          src={event.image.src}
+                          alt={event.image.alt}
+                          width={event.image.width}
+                          height={event.image.height}
+                          sizes="(min-width: 80rem) 24rem, (min-width: 64rem) 38vw, (min-width: 40rem) 46vw, 100vw"
+                          className="aspect-4/3 w-full object-cover"
+                        />
+                        <span className="absolute right-3 bottom-3 grid size-9 place-items-center rounded-control bg-scrim/80 text-white transition-colors duration-200 group-hover:bg-scrim">
+                          <ExpandIcon />
+                        </span>
+                      </button>
+                    )}
+                    <EventText event={event} className="mt-4" />
+                  </li>
+                ))}
+              </ul>
+            )}
             {plain.length > 0 && (
               <ul
                 className={cn(
@@ -129,7 +131,9 @@ function EventText({
 }) {
   return (
     <div className={className}>
-      <p className="text-sm font-medium text-link">{event.type}</p>
+      <p className="text-sm font-medium text-link">
+        {event.type === "Inauguration" ? "Lab opening" : event.type}
+      </p>
       <h4 className="mt-1 font-display text-xl font-semibold tracking-[-0.015em] text-balance text-heading">
         {event.title}
       </h4>

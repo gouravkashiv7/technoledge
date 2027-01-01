@@ -14,6 +14,7 @@ export type CourseField = (typeof courseFields)[number];
 
 export interface Course {
   title: string;
+  /** Tools, topics or level. Empty when there is nothing specific to say. */
   detail: string;
   fields: CourseField[];
 }
@@ -24,18 +25,18 @@ export const courses: Course[] = [
   { title: "Web Development", detail: "Joomla, Drupal, PHP", fields: [IT] },
   { title: "Java", detail: "Core and advanced", fields: [IT] },
   {
-    title: "Android Developer",
-    detail: "Advanced and comprehensive",
+    title: "Android Development",
+    detail: "Advanced level",
     fields: [IT],
   },
   { title: "ASP.NET", detail: "ASP.NET, Core and MVC", fields: [IT] },
-  { title: "Full Stack Developer", detail: "Comprehensive", fields: [IT] },
+  { title: "Full Stack Development", detail: "", fields: [IT] },
   {
     title: "Cybersecurity",
     detail: "Infrastructure, application, network, cloud and IoT",
     fields: [IT],
   },
-  { title: "Machine Learning & AI", detail: "Comprehensive", fields: [IT] },
+  { title: "Machine Learning & AI", detail: "", fields: [IT] },
   {
     title: "Data Science",
     detail: "Tableau, TensorFlow, Jupyter, Excel",
@@ -46,18 +47,18 @@ export const courses: Course[] = [
     detail: "AWS, Azure, Google Cloud",
     fields: [IT],
   },
-  { title: "JavaScript", detail: "Expert", fields: [IT] },
-  { title: "Spring Framework", detail: "Complete", fields: [IT] },
-  { title: "Flutter", detail: "Complete", fields: [IT] },
-  { title: "SQL Bootcamp", detail: "Advanced", fields: [IT] },
-  { title: "Ethical Hacking", detail: "Advanced", fields: [IT] },
+  { title: "JavaScript", detail: "Expert level", fields: [IT] },
+  { title: "Spring Framework", detail: "", fields: [IT] },
+  { title: "Flutter", detail: "", fields: [IT] },
+  { title: "SQL Bootcamp", detail: "Advanced level", fields: [IT] },
+  { title: "Ethical Hacking", detail: "Advanced level", fields: [IT] },
   {
     title: "Game Development",
     detail: "3D games, Unity, Unreal Engine",
     fields: [IT],
   },
-  { title: "Python", detail: "Advanced", fields: [IT, "Electronics"] },
-  { title: "Blockchain", detail: "Advanced", fields: [IT] },
+  { title: "Python", detail: "Advanced level", fields: [IT, "Electronics"] },
+  { title: "Blockchain", detail: "Advanced level", fields: [IT] },
   {
     title: "Product Design",
     detail: "AutoCAD, SolidWorks, CATIA, Pro/E, Fusion 360",
@@ -76,7 +77,7 @@ export const courses: Course[] = [
   },
   {
     title: "Automobile Overhauling",
-    detail: "Comprehensive",
+    detail: "",
     fields: ["Mechanical"],
   },
   {
@@ -99,7 +100,7 @@ export const courses: Course[] = [
   { title: "Quantity Surveying", detail: "CAD, Excel", fields: ["Civil"] },
   {
     title: "Tendering and Contract Management",
-    detail: "Advanced",
+    detail: "Advanced level",
     fields: ["Civil"],
   },
   {
@@ -107,7 +108,7 @@ export const courses: Course[] = [
     detail: "Primavera P6, MS Project",
     fields: ["Civil"],
   },
-  { title: "MS Project", detail: "Complete", fields: ["Civil", "Management"] },
+  { title: "MS Project", detail: "", fields: ["Civil", "Management"] },
   {
     title: "Graphic Design & Illustration",
     detail: "Photoshop, Illustrator, InDesign, CorelDRAW",
@@ -118,14 +119,18 @@ export const courses: Course[] = [
     detail: "SketchUp, colour theory",
     fields: ["Architecture"],
   },
-  { title: "Revit Architecture", detail: "Advanced", fields: ["Architecture"] },
+  {
+    title: "Revit Architecture",
+    detail: "Advanced level",
+    fields: ["Architecture"],
+  },
   { title: "Plan Design", detail: "Architecture", fields: ["Architecture"] },
-  { title: "MATLAB", detail: "Comprehensive", fields: ["Electronics"] },
+  { title: "MATLAB", detail: "", fields: ["Electronics"] },
   { title: "SystemVerilog", detail: "VLSI", fields: ["Electronics"] },
   { title: "Analog Circuit Design", detail: "VLSI", fields: ["Electronics"] },
   {
     title: "Embedded Programming",
-    detail: "Professional",
+    detail: "",
     fields: ["Electronics"],
   },
   {
@@ -160,12 +165,12 @@ export const courses: Course[] = [
   },
   {
     title: "Electric Vehicle Design",
-    detail: "Advanced",
+    detail: "Advanced level",
     fields: ["Mechanical", "Electrical", "Electronics"],
   },
   {
     title: "Digital Marketing",
-    detail: "Complete",
+    detail: "",
     fields: ["Management", IT, "Commerce", "Science"],
   },
   {
@@ -175,17 +180,17 @@ export const courses: Course[] = [
   },
   {
     title: "Supply Chain Management",
-    detail: "Complete",
+    detail: "",
     fields: ["Management", "Science"],
   },
   {
     title: "Financial & Insurance Techniques",
-    detail: "Comprehensive",
+    detail: "",
     fields: ["Management", "Commerce"],
   },
   {
     title: "Human Resource Management",
-    detail: "Professional",
+    detail: "",
     fields: ["Management"],
   },
   {
@@ -195,7 +200,7 @@ export const courses: Course[] = [
   },
   {
     title: "Project Management",
-    detail: "Professional",
+    detail: "",
     fields: ["Management", "Commerce", "Science"],
   },
   {
@@ -203,7 +208,7 @@ export const courses: Course[] = [
     detail: "Strategy, communication and case studies",
     fields: ["Management"],
   },
-  { title: "Big Data", detail: "Professional", fields: ["Management", IT] },
+  { title: "Big Data", detail: "", fields: ["Management", IT] },
   {
     title: "3D Animation",
     detail: "Blender, Maya, Premiere, After Effects, VFX",

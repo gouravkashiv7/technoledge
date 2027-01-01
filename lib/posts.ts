@@ -19,7 +19,7 @@ export const posts: Post[] = [
   {
     slug: "national-education-policy-2020",
     title: "Understanding the National Education Policy 2020",
-    summary: "What India's education policy means for colleges and students.",
+    summary: "What India’s education policy means for colleges and students.",
     description:
       "What the National Education Policy 2020 changes in higher education, from flexible degrees to credits, and how a college can prepare its departments.",
     date: "2026-12-28",
@@ -76,7 +76,7 @@ export const posts: Post[] = [
   },
   {
     slug: "why-project-based-learning-works",
-    title: "Why Project-Based Learning Works",
+    title: "Why project-based learning works",
     summary:
       "How real projects help students understand, remember and use what they learn.",
     description:
@@ -125,7 +125,7 @@ export const posts: Post[] = [
   },
   {
     slug: "building-research-skills",
-    title: "Building Research Skills in Students",
+    title: "Building research skills in students",
     summary: "Simple ways to help students find, judge and use information.",
     description:
       "Simple classroom habits that help students ask a focused question, judge their sources and use what they find, with a short weekly task to start from.",
@@ -161,7 +161,7 @@ export const posts: Post[] = [
           "Two sources that answer it, with who wrote each one and when.",
           "One point on which the sources differ.",
           "Which source they trust more, and the reason.",
-          "One thing they still don't know.",
+          "One thing they still don’t know.",
         ],
       },
     ],

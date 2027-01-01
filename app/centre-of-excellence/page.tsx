@@ -91,7 +91,7 @@ const equipment = [
   "Robotic linkages",
   "Automation devices",
   "Virtual reality",
-  "Synthesizers",
+  "Synthesisers",
   "Incubators",
   "Microscopes",
   "Sensors",
@@ -115,7 +115,7 @@ const labPhotos = [
 
 const careers = [
   {
-    title: "Problem based learning",
+    title: "Problem-based learning",
     description:
       "Student groups work with industry on complex, practical problems.",
   },
@@ -145,8 +145,8 @@ export default function CentreOfExcellencePage() {
         eyebrow="For colleges and universities"
         title="A Centre of Excellence for your campus"
         image={{
-          src: "/images/events/iec-lab-opening.webp",
-          alt: "Guests at the opening of the laboratory at IEC Group of Institutions",
+          src: "/images/events/iec-lab.webp",
+          alt: "Rows of computers and visitors in the laboratory at IEC Group of Institutions",
         }}
         actions={
           <Button asChild>
@@ -233,7 +233,7 @@ export default function CentreOfExcellencePage() {
         <FeatureList items={careers} />
       </Section>
       <Section
-        title="Centres we have opened"
+        title="Some of the centres we have opened"
         action={<TextLink href="/gallery">See all our work</TextLink>}
       >
         <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">

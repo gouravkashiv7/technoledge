@@ -4,6 +4,9 @@ import { spawn } from "node:child_process";
 export async function checkSite(port, run) {
   const origin = `http://127.0.0.1:${port}`;
   const problems = [];
+  // Otherwise the checks would test whatever is running there.
+  if (await fetch(origin).catch(() => undefined))
+    throw new Error(`Something else is running on port ${port}`);
   const server = spawn(
     process.execPath,
     ["node_modules/next/dist/bin/next", "start", "-p", String(port)],
@@ -13,8 +16,14 @@ export async function checkSite(port, run) {
       env: { ...process.env, EMAIL_USER: "", EMAIL_APP_PASSWORD: "" },
     },
   );
+  let serverErrors = "";
+  server.stderr?.on("data", (text) => {
+    serverErrors += text;
+  });
   try {
-    await waitFor(origin, server);
+    await waitFor(origin, server).catch((error) => {
+      throw new Error(`${error.message}. ${serverErrors}`);
+    });
     const sitemap = await (await fetch(`${origin}/sitemap.xml`)).text();
     const paths = [...sitemap.matchAll(/<loc>([^<]+)/g)].map(
       ([, url]) => new URL(url).pathname,

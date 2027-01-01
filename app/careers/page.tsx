@@ -75,8 +75,8 @@ export default function CareersPage() {
         eyebrow="Careers"
         title="Work on technology and education across India"
         image={{
-          src: "/images/events/iec-faculty-programme.webp",
-          alt: "Teachers at computers during a faculty development session",
+          src: "/images/events/iimt-campus-drive.webp",
+          alt: "Candidates working on laptops around a meeting table",
         }}
         actions={
           <Button asChild>
@@ -89,7 +89,7 @@ export default function CareersPage() {
       </PageHero>
       <Section
         title="What we work on"
-        intro="We don't list vacancies here. Tell us which area suits you, and we will write to you if there is a match."
+        intro="We don’t list vacancies here. Tell us which area suits you, and we will write to you if there is a match."
         split
       >
         <FeatureList items={areas} />

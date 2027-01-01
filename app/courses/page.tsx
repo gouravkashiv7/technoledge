@@ -22,7 +22,7 @@ const benefits = [
     description: "Theory is applied in a working environment.",
   },
   {
-    title: "Project based",
+    title: "Project-based",
     description:
       "Participants work on case studies and live projects with professional mentors.",
   },
@@ -64,8 +64,8 @@ export default function CoursesPage() {
         eyebrow="Training"
         title="Technical training programmes built around projects"
         image={{
-          src: "/images/events/iec-robot-cars.webp",
-          alt: "Student teams standing behind the robot cars they built at IEC College",
+          src: "/images/events/solar-training.webp",
+          alt: "Students working on a solar panel during installation training at CU Shah University",
         }}
         actions={
           <>

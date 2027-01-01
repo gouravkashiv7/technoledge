@@ -6,6 +6,7 @@
 - [Integration plan](integration-plan.md): phases, status and open items
 - [Launch checklist](launch.md): what to do before, during and after moving the domain
 - [Design](design.md): brand, colours, type, layout and photography
+- [Quality](quality/README.md): audits, test results, iteration reports and open issues
 - [Forms](forms.md): email setup, topics and spam protection
 
 Shared values used in code live in [`lib/site.ts`](../lib/site.ts). Update both when a fact changes.

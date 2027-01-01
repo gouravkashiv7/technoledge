@@ -63,7 +63,7 @@ export async function submitEnquiry(
     console.warn("Enquiry refused by the bot check");
     return {
       status: "error",
-      message: `We couldn't confirm that this message came from a person. Please reload the page and try again, email ${site.email} or call ${site.phone.label}.`,
+      message: `We couldn’t confirm that this message came from a person. Please reload the page and try again, email ${site.email} or call ${site.phone.label}.`,
     };
   }
 
@@ -71,7 +71,7 @@ export async function submitEnquiry(
   if (isRateLimited(forwardedFor?.split(",")[0].trim() || "unknown")) {
     return {
       status: "error",
-      message: `You've sent several messages already. Please try again in 10 minutes, or email ${site.email}.`,
+      message: `You’ve sent several messages already. Please try again in 10 minutes, or email ${site.email}.`,
     };
   }
 
@@ -82,7 +82,7 @@ export async function submitEnquiry(
     console.error("Enquiry could not be sent:", error);
     return {
       status: "error",
-      message: `We couldn't send your message. Please email ${site.email} or call ${site.phone.label}.`,
+      message: `We couldn’t send your message. Please email ${site.email} or call ${site.phone.label}.`,
     };
   }
 }

@@ -92,13 +92,18 @@ export const milestones: Milestone[] = [
   {
     year: "2021",
     title: "Growth across India",
-    text: "Opens centres in Lucknow, Palwal and Berhampur among others, and passes 24 Centres of Excellence.",
+    text: "Opens centres in Lucknow, Palwal and Berhampur, among others.",
     image: {
       src: "/images/events/srgi-lab-opening.webp",
       alt: "Delegates outside SR Institute of Management and Technology, Lucknow",
       width: 1341,
       height: 750,
     },
+  },
+  {
+    year: "2022",
+    title: "Technoledge Eduresearch",
+    text: "Technoledge Eduresearch Pvt. Ltd., today\u2019s company, is incorporated. Centres open at VITAM in Odisha and IEC Group of Institutions in Greater Noida.",
   },
   {
     year: "2023",
@@ -114,6 +119,6 @@ export const milestones: Milestone[] = [
   {
     year: "2026",
     title: "New university agreements",
-    text: "Signs agreements with RIMT University, IEC University and CSIT Durg for centres, joint research and faculty training.",
+    text: "Signs agreements with RIMT University, IEC University and Chhatrapati Shivaji Institute of Technology for centres, joint research and faculty training.",
   },
 ];
