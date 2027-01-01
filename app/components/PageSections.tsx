@@ -222,7 +222,7 @@ export interface Quote {
   image: string;
 }
 
-function Attribution({ item }: { item: Quote }) {
+export function Attribution({ item }: { item: Quote }) {
   return (
     <figcaption className="mt-6 flex items-center gap-4">
       <Image

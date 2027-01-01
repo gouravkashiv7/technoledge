@@ -2,6 +2,8 @@
 export const site = {
   name: "Technoledge",
   legalName: "Technoledge Eduresearch Pvt. Ltd.",
+  /** Published on technoledgeindia.com/about/. */
+  cin: "U80903DL2022PTC400017",
   url: "https://www.technoledgeindia.com",
   email: "info@technoledgeindia.com",
   hrEmail: "hr@technoledgeindia.com",
@@ -47,6 +49,11 @@ export const navigation: NavItem[] = [
         label: "About Technoledge",
         href: "/about",
         note: "Vision, mission and history",
+      },
+      {
+        label: "Our founder",
+        href: "/about#founder",
+        note: "Anand Thakur and the company story",
       },
       {
         label: "Leadership and team",

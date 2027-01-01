@@ -5,6 +5,7 @@ import { site } from "@/lib/site";
 import { themeColors, themeScript } from "@/lib/theme";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
+import JsonLd from "./components/JsonLd";
 import WhatsAppButton from "./components/WhatsAppButton";
 import "./globals.css";
 
@@ -57,8 +58,8 @@ export const viewport: Viewport = {
 };
 
 const organisation = {
-  "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${site.url}/#organisation`,
   name: site.name,
   legalName: site.legalName,
   url: site.url,
@@ -101,11 +102,7 @@ export default function RootLayout({
           <WhatsAppButton />
         </aside>
         <Analytics />
-        <script
-          type="application/ld+json"
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: our own static data
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }}
-        />
+        <JsonLd data={organisation} />
       </body>
     </html>
   );
