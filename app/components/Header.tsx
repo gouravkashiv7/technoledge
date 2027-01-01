@@ -104,10 +104,16 @@ export default function Header() {
       close();
       toggle.current?.focus();
     };
+    // Nothing behind the open menu can be scrolled or reached with Tab.
+    const behind = [...document.body.children].filter(
+      (element) => !element.contains(toggle.current),
+    );
+    for (const element of behind) element.toggleAttribute("inert", true);
     document.body.style.overflow = "hidden";
     wide.addEventListener("change", close);
     document.addEventListener("keydown", onKey);
     return () => {
+      for (const element of behind) element.toggleAttribute("inert", false);
       document.body.style.overflow = "";
       wide.removeEventListener("change", close);
       document.removeEventListener("keydown", onKey);

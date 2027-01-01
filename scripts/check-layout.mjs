@@ -1,49 +1,113 @@
-// Opens every page in a browser at phone, tablet and desktop widths, and
-// looks for sideways scrolling, clipped headings and script errors.
-import { chromium } from "playwright";
+// Opens every page in a browser, in every theme and from small phones to very
+// wide screens, and looks for sideways scrolling, clipped or overlapping text,
+// small buttons, broken pictures and script errors.
+import { launch, openPage, themes } from "./browser.mjs";
 import { checkSite } from "./site.mjs";
 
-const widths = [320, 390, 768, 1024, 1440];
-// The statistics script only exists on Vercel.
-const expected = /_vercel|insights|404 \(Not Found\)/;
+const widths = [
+  320, 360, 375, 390, 414, 430, 600, 768, 820, 1024, 1280, 1366, 1440, 1536,
+  1920, 2560,
+];
+const landscape = { width: 844, height: 390 };
+const lanes = 4;
 
 await checkSite(3211, async ({ origin, paths, report }) => {
-  const browser = await chromium.launch({
-    executablePath: process.env.CHROMIUM_PATH || undefined,
-  });
+  const browser = await launch();
+  const jobs = [...paths, "/no-such-page"].flatMap((path) =>
+    themes.map((theme) => ({ path, theme })),
+  );
+  let checks = 0;
   await Promise.all(
-    widths.map(async (width) => {
-      const page = await browser.newPage({ viewport: { width, height: 800 } });
-      let path = "";
-      page.on("pageerror", (error) =>
-        report(`${path} at ${width}px: ${error.message}`),
-      );
-      page.on("console", (message) => {
-        if (message.type() === "error" && !expected.test(message.text()))
-          report(`${path} at ${width}px: ${message.text()}`);
-      });
-      for (path of paths) {
-        await page.goto(origin + path, { waitUntil: "domcontentloaded" });
+    Array.from({ length: lanes }, async () => {
+      for (let job = jobs.shift(); job; job = jobs.shift()) {
+        const { path, theme } = job;
+        const page = await openPage(browser, { theme, report, name: path });
+        await page.goto(origin + path, { waitUntil: "load" });
         await page.evaluate(() => document.fonts.ready);
-        const { sideways, clipped } = await page.evaluate(() => ({
-          sideways:
-            document.documentElement.scrollWidth - window.innerWidth > 0,
-          clipped: [...document.querySelectorAll("h1, h2, h3, dd, a, button")]
-            .filter(
-              (element) =>
-                element.textContent.trim() !== "" &&
-                getComputedStyle(element).display !== "inline" &&
-                element.clientWidth > 1 &&
-                element.scrollWidth > element.clientWidth + 2,
-            )
-            .map((element) => element.textContent.trim().slice(0, 40)),
-        }));
-        if (sideways) report(`${path} scrolls sideways at ${width}px`);
-        for (const text of clipped)
-          report(`${path} at ${width}px cuts off "${text}"`);
+        for (const size of [
+          ...widths.map((width) => ({ width, height: 800 })),
+          landscape,
+        ]) {
+          await page.setViewportSize(size);
+          const where = `${path} at ${size.width}px, ${theme}`;
+          for (const problem of await page.evaluate(findProblems))
+            report(`${where}: ${problem}`);
+          checks++;
+        }
+        for (const src of await page.evaluate(findBrokenPictures))
+          report(`${path} has a broken picture: ${src}`);
+        await page.context().close();
       }
     }),
   );
   await browser.close();
-  console.log(`Checked ${paths.length} pages at ${widths.length} widths.`);
+  console.log(`Checked ${paths.length + 1} pages, ${checks} layouts.`);
 });
+
+/** Runs in the page. */
+function findProblems() {
+  const problems = [];
+  const name = (element) =>
+    `"${(element.textContent.trim() || element.getAttribute("aria-label") || element.tagName).slice(0, 40)}"`;
+  const wide = document.documentElement.scrollWidth - window.innerWidth;
+  if (wide > 0) problems.push(`scrolls sideways by ${wide}px`);
+
+  const visible = (element) =>
+    element.checkVisibility({ visibilityProperty: true }) &&
+    element.clientWidth > 1;
+
+  for (const element of document.querySelectorAll(
+    "h1, h2, h3, p, dt, dd, figcaption, summary, label, a, button",
+  )) {
+    if (!visible(element) || element.textContent.trim() === "") continue;
+    const style = getComputedStyle(element);
+    if (
+      style.display !== "inline" &&
+      element.scrollWidth > element.clientWidth + 2
+    )
+      problems.push(`cuts off ${name(element)}`);
+    if (Number.parseFloat(style.fontSize) < 12)
+      problems.push(`${name(element)} is smaller than 12px`);
+  }
+
+  // WCAG 2.2 asks for 24px. Links inside a sentence are exempt.
+  for (const element of document.querySelectorAll(
+    "a, button, summary, select, input:not([type=hidden])",
+  )) {
+    if (!visible(element) || element.closest("[aria-hidden=true]")) continue;
+    if (getComputedStyle(element).display === "inline") continue;
+    const box = element.getBoundingClientRect();
+    if (box.width < 24 || box.height < 24)
+      problems.push(
+        `${name(element)} is only ${Math.round(box.width)} by ${Math.round(box.height)}px`,
+      );
+  }
+
+  // Headings must not run into each other.
+  const headings = [...document.querySelectorAll("h1, h2, h3")]
+    .filter(visible)
+    .map((element) => ({ element, box: element.getBoundingClientRect() }));
+  for (let i = 1; i < headings.length; i++) {
+    const [a, b] = [headings[i - 1], headings[i]];
+    if (
+      a.box.left < b.box.right - 1 &&
+      b.box.left < a.box.right - 1 &&
+      a.box.top < b.box.bottom - 1 &&
+      b.box.top < a.box.bottom - 1
+    )
+      problems.push(`${name(a.element)} overlaps ${name(b.element)}`);
+  }
+  return [...new Set(problems)];
+}
+
+/** Runs in the page. Loads pictures further down before it looks at them. */
+async function findBrokenPictures() {
+  const pictures = [...document.images];
+  for (const picture of pictures) picture.loading = "eager";
+  const deadline = Date.now() + 15_000;
+  while (pictures.some((picture) => !picture.complete) && Date.now() < deadline)
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  return pictures
+    .filter((picture) => picture.naturalWidth === 0)
+    .map((picture) => picture.currentSrc || picture.src);
+}

@@ -146,7 +146,7 @@ export default function Home() {
           {services.map((item) => (
             <li
               key={item.title}
-              className="reveal flex flex-col items-start border-t border-graphite pt-6"
+              className="flex flex-col items-start border-t border-graphite pt-6"
             >
               <h3 className="text-sub">{item.title}</h3>
               <p className="mt-3 mb-4 max-w-md">{item.text}</p>

@@ -28,7 +28,7 @@ export default function ServicesPage() {
       <Section title="Services" split>
         <ul className="border-b border-line">
           {services.map((service) => (
-            <li key={service.slug} className="reveal border-t border-line">
+            <li key={service.slug} className="border-t border-line">
               <Link
                 href={`/services/${service.slug}`}
                 className="group flex items-center justify-between gap-6 py-6"

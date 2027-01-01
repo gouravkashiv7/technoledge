@@ -89,31 +89,30 @@ export function Section({
   alt?: boolean;
   /** Puts the heading beside the content on wide screens. */
   split?: boolean;
+  /** A link to more. It follows the content on phones. */
   action?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <section id={id} className={cn("section-y", alt && "bg-surface")}>
-      <div
-        className={cn("shell", split && "lg:grid lg:grid-cols-12 lg:gap-x-8")}
-      >
+      <div className="shell grid gap-x-8 gap-y-9 lg:grid-cols-12 lg:gap-y-14">
+        <div className={split ? "lg:col-span-4" : "max-w-3xl lg:col-span-8"}>
+          <h2 className="text-section">{title}</h2>
+          {intro && <p className="mt-4 max-w-2xl text-lg sm:mt-5">{intro}</p>}
+        </div>
         <div
           className={cn(
-            "reveal mb-10 lg:mb-14",
-            split
-              ? "lg:col-span-4 lg:mb-0"
-              : "lg:flex lg:items-end lg:justify-between lg:gap-12",
+            "min-w-0",
+            split ? "lg:col-span-7 lg:col-start-6" : "lg:col-span-12",
           )}
         >
-          <div className="max-w-3xl">
-            <h2 className="text-section">{title}</h2>
-            {intro && <p className="mt-5 max-w-2xl text-lg">{intro}</p>}
-          </div>
-          {action && <div className="mt-6 shrink-0">{action}</div>}
-        </div>
-        <div className={split ? "lg:col-span-7 lg:col-start-6" : undefined}>
           {children}
         </div>
+        {action && (
+          <div className="lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:self-end lg:justify-self-end">
+            {action}
+          </div>
+        )}
       </div>
     </section>
   );
@@ -136,7 +135,7 @@ export function FeatureList({
       )}
     >
       {items.map((item) => (
-        <li key={item.title} className="reveal border-t border-line py-6">
+        <li key={item.title} className="border-t border-line py-6">
           <h3 className="text-xl tracking-[-0.015em]">{item.title}</h3>
           <p className="mt-2 max-w-prose">{item.description}</p>
         </li>
@@ -150,7 +149,7 @@ export function Steps({ items }: { items: Feature[] }) {
   return (
     <ol className="grid gap-x-8 gap-y-10 md:grid-cols-3">
       {items.map((step, i) => (
-        <li key={step.title} className="reveal border-t-2 border-graphite pt-5">
+        <li key={step.title} className="border-t-2 border-graphite pt-5">
           <span aria-hidden="true" className="label text-blue-700">
             Step {i + 1}
           </span>
@@ -227,7 +226,7 @@ export function Quotes({ items }: { items: Quote[] }) {
   return (
     <ul className="grid gap-x-8 gap-y-12 lg:grid-cols-3">
       {items.map((item) => (
-        <li key={item.name} className="reveal flex border-t border-line pt-6">
+        <li key={item.name} className="flex border-t border-line pt-6">
           <figure className="flex flex-col">
             <blockquote className="grow font-display text-xl leading-snug tracking-[-0.01em] text-graphite">
               <p>&ldquo;{item.quote}&rdquo;</p>

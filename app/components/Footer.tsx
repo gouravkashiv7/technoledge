@@ -51,8 +51,8 @@ export default function Footer() {
   return (
     <footer className="on-dark bg-navy-950 text-[0.9375rem]">
       <div className="shell">
-        <div className="grid gap-x-8 gap-y-12 py-16 lg:grid-cols-12 lg:py-20">
-          <div className="lg:col-span-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 sm:gap-x-8 md:grid-cols-4 lg:grid-cols-12 lg:py-20">
+          <div className="col-span-full lg:col-span-4">
             <Wordmark onDark className="h-7 w-auto" />
             <address className="mt-8 max-w-xs not-italic">
               {site.address}
@@ -70,12 +70,14 @@ export default function Footer() {
             <nav
               key={column.title}
               aria-label={column.title}
-              className="lg:col-span-2 lg:first-of-type:col-start-6 lg:last-of-type:col-span-3"
+              className="last-of-type:col-span-2 lg:col-span-2 lg:first-of-type:col-start-6 lg:last-of-type:col-span-3"
             >
               <h2 className="text-[0.9375rem] tracking-normal">
                 {column.title}
               </h2>
-              <ul className="mt-4">
+              <ul
+                className={`mt-3 lg:mt-4 ${column === columns.at(-1) ? "max-lg:grid max-lg:grid-cols-2 max-lg:gap-x-6 sm:max-lg:gap-x-8" : ""}`}
+              >
                 {column.links.map((link) => (
                   <li key={link.label}>
                     <Link href={link.href} className={linkClass}>
@@ -105,7 +107,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-x-8 gap-y-4 border-t border-line-dark pt-8 pb-24 text-sm lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-x-8 gap-y-4 border-t border-line-dark pt-6 pb-20 text-sm lg:pt-8 lg:pb-24 lg:flex-row lg:items-center lg:justify-between">
           <p>
             &copy; {new Date().getFullYear()} {site.legalName}
           </p>

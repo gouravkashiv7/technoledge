@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# quality audit output (screenshots, Lighthouse reports)
+/artifacts/

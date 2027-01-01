@@ -85,7 +85,9 @@ export default function RootLayout({
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        <WhatsAppButton />
+        <aside aria-label="WhatsApp">
+          <WhatsAppButton />
+        </aside>
         <Analytics />
         <script
           type="application/ld+json"

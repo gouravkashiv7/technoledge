@@ -6,7 +6,7 @@ export default function Collaborations() {
   return (
     <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
       {collaborations.map(({ name, place, date, description, source }) => (
-        <li key={name} className="reveal border-t border-graphite pt-6">
+        <li key={name} className="border-t border-graphite pt-6">
           <h3 className="text-xl tracking-[-0.015em]">{name}</h3>
           <p className="mt-1 text-sm">
             {place}

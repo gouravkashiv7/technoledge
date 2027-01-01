@@ -7,7 +7,7 @@ export default function Updates({ items }: { items: Update[] }) {
   return (
     <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item) => (
-        <li key={item.href} className="reveal border-t border-line">
+        <li key={item.href} className="border-t border-line">
           <a href={item.href} className="group block">
             <p className="mt-5 text-sm">
               LinkedIn,{" "}

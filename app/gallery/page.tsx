@@ -36,7 +36,7 @@ export default function GalleryPage() {
             {galleryEvents
               .filter(({ date }) => date.startsWith(year))
               .map((event) => (
-                <li key={event.title} className="reveal">
+                <li key={event.title}>
                   {event.image && (
                     <Image
                       src={event.image.src}

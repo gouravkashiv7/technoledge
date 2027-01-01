@@ -50,7 +50,7 @@ export default function Enquiry({
             </div>
           </dl>
         </div>
-        <div className="rounded-panel border border-line bg-white p-6 sm:p-10 lg:col-span-6 lg:col-start-7">
+        <div className="self-start rounded-panel border border-line bg-white p-5 sm:p-10 lg:col-span-6 lg:col-start-7">
           <EnquiryForm defaultTopic={defaultTopic} />
         </div>
       </div>

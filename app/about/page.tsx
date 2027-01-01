@@ -134,7 +134,7 @@ export default function AboutPage() {
           {history.map((item) => (
             <li
               key={item.year}
-              className="reveal grid gap-x-8 gap-y-1 border-t border-line py-6 sm:grid-cols-[6rem_1fr]"
+              className="grid gap-x-8 gap-y-1 border-t border-line py-6 sm:grid-cols-[6rem_1fr]"
             >
               <span className="font-display text-xl font-medium text-blue-700 tabular-nums">
                 {item.year}
@@ -154,7 +154,7 @@ export default function AboutPage() {
       >
         <ul className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-4">
           {team.map((person) => (
-            <li key={person.name} className="reveal">
+            <li key={person.name}>
               <Image
                 src={person.image}
                 alt=""
