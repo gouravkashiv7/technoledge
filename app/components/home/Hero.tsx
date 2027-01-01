@@ -15,11 +15,11 @@ export default function Hero() {
     <section>
       <div className="shell grid items-center gap-7 py-8 lg:grid-cols-[46fr_54fr] lg:gap-12 lg:py-16 xl:py-16">
         <div>
-          <p className="flex items-center gap-3 text-sm font-medium text-slate">
+          <p className="flex items-center gap-3 text-sm font-medium text-body">
             <span className="h-0.5 w-9 bg-brand-red" />
             Across India since 2010
           </p>
-          <h1 className="mt-6 text-hero tracking-[-0.045em] text-navy-950">
+          <h1 className="mt-6 text-hero tracking-[-0.045em] text-heading">
             Centres of Excellence for applied research
           </h1>
           <p className="mt-5 max-w-lg sm:text-lg">
@@ -34,7 +34,7 @@ export default function Hero() {
             </Button>
             <Link
               href="#business"
-              className="inline-flex min-h-11 items-center text-[0.9375rem] font-medium text-navy-950 underline decoration-slate/50 underline-offset-6 hover:text-blue-700"
+              className="inline-flex min-h-11 items-center text-[0.9375rem] font-medium text-heading underline decoration-body/50 underline-offset-6 hover:text-link"
             >
               Business services
             </Link>
@@ -42,14 +42,14 @@ export default function Hero() {
         </div>
         <CampusPhotos />
       </div>
-      <div className="bg-navy-950">
+      <div className="border-y border-band-edge bg-band">
         <dl className="shell grid grid-cols-2 gap-y-7 py-8 text-white lg:grid-cols-4 lg:py-10">
           {figures.map(([value, label]) => (
             <div
               key={label}
               className="flex flex-col-reverse justify-end border-white/20 even:border-l even:pl-5 lg:not-first:border-l lg:not-first:pl-12"
             >
-              <dt className="mt-2 text-sm text-[#ced9e7] sm:text-base">
+              <dt className="mt-2 text-sm text-band-text sm:text-base">
                 {label}
               </dt>
               <dd className="font-display text-[clamp(2rem,3.4vw,3rem)] font-medium leading-none tracking-[-0.035em]">

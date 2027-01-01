@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Geist, IBM_Plex_Mono, Inter } from "next/font/google";
 import { site } from "@/lib/site";
+import { themeColors, themeScript } from "@/lib/theme";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import WhatsAppButton from "./components/WhatsAppButton";
@@ -48,7 +49,12 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: themeColors.light },
+    { media: "(prefers-color-scheme: dark)", color: themeColors.dark },
+  ],
+};
 
 const organisation = {
   "@context": "https://schema.org",
@@ -80,8 +86,14 @@ export default function RootLayout({
     <html
       lang="en-IN"
       className={`${geist.variable} ${inter.variable} ${plexMono.variable}`}
+      // The script below may add data-theme before React starts.
+      suppressHydrationWarning
     >
       <body>
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: our own static script
+          dangerouslySetInnerHTML={{ __html: themeScript }}
+        />
         <Header />
         <main id="main">{children}</main>
         <Footer />

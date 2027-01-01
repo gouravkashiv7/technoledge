@@ -47,9 +47,7 @@ export default function GalleryPage() {
                       className="mb-5 aspect-4/3 w-full rounded-panel object-cover"
                     />
                   )}
-                  <p className="text-sm font-medium text-blue-700">
-                    {event.type}
-                  </p>
+                  <p className="text-sm font-medium text-link">{event.type}</p>
                   <h3 className="mt-1 text-xl tracking-[-0.015em]">
                     {event.title}
                   </h3>

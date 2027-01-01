@@ -13,11 +13,11 @@ export default function Updates({ items }: { items: Update[] }) {
               LinkedIn,{" "}
               <time dateTime={item.month}>{formatMonth(item.month)}</time>
             </p>
-            <h3 className="mt-1 text-xl tracking-[-0.015em] transition-colors duration-200 group-hover:text-blue-700">
+            <h3 className="mt-1 text-xl tracking-[-0.015em] transition-colors duration-200 group-hover:text-link">
               {item.title}
             </h3>
             <p className="mt-2">{item.text}</p>
-            <span className="mt-3 inline-flex items-center gap-1 font-medium text-blue-700 underline-offset-4 group-hover:underline">
+            <span className="mt-3 inline-flex items-center gap-1 font-medium text-link underline-offset-4 group-hover:underline">
               Read on LinkedIn
               <ArrowOut />
             </span>

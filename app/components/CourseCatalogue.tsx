@@ -27,8 +27,8 @@ export default function CourseCatalogue() {
               className={cn(
                 "min-h-11 rounded-control border px-4 text-left font-medium transition-colors duration-200 lg:rounded-none lg:border-0 lg:border-l-2",
                 field === name
-                  ? "border-blue-700 text-blue-700 max-lg:bg-white"
-                  : "border-line text-slate hover:text-graphite",
+                  ? "border-link text-link max-lg:bg-raised"
+                  : "border-line text-body hover:text-heading",
               )}
             >
               {name}

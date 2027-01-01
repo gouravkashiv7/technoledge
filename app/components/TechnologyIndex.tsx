@@ -66,17 +66,17 @@ export default function TechnologyIndex() {
           open={i === 0}
           className="group border-t border-line"
         >
-          <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 font-display text-sub font-medium tracking-[-0.02em] text-graphite transition-colors duration-200 hover:text-blue-700 [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 font-display text-sub font-medium tracking-[-0.02em] text-heading transition-colors duration-200 hover:text-link [&::-webkit-details-marker]:hidden">
             {item.title}
             <Chevron className="shrink-0 transition-transform duration-200 group-open:rotate-180" />
           </summary>
           <div className="pb-7 sm:grid sm:grid-cols-2 sm:gap-8">
             <p>{item.text}</p>
             <div className="mt-4 sm:mt-0">
-              <p className="label text-graphite">{item.topics.join(" / ")}</p>
+              <p className="label text-heading">{item.topics.join(" / ")}</p>
               <Link
                 href={item.link.href}
-                className="mt-1 inline-flex min-h-11 items-center font-medium text-blue-700 underline-offset-4 hover:underline"
+                className="mt-1 inline-flex min-h-11 items-center font-medium text-link underline-offset-4 hover:underline"
               >
                 {item.link.label}
               </Link>

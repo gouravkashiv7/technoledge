@@ -61,7 +61,7 @@ export default async function ServicePage({
             <li key={slug} className="border-t border-line">
               <Link
                 href={`/services/${slug}`}
-                className="flex min-h-13 items-center font-medium text-graphite transition-colors duration-200 hover:text-blue-700"
+                className="flex min-h-13 items-center font-medium text-heading transition-colors duration-200 hover:text-link"
               >
                 {title}
               </Link>

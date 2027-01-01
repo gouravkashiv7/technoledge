@@ -35,14 +35,14 @@ export default async function ContactPage({
           To verify an offer, write to{" "}
           <a
             href={`mailto:${site.hrEmail}?subject=Verify%20an%20offer`}
-            className="font-medium text-blue-700 underline underline-offset-4"
+            className="font-medium text-link underline underline-offset-4"
           >
             {site.hrEmail}
           </a>{" "}
           or call{" "}
           <a
             href={site.phone.href}
-            className="whitespace-nowrap font-medium text-blue-700 underline underline-offset-4"
+            className="whitespace-nowrap font-medium text-link underline underline-offset-4"
           >
             {site.phone.label}
           </a>

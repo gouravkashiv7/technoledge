@@ -101,7 +101,7 @@ export default function CoursesPage() {
           to{" "}
           <a
             href={`mailto:${site.hrEmail}?subject=Trainer%20application`}
-            className="font-medium text-blue-700 underline underline-offset-4"
+            className="font-medium text-link underline underline-offset-4"
           >
             {site.hrEmail}
           </a>{" "}

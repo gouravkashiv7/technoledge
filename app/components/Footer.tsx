@@ -49,7 +49,7 @@ const linkClass =
 
 export default function Footer() {
   return (
-    <footer className="on-dark bg-navy-950 text-[0.9375rem]">
+    <footer className="on-dark border-t border-band-edge bg-band text-[0.9375rem]">
       <div className="shell">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 sm:gap-x-8 md:grid-cols-4 lg:grid-cols-12 lg:py-20">
           <div className="col-span-full lg:col-span-4">
@@ -90,7 +90,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="grid gap-x-8 gap-y-3 border-t border-line-dark py-8 lg:grid-cols-12">
+        <div className="grid gap-x-8 gap-y-3 border-t border-band-line py-8 lg:grid-cols-12">
           <h2 className="text-[0.9375rem] tracking-normal lg:col-span-4">
             Recruitment fraud notice
           </h2>
@@ -107,7 +107,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-x-8 gap-y-4 border-t border-line-dark pt-6 pb-20 text-sm lg:pt-8 lg:pb-24 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-x-8 gap-y-4 border-t border-band-line pt-6 pb-20 text-sm lg:pt-8 lg:pb-24 lg:flex-row lg:items-center lg:justify-between">
           <p>
             &copy; {new Date().getFullYear()} {site.legalName}
           </p>

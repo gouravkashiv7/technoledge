@@ -23,12 +23,12 @@ import {
 import { site } from "@/lib/site";
 import { type EnquiryState, submitEnquiry } from "../actions";
 
-const labelClass = "block text-sm font-medium text-graphite";
+const labelClass = "block text-sm font-medium text-heading";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} className="text-sm text-red-700">
+    <p id={id} className="text-sm text-danger">
       {message}
     </p>
   );
@@ -54,7 +54,7 @@ function TextField({
         name={name}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${name}-error` : undefined}
-        className="file:mr-3 file:h-full file:font-medium file:text-blue-700"
+        className="file:mr-3 file:h-full file:font-medium file:text-link"
         {...props}
       />
       <FieldError id={`${name}-error`} message={error} />
@@ -228,7 +228,7 @@ export default function EnquiryForm({
       {state.message && (
         <p
           role="alert"
-          className="rounded-control border border-red-700 bg-red-50 p-4 text-sm text-graphite"
+          className="rounded-control border border-danger bg-danger-surface p-4 text-sm text-heading"
         >
           {state.message}
         </p>
@@ -240,7 +240,7 @@ export default function EnquiryForm({
         See our{" "}
         <Link
           href="/privacy"
-          className="text-blue-700 underline underline-offset-4"
+          className="text-link underline underline-offset-4"
         >
           privacy policy
         </Link>

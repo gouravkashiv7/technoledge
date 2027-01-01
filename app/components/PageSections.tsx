@@ -33,7 +33,7 @@ export function PageHero({
   actions?: ReactNode;
 }) {
   return (
-    <section className="on-dark bg-navy-950 overflow-hidden">
+    <section className="on-dark overflow-hidden border-b border-band-edge bg-band">
       <div
         className={cn(
           "shell grid items-center gap-x-12 gap-y-10 py-16 lg:py-24",
@@ -41,7 +41,7 @@ export function PageHero({
         )}
       >
         <div className={image ? "lg:col-span-6" : "max-w-4xl"}>
-          <p className="text-[0.9375rem] font-medium text-blue-300">
+          <p className="text-[0.9375rem] font-medium text-band-accent">
             {eyebrow}
           </p>
           <h1 className="mt-4 text-title">{title}</h1>
@@ -62,7 +62,7 @@ export function PageHero({
               className="aspect-4/3 w-full rounded-panel object-cover"
             />
             {imageNote && (
-              <figcaption className="label absolute bottom-3 left-3 rounded bg-navy-950/85 px-2 py-1 text-white">
+              <figcaption className="label absolute bottom-3 left-3 rounded bg-scrim/85 px-2 py-1 text-white">
                 {imageNote}
               </figcaption>
             )}
@@ -149,8 +149,8 @@ export function Steps({ items }: { items: Feature[] }) {
   return (
     <ol className="grid gap-x-8 gap-y-10 md:grid-cols-3">
       {items.map((step, i) => (
-        <li key={step.title} className="border-t-2 border-graphite pt-5">
-          <span aria-hidden="true" className="label text-blue-700">
+        <li key={step.title} className="border-t-2 border-strong pt-5">
+          <span aria-hidden="true" className="label text-link">
             Step {i + 1}
           </span>
           <h3 className="mt-3 text-sub">{step.title}</h3>
@@ -167,7 +167,7 @@ export function TagList({ items }: { items: string[] }) {
       {items.map((item) => (
         <li
           key={item}
-          className="border-t border-line py-3 font-medium text-graphite"
+          className="border-t border-line py-3 font-medium text-heading"
         >
           {item}
         </li>
@@ -191,7 +191,7 @@ export function LogoGrid({
   return (
     <ul
       className={cn(
-        "grid border-l border-t border-line",
+        "grid overflow-hidden rounded-panel border-l border-t border-tile-line bg-tile",
         columns === 6
           ? "grid-cols-3 lg:grid-cols-6"
           : "grid-cols-2 sm:grid-cols-4",
@@ -200,7 +200,7 @@ export function LogoGrid({
       {logos.map(({ name, src }) => (
         <li
           key={name}
-          className="relative h-24 border-b border-r border-line bg-white sm:h-28 lg:h-32"
+          className="relative h-24 border-b border-r border-tile-line sm:h-28 lg:h-32"
         >
           <Image
             src={src}
@@ -228,7 +228,7 @@ export function Quotes({ items }: { items: Quote[] }) {
       {items.map((item) => (
         <li key={item.name} className="flex border-t border-line pt-6">
           <figure className="flex flex-col">
-            <blockquote className="grow font-display text-xl leading-snug tracking-[-0.01em] text-graphite">
+            <blockquote className="grow font-display text-xl leading-snug tracking-[-0.01em] text-heading">
               <p>&ldquo;{item.quote}&rdquo;</p>
             </blockquote>
             <figcaption className="mt-8 flex items-center gap-4">
@@ -240,7 +240,7 @@ export function Quotes({ items }: { items: Quote[] }) {
                 className="size-12 rounded-full object-cover"
               />
               <span>
-                <span className="block font-medium text-graphite">
+                <span className="block font-medium text-heading">
                   {item.name}
                 </span>
                 <span className="block text-sm">{item.role}</span>
@@ -266,7 +266,7 @@ export function TextLink({
     <Link
       href={href}
       className={cn(
-        "group/link inline-flex min-h-11 items-center gap-2 font-medium text-blue-700 underline-offset-4 hover:underline",
+        "group/link inline-flex min-h-11 items-center gap-2 font-medium text-link underline-offset-4 hover:underline",
         className,
       )}
     >
@@ -292,7 +292,7 @@ export function CallToAction({
   second?: { href: string; label: string };
 }) {
   return (
-    <section className="on-dark bg-navy-900">
+    <section className="on-dark border-t border-band-edge bg-band-raised">
       <div className="shell py-16 lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-8 lg:py-20">
         <div className="lg:col-span-7">
           <h2 className="text-section">{title}</h2>

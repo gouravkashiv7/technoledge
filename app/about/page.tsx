@@ -136,7 +136,7 @@ export default function AboutPage() {
               key={item.year}
               className="grid gap-x-8 gap-y-1 border-t border-line py-6 sm:grid-cols-[6rem_1fr]"
             >
-              <span className="font-display text-xl font-medium text-blue-700 tabular-nums">
+              <span className="font-display text-xl font-medium text-link tabular-nums">
                 {item.year}
               </span>
               <div>
@@ -166,7 +166,7 @@ export default function AboutPage() {
               <h3 className="mt-4 text-lg tracking-[-0.015em]">
                 {person.name}
               </h3>
-              <p className="text-[0.9375rem] font-medium text-blue-700">
+              <p className="text-[0.9375rem] font-medium text-link">
                 {person.role}
               </p>
               <p className="mt-2 text-[0.9375rem]">{person.bio}</p>

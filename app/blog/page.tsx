@@ -32,7 +32,7 @@ export default function BlogPage() {
                 <time dateTime={post.date} className="text-sm">
                   {formatDate(post.date)}
                 </time>
-                <h3 className="mt-1 text-sub transition-colors duration-200 group-hover:text-blue-700">
+                <h3 className="mt-1 text-sub transition-colors duration-200 group-hover:text-link">
                   {post.title}
                 </h3>
                 <p className="mt-2">{post.summary}</p>

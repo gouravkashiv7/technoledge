@@ -34,12 +34,12 @@ export default function ServicesPage() {
                 className="group flex items-center justify-between gap-6 py-6"
               >
                 <span>
-                  <h3 className="text-sub transition-colors duration-200 group-hover:text-blue-700">
+                  <h3 className="text-sub transition-colors duration-200 group-hover:text-link">
                     {service.title}
                   </h3>
                   <span className="mt-1 block">{service.summary}</span>
                 </span>
-                <span className="shrink-0 text-blue-700 transition-transform duration-200 group-hover:translate-x-1">
+                <span className="shrink-0 text-link transition-transform duration-200 group-hover:translate-x-1">
                   <Arrow />
                 </span>
               </Link>

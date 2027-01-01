@@ -7,7 +7,11 @@ export async function checkSite(port, run) {
   const server = spawn(
     process.execPath,
     ["node_modules/next/dist/bin/next", "start", "-p", String(port)],
-    { stdio: ["ignore", "ignore", "inherit"] },
+    {
+      stdio: ["ignore", "ignore", process.env.SHOW_SERVER ? "inherit" : "pipe"],
+      // Without these the form can't send anything, even if it is submitted.
+      env: { ...process.env, EMAIL_USER: "", EMAIL_APP_PASSWORD: "" },
+    },
   );
   try {
     await waitFor(origin, server);

@@ -29,7 +29,7 @@ export default function CampusPhotos() {
   const [index, setIndex] = useState(0);
   const photo = photos[index];
   return (
-    <figure className="relative isolate flex flex-col sm:aspect-4/3 sm:justify-end overflow-hidden rounded-panel bg-navy-900 lg:aspect-auto lg:h-full lg:min-h-[30rem]">
+    <figure className="relative isolate flex flex-col sm:aspect-4/3 sm:justify-end overflow-hidden rounded-panel bg-band-raised lg:aspect-auto lg:h-full lg:min-h-[30rem]">
       <div className="relative aspect-4/3 sm:absolute sm:inset-0 sm:-z-10 sm:aspect-auto">
         <Image
           src={`/images/events/${photo.file}.webp`}
@@ -41,7 +41,7 @@ export default function CampusPhotos() {
           className="object-cover"
         />
       </div>
-      <figcaption className="flex w-full flex-col sm:flex-row sm:items-end justify-between gap-2 sm:bg-linear-to-t from-navy-950 via-navy-950/70 to-transparent px-4 pt-3 sm:pt-16 pb-4 text-white sm:pl-7 sm:pr-20 sm:pb-7 lg:pr-7">
+      <figcaption className="flex w-full flex-col sm:flex-row sm:items-end justify-between gap-2 sm:bg-linear-to-t from-scrim via-scrim/70 to-transparent px-4 pt-3 sm:pt-16 pb-4 text-white sm:pl-7 sm:pr-20 sm:pb-7 lg:pr-7">
         <div aria-live="polite" aria-atomic="true">
           <p className="font-display text-lg font-medium sm:text-xl">
             {photo.campus}
@@ -59,7 +59,7 @@ export default function CampusPhotos() {
               onClick={() =>
                 setIndex((index + step + photos.length) % photos.length)
               }
-              className="grid size-11 cursor-pointer place-items-center rounded-full border border-white/65 hover:bg-white hover:text-navy-950"
+              className="grid size-11 cursor-pointer place-items-center rounded-full border border-white/65 hover:bg-white hover:text-scrim"
             >
               {step === 1 ? <ArrowRight size={20} /> : <ArrowLeft size={20} />}
             </button>

@@ -37,7 +37,7 @@ export default function Enquiry({
                 <dd>
                   <a
                     href={href}
-                    className="inline-flex min-h-11 items-center font-medium text-graphite underline-offset-4 hover:text-blue-700 hover:underline"
+                    className="inline-flex min-h-11 items-center font-medium text-heading underline-offset-4 hover:text-link hover:underline"
                   >
                     {text}
                   </a>
@@ -46,11 +46,11 @@ export default function Enquiry({
             ))}
             <div className="border-t border-line py-4">
               <dt className="text-sm">Office</dt>
-              <dd className="mt-1 text-graphite">{site.address}</dd>
+              <dd className="mt-1 text-heading">{site.address}</dd>
             </div>
           </dl>
         </div>
-        <div className="self-start rounded-panel border border-line bg-white p-5 sm:p-10 lg:col-span-6 lg:col-start-7">
+        <div className="self-start rounded-panel border border-line bg-raised p-5 sm:p-10 lg:col-span-6 lg:col-start-7">
           <EnquiryForm defaultTopic={defaultTopic} />
         </div>
       </div>

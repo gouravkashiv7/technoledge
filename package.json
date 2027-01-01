@@ -10,6 +10,8 @@
     "format": "biome format --write",
     "check:pages": "node scripts/check-pages.mjs",
     "check:layout": "node scripts/check-layout.mjs",
+    "check:access": "node scripts/check-access.mjs",
+    "check:journeys": "node scripts/check-journeys.mjs",
     "verify": "pnpm lint && pnpm build && pnpm check:pages"
   },
   "dependencies": {

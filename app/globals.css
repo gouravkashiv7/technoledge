@@ -6,24 +6,52 @@
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
+/* Light and dark values side by side. Black is further down. Which one applies
+   follows `color-scheme`, set from the device or from data-theme. */
 @theme {
-  --color-navy-950: #071525;
-  --color-navy-900: #0c2037;
-  --color-navy-800: #16304d;
-  --color-blue-700: #0057d9;
-  --color-blue-800: #0047b3;
-  --color-blue-500: #377dff;
-  --color-blue-300: #8db4ff;
-  --color-brand-red: #d5151b;
+  --color-page: light-dark(#ffffff, #0d1826);
+  --color-surface: light-dark(#f4f7fa, #122033);
+  --color-raised: light-dark(#ffffff, #182840);
+  --color-field: light-dark(#ffffff, #0d1826);
+  --color-selected: light-dark(#e8f0fd, #1d3457);
+
+  --color-heading: light-dark(#182230, #f2f6fb);
+  --color-body: light-dark(#4a5868, #b4c1d1);
+  --color-link: light-dark(#0057d9, #8db4ff);
+  --color-action: light-dark(#0057d9, #1f63e0);
+  --color-action-hover: light-dark(#0047b3, #2b6ae3);
+  --color-focus: light-dark(#377dff, #8db4ff);
+
+  --color-line: light-dark(#dce3eb, #263a53);
+  --color-strong: light-dark(#182230, #6f849d);
+  --color-control: light-dark(#7c8a9b, #71859d);
+
+  --color-danger: light-dark(#b42318, #ff9d94);
+  --color-danger-surface: light-dark(#fef3f2, #3a1a1c);
+
+  /* Bands are dark in every theme: page openings, figures, footer. */
+  --color-band: light-dark(#071525, #08111d);
+  --color-band-raised: light-dark(#0c2037, #13263f);
+  --color-band-text: #a9b8ca;
+  --color-band-accent: #8db4ff;
+  --color-band-line: light-dark(#20364f, #22354c);
+  /* Separates a band from a page that is also dark. */
+  --color-band-edge: light-dark(#071525, #22354c);
+
+  /* Partner logos are drawn for white paper, so they always get it. */
+  --color-tile: #ffffff;
+  --color-tile-line: light-dark(#dce3eb, #c9d3de);
+  /* Under text on photographs. */
+  --color-scrim: #071525;
+
+  --color-logo: light-dark(#071525, #ffffff);
+  --color-brand-red: light-dark(#d5151b, #ff5a5f);
   --color-brand-red-light: #ff5a5f;
   --color-whatsapp: #0f7a6c;
   --color-whatsapp-dark: #075e54;
-  --color-graphite: #182230;
-  --color-slate: #526174;
-  --color-mist: #a9b8ca;
-  --color-surface: #f4f7fa;
-  --color-line: #dce3eb;
-  --color-line-dark: #20364f;
+
+  --shadow-menu: 0 16px 40px -16px
+    light-dark(rgb(7 21 37 / 0.25), rgb(0 0 0 / 0.7));
 
   --radius-control: 6px;
   --radius-panel: 8px;
@@ -39,7 +67,36 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+  :root[data-theme="dark"],
+  :root[data-theme="black"] {
+    color-scheme: dark;
+  }
+  :root[data-theme="black"] {
+    --color-page: #000000;
+    --color-surface: #0b0d10;
+    --color-raised: #121519;
+    --color-field: #000000;
+    --color-selected: #172743;
+    --color-heading: #f5f7fa;
+    --color-body: #b3bac3;
+    --color-line: #272c33;
+    --color-strong: #737d89;
+    --color-control: #737d89;
+    --color-danger-surface: #2b1213;
+    --color-band: #000000;
+    --color-band-raised: #0b0d10;
+    --color-band-text: #b3bac3;
+    --color-band-line: #272c33;
+    --color-band-edge: #272c33;
+  }
   html {
+    background: var(--color-page);
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
   }
@@ -56,8 +113,8 @@
   }
   body {
     font-family: var(--font-sans);
-    background: #ffffff;
-    color: var(--color-slate);
+    background: var(--color-page);
+    color: var(--color-body);
     font-size: 1rem;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
@@ -66,7 +123,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    color: var(--color-graphite);
+    color: var(--color-heading);
     font-weight: 600;
     letter-spacing: -0.025em;
     text-wrap: balance;
@@ -75,16 +132,21 @@
     text-wrap: pretty;
   }
   :focus-visible {
-    outline: 2px solid var(--color-blue-500);
+    outline: 2px solid var(--color-focus);
     outline-offset: 3px;
   }
   ::selection {
-    background: var(--color-blue-700);
+    background: var(--color-action);
     color: #ffffff;
   }
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition-duration: 0s !important;
     }
   }
 }
@@ -100,9 +162,9 @@
   padding-block: clamp(3.5rem, 2.25rem + 4.5vw, 6rem);
 }
 
-/* Dark sections: pair with a navy background. Headings turn white. */
+/* Pair with a band background. Headings turn white. */
 @utility on-dark {
-  color: var(--color-mist);
+  color: var(--color-band-text);
   & h1,
   & h2,
   & h3 {

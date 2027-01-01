@@ -6,10 +6,11 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { type NavItem, navigation, site } from "@/lib/site";
 import { Chevron, CloseIcon, MenuIcon } from "./Icons";
+import { ThemeMenu, ThemeRow } from "./ThemePicker";
 import Wordmark from "./Wordmark";
 
 const barLink =
-  "inline-flex h-11 items-center gap-1 whitespace-nowrap rounded-control px-2 text-sm font-medium text-graphite xl:px-2.5 xl:text-[0.9375rem] transition-colors duration-200 hover:text-blue-700 aria-[current=page]:text-blue-700";
+  "inline-flex h-11 items-center gap-1 whitespace-nowrap rounded-control px-2 text-sm font-medium text-heading xl:px-2.5 xl:text-[0.9375rem] transition-colors duration-200 hover:text-link aria-[current=page]:text-link";
 
 const pagePath = (href: string) => href.split("#")[0];
 
@@ -48,7 +49,7 @@ function DropDown({ item, active }: { item: NavItem; active: boolean }) {
         aria-controls={panelId}
         // A mouse has already opened the panel by hovering.
         onClick={(e) => setOpen(e.detail > 0 ? true : !open)}
-        className={`${barLink} ${active ? "text-blue-700" : ""}`}
+        className={`${barLink} ${active ? "text-link" : ""}`}
       >
         {item.label}
         <Chevron
@@ -60,7 +61,7 @@ function DropDown({ item, active }: { item: NavItem; active: boolean }) {
         hidden={!open}
         className="absolute left-0 top-full w-80 pt-2 animate-fade"
       >
-        <ul className="rounded-panel border border-line bg-white p-2 shadow-[0_16px_40px_-16px_rgb(7_21_37/0.25)]">
+        <ul className="rounded-panel border border-line bg-raised p-2 shadow-menu">
           {item.children?.map((child) => (
             <li key={child.label}>
               <Link
@@ -68,10 +69,10 @@ function DropDown({ item, active }: { item: NavItem; active: boolean }) {
                 onClick={() => setOpen(false)}
                 className="block rounded-control px-3 py-2.5 transition-colors duration-200 hover:bg-surface"
               >
-                <span className="block text-[0.9375rem] font-medium text-graphite">
+                <span className="block text-[0.9375rem] font-medium text-heading">
                   {child.label}
                 </span>
-                <span className="block text-sm text-slate">{child.note}</span>
+                <span className="block text-sm text-body">{child.note}</span>
               </Link>
             </li>
           ))}
@@ -121,10 +122,10 @@ export default function Header() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-white">
+    <header className="sticky top-0 z-50 border-b border-line bg-page">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded-control focus:bg-white focus:px-4 focus:py-2 focus:text-graphite"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded-control focus:bg-raised focus:px-4 focus:py-2 focus:text-heading"
       >
         Skip to main content
       </a>
@@ -133,7 +134,7 @@ export default function Header() {
           href="/"
           aria-label={`${site.name} home`}
           onClick={() => setMobileOpen(false)}
-          className="flex h-11 shrink-0 items-center text-navy-950"
+          className="flex h-11 shrink-0 items-center text-heading"
         >
           <Wordmark className="h-[1.625rem] w-auto translate-y-[2px]" />
         </Link>
@@ -162,12 +163,15 @@ export default function Header() {
           </ul>
         </nav>
 
-        <Button
-          asChild
-          className="hidden min-h-11 whitespace-nowrap px-5 py-2 lg:inline-flex"
-        >
-          <Link href="/contact">Contact us</Link>
-        </Button>
+        <div className="hidden items-center gap-2 lg:flex xl:gap-3">
+          <ThemeMenu />
+          <Button
+            asChild
+            className="min-h-11 whitespace-nowrap px-4 py-2 xl:px-5"
+          >
+            <Link href="/contact">Contact us</Link>
+          </Button>
+        </div>
 
         <button
           ref={toggle}
@@ -176,7 +180,7 @@ export default function Header() {
           aria-controls="mobile-menu"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="-mr-2.5 grid size-11 place-items-center rounded-control text-graphite lg:hidden"
+          className="-mr-2.5 grid size-11 place-items-center rounded-control text-heading lg:hidden"
         >
           {mobileOpen ? <CloseIcon /> : <MenuIcon />}
         </button>
@@ -186,14 +190,14 @@ export default function Header() {
         id="mobile-menu"
         aria-label="Main"
         hidden={!mobileOpen}
-        className="shell fixed inset-x-0 bottom-0 top-18 animate-fade overflow-y-auto bg-white pb-10 lg:hidden"
+        className="shell fixed inset-x-0 bottom-0 top-18 animate-fade overflow-y-auto bg-page pb-10 lg:hidden"
       >
         <ul>
           {navigation.map((item) => (
             <li key={item.label} className="border-b border-line">
               {item.children ? (
                 <details name="mobile-menu" className="group">
-                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between font-display text-xl font-medium text-graphite [&::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between font-display text-xl font-medium text-heading [&::-webkit-details-marker]:hidden">
                     {item.label}
                     <Chevron className="transition-transform duration-200 group-open:rotate-180" />
                   </summary>
@@ -216,7 +220,7 @@ export default function Header() {
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
                   aria-current={pathname === item.href ? "page" : undefined}
-                  className="flex min-h-14 items-center font-display text-xl font-medium text-graphite aria-[current=page]:text-blue-700"
+                  className="flex min-h-14 items-center font-display text-xl font-medium text-heading aria-[current=page]:text-link"
                 >
                   {item.label}
                 </Link>
@@ -229,7 +233,13 @@ export default function Header() {
             Contact us
           </Link>
         </Button>
-        <p className="mt-6">
+        <div className="mt-8">
+          <p aria-hidden="true" className="mb-2 text-sm font-medium">
+            Colour theme
+          </p>
+          <ThemeRow />
+        </div>
+        <p className="mt-4">
           <a
             href={site.phone.href}
             className="inline-flex min-h-11 items-center"

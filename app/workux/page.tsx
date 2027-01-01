@@ -93,10 +93,10 @@ export default function WorkuxPage() {
           {figures.map(({ value, label }) => (
             <div
               key={label}
-              className="flex flex-col-reverse justify-end border-t border-graphite pt-4"
+              className="flex flex-col-reverse justify-end border-t border-strong pt-4"
             >
               <dt className="mt-1">{label}</dt>
-              <dd className="font-display text-5xl font-semibold leading-none tracking-[-0.04em] text-graphite tabular-nums">
+              <dd className="font-display text-5xl font-semibold leading-none tracking-[-0.04em] text-heading tabular-nums">
                 {value}
               </dd>
             </div>
