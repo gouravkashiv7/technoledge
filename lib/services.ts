@@ -8,7 +8,25 @@ export interface Service {
   offerings: Feature[];
   extrasTitle: string;
   extras: string[];
+  group: ServiceGroup;
+  /** Worth settling before the first conversation. Advice, not claims. */
+  questions: string[];
+  /** Titles from lib/courses.ts that teach the same subject. */
+  courses: string[];
 }
+
+export const serviceGroups = {
+  build: {
+    title: "Build something new",
+    text: "From a first idea to a working product or platform.",
+  },
+  improve: {
+    title: "Improve what you run",
+    text: "Get more from the systems, data and processes you already have.",
+  },
+} as const;
+
+export type ServiceGroup = keyof typeof serviceGroups;
 
 export const services: Service[] = [
   {
@@ -56,6 +74,14 @@ export const services: Service[] = [
       "Virtual private cloud",
       "Multicloud",
     ],
+    group: "build",
+    questions: [
+      "Which systems do you want to move first, and which must stay on your own premises?",
+      "Where is your data allowed to be stored?",
+      "How much downtime can each system accept?",
+      "Who will look after the system once it is running?",
+    ],
+    courses: ["Cloud Computing"],
   },
   {
     slug: "salesforce",
@@ -99,6 +125,14 @@ export const services: Service[] = [
       "Enterprise integration",
       "Dedicated teams",
     ],
+    group: "improve",
+    questions: [
+      "Are you starting with Salesforce or improving a setup you already have?",
+      "Which teams will use it, and what do they track today?",
+      "Where is your customer data kept now?",
+      "Which other systems does it need to exchange data with?",
+    ],
+    courses: [],
   },
   {
     slug: "blockchain",
@@ -139,6 +173,14 @@ export const services: Service[] = [
       "Blockchain marketplaces",
       "Identity and access management",
     ],
+    group: "build",
+    questions: [
+      "Which parties need to share the same record?",
+      "Why does an ordinary shared database not meet the need?",
+      "Which rules or regulators apply to the transactions?",
+      "Is there an existing contract or chain that needs an audit?",
+    ],
+    courses: ["Blockchain"],
   },
   {
     slug: "analytics",
@@ -180,6 +222,14 @@ export const services: Service[] = [
       "Prescriptive",
       "Process optimisation",
     ],
+    group: "improve",
+    questions: [
+      "Which decision do you want the data to support?",
+      "Where is the data kept, and who owns it?",
+      "How often does it change, and how quickly do you need an answer?",
+      "Who will use the reports or predictions?",
+    ],
+    courses: ["Data Science", "Big Data", "Machine Learning & AI"],
   },
   {
     slug: "education-software",
@@ -222,6 +272,14 @@ export const services: Service[] = [
       "Protected data",
       "Simpler processes",
     ],
+    group: "build",
+    questions: [
+      "How many students, teachers and campuses will use it?",
+      "Which records do you keep now, and in what form?",
+      "Does it need to work with your examination or accounts system?",
+      "Will people use it on phones, on campus computers or both?",
+    ],
+    courses: [],
   },
   {
     slug: "product-development",
@@ -262,6 +320,14 @@ export const services: Service[] = [
       "In-product analytics",
       "Post-launch support",
     ],
+    group: "build",
+    questions: [
+      "Who will use the product, and what do they use today?",
+      "What must the first version do, and what can wait?",
+      "Is there an existing design or codebase to build on?",
+      "When do you need it in front of users?",
+    ],
+    courses: ["Full Stack Developer", "Flutter", "Android Developer"],
   },
   {
     slug: "test-automation",
@@ -297,6 +363,14 @@ export const services: Service[] = [
     ],
     extrasTitle: "What we test",
     extras: ["Web apps", "Desktop apps", "Mobile apps"],
+    group: "improve",
+    questions: [
+      "Is it a web, desktop or mobile product?",
+      "How often do you release?",
+      "Which failures have reached your users before?",
+      "Are any tests written down or automated already?",
+    ],
+    courses: [],
   },
   {
     slug: "billing-insurance",
@@ -335,5 +409,13 @@ export const services: Service[] = [
       "Payment posting",
       "Value-based care support",
     ],
+    group: "improve",
+    questions: [
+      "How many claims do you submit in a typical month?",
+      "Which practice management software do you use?",
+      "What share of claims is refused, and why?",
+      "Which parts of billing do you want to keep in-house?",
+    ],
+    courses: [],
   },
 ];

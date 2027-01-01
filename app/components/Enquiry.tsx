@@ -1,6 +1,7 @@
 import type { EnquiryTopic } from "@/lib/enquiry";
 import { site } from "@/lib/site";
 import EnquiryForm from "./EnquiryForm";
+import { ArrowOut } from "./Icons";
 
 const contacts = [
   { label: "Phone", text: site.phone.label, href: site.phone.href },
@@ -17,9 +18,11 @@ const contacts = [
 export default function Enquiry({
   title,
   defaultTopic,
+  defaultMessage,
 }: {
   title: string;
   defaultTopic?: EnquiryTopic;
+  defaultMessage?: string;
 }) {
   return (
     <section className="section-y" id="enquiry">
@@ -47,11 +50,23 @@ export default function Enquiry({
             <div className="border-t border-line py-4">
               <dt className="text-sm">Office</dt>
               <dd className="mt-1 text-heading">{site.address}</dd>
+              <dd>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`}
+                  className="inline-flex min-h-11 items-center gap-1 font-medium text-link underline-offset-4 hover:underline"
+                >
+                  Open in Google Maps
+                  <ArrowOut />
+                </a>
+              </dd>
             </div>
           </dl>
         </div>
         <div className="self-start rounded-panel border border-line bg-raised p-5 sm:p-10 lg:col-span-6 lg:col-start-7">
-          <EnquiryForm defaultTopic={defaultTopic} />
+          <EnquiryForm
+            defaultTopic={defaultTopic}
+            defaultMessage={defaultMessage}
+          />
         </div>
       </div>
     </section>

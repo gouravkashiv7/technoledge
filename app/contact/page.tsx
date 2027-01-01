@@ -1,3 +1,4 @@
+import { courses } from "@/lib/courses";
 import { isEnquiryTopic } from "@/lib/enquiry";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
@@ -5,25 +6,31 @@ import Enquiry from "../components/Enquiry";
 import { PageHero, Section } from "../components/PageSections";
 
 export const metadata = pageMetadata(
-  "Contact",
-  "Call, email or visit Technoledge in Knowledge Park I, Greater Noida.",
+  "Contact Us in Greater Noida",
+  "Call, email, message or visit Technoledge in Knowledge Park I, Greater Noida, to discuss a campus lab, training, recruitment or a technology project.",
   "/contact",
 );
 
 export default async function ContactPage({
   searchParams,
 }: PageProps<"/contact">) {
-  const { topic } = await searchParams;
+  const { topic, course } = await searchParams;
+  // Only names from our own list, so a link can't put other words in the form.
+  const programme = courses.find(({ title }) => title === course);
 
   return (
     <>
       <PageHero eyebrow="Contact" title="Discuss your requirements">
-        Enquiries from institutions, businesses and individuals all reach us
-        through this page.
+        Institutions, businesses, students and job applicants all reach us here.
+        Write, call or send a WhatsApp message.
       </PageHero>
       <Enquiry
         title="Send an enquiry"
         defaultTopic={isEnquiryTopic(topic) ? topic : undefined}
+        defaultMessage={
+          programme &&
+          `I would like to know more about the ${programme.title} programme: dates, fees and how it is taught.`
+        }
       />
       <Section title="Recruitment fraud notice" id="fraud-notice" split alt>
         <p className="text-lg">

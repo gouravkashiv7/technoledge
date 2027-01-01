@@ -278,7 +278,7 @@ const journeys = {
       expect(!(await cv.isVisible()), "The CV field stays for other topics");
     },
   ],
-  "courses can be narrowed down": [
+  "courses can be filtered, searched and asked about": [
     desktop,
     async (page) => {
       await page.goto("/courses");
@@ -287,6 +287,52 @@ const journeys = {
       await page.getByRole("button", { name: /^Civil/ }).click();
       const some = await count();
       expect(some > 0 && some < all, `Civil shows ${some} of ${all}`);
+      await page.getByRole("button", { name: /^All programmes/ }).click();
+      const search = page.getByLabel("Search by subject or tool");
+      await search.fill("zzz");
+      await page.getByText("No programme matches").waitFor();
+      await search.fill("raspberry");
+      expect((await count()) === 1, `"raspberry" finds ${await count()}`);
+      await page.locator("#catalogue li a").click();
+      await page.waitForURL("**/contact?topic=courses&course=IoT");
+      const message = page.getByLabel("Message");
+      expect(
+        (await message.inputValue()).includes("the IoT programme"),
+        "The form does not name the course",
+      );
+      await page.goto("/contact?course=anything-else");
+      expect(
+        (await message.inputValue()) === "",
+        "An unknown course reaches the form",
+      );
+    },
+  ],
+  "gallery photos can be filtered, opened and browsed by keyboard": [
+    desktop,
+    async (page) => {
+      await page.goto("/gallery");
+      const photos = page.getByRole("button", { name: /^Enlarge photo/ });
+      const all = await photos.count();
+      await page.getByRole("button", { name: "Lab openings" }).click();
+      const some = await photos.count();
+      expect(some > 1 && some < all, `Lab openings shows ${some} of ${all}`);
+      await photos.first().focus();
+      await page.keyboard.press("Enter");
+      const viewer = page.getByRole("dialog");
+      await viewer.getByText(`1 of ${some}`).waitFor();
+      await page.keyboard.press("ArrowRight");
+      await viewer.getByText(`2 of ${some}`).waitFor();
+      await page.keyboard.press("ArrowLeft");
+      await page.keyboard.press("ArrowLeft");
+      await viewer.getByText(`${some} of ${some}`).waitFor();
+      await page.keyboard.press("Escape");
+      await viewer.waitFor({ state: "hidden" });
+      expect(
+        await photos
+          .first()
+          .evaluate((node) => node === document.activeElement),
+        "Focus does not return to the photo",
+      );
     },
   ],
   "campus photos change, and technologies open one at a time": [
@@ -319,7 +365,7 @@ const journeys = {
     async (page) => {
       const response = await page.goto("/no-such-page");
       expect(response.status() === 404, `It answers ${response.status()}`);
-      await page.getByRole("link", { name: /home/i }).last().click();
+      await page.getByRole("link", { name: "Go to the homepage" }).click();
       await page.waitForURL((url) => url.pathname === "/");
     },
   ],

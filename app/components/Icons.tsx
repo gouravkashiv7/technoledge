@@ -1,8 +1,10 @@
 import {
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
   Contrast,
+  Maximize2,
   Menu,
   Monitor,
   Moon,
@@ -14,6 +16,8 @@ import {
 const props = { size: 18, strokeWidth: 1.75, "aria-hidden": true } as const;
 
 export const Arrow = () => <ArrowRight {...props} />;
+export const ArrowBack = () => <ArrowLeft {...props} />;
+export const ExpandIcon = () => <Maximize2 {...props} />;
 export const ArrowOut = () => <ArrowUpRight {...props} />;
 export const Chevron = ({ className }: { className?: string }) => (
   <ChevronDown {...props} size={16} className={className} />

@@ -5,6 +5,7 @@ import { clients } from "@/lib/organisations";
 import { employerQuotes } from "@/lib/testimonials";
 import {
   CallToAction,
+  FactRow,
   FeatureList,
   LogoGrid,
   PageHero,
@@ -16,7 +17,7 @@ import {
 
 export const metadata = pageMetadata(
   "Workeva Recruitment & Campus Hiring",
-  "Workeva connects employers with screened and trained candidates through assessments, upskilling and campus placement drives across India.",
+  "Workeva connects employers with screened and trained candidates through assessments, upskilling and campus placement drives in ten Indian cities.",
   "/workeva",
 );
 
@@ -36,6 +37,13 @@ const process = [
     description:
       "Candidates are certified and relocated to the company to begin work.",
   },
+];
+
+const facts = [
+  { value: "50+", label: "HR experts in the community" },
+  { value: "30\u201345 days", label: "Training before joining" },
+  { value: "15%", label: "Of pre-screened candidates go on to training" },
+  { value: "10", label: "Cities where we recruit" },
 ];
 
 const benefits = [
@@ -104,11 +112,16 @@ export default function WorkevaPage() {
         Workeva connects employers and candidates through a community of over 50
         HR experts, with screening, assessment and training before joining.
       </PageHero>
-      <Section title="How it works" id="process">
+      <FactRow items={facts} />
+      <Section
+        title="How it works"
+        intro="Three stages take a candidate from a first conversation to a desk at your company."
+        id="process"
+      >
         <Steps items={process} />
       </Section>
-      <Section title="For employers" id="employers" split alt>
-        <FeatureList items={benefits} />
+      <Section title="For employers" id="employers" alt>
+        <FeatureList items={benefits} columns={3} />
       </Section>
       <Section title="Where we recruit" split>
         <TagList items={cities} />
@@ -117,7 +130,10 @@ export default function WorkevaPage() {
         <Quotes items={employerQuotes} />
       </Section>
       <Section title="Organisations we have worked with">
-        <LogoGrid logos={clients} />
+        <LogoGrid
+          logos={clients}
+          rest="Among more than 200 corporate partners"
+        />
       </Section>
       <CallToAction
         title="Hire with Workeva"

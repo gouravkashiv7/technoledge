@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Arrow } from "./Icons";
@@ -22,28 +22,39 @@ export function PageHero({
   children,
   image,
   imageNote,
+  aside,
   actions,
 }: {
-  eyebrow: string;
+  eyebrow: ReactNode;
   title: string;
   children: ReactNode;
   image?: Photo;
   /** Shown over the picture, for example to mark a concept image. */
   imageNote?: string;
+  /** Shown where the picture would be. */
+  aside?: ReactNode;
   actions?: ReactNode;
 }) {
   return (
     <section className="on-dark overflow-hidden border-b border-band-edge bg-band">
       <div
         className={cn(
-          "shell grid items-center gap-x-12 gap-y-10 py-16 lg:py-24",
-          image && "lg:grid-cols-12",
+          "shell grid gap-x-12 gap-y-10 py-14 lg:py-20",
+          image && "items-center lg:grid-cols-12",
+          aside && "lg:grid-cols-12",
         )}
       >
-        <div className={image ? "lg:col-span-6" : "max-w-4xl"}>
-          <p className="text-[0.9375rem] font-medium text-band-accent">
+        <div
+          className={cn(
+            "min-w-0",
+            image && "lg:col-span-6",
+            aside && "lg:col-span-7",
+            !image && !aside && "max-w-4xl",
+          )}
+        >
+          <div className="text-[0.9375rem] font-medium text-band-accent">
             {eyebrow}
-          </p>
+          </div>
           <h1 className="mt-4 text-title">{title}</h1>
           <p className="mt-6 max-w-2xl text-lg">{children}</p>
           {actions && (
@@ -67,6 +78,11 @@ export function PageHero({
               </figcaption>
             )}
           </figure>
+        )}
+        {aside && (
+          <div className="lg:col-span-4 lg:col-start-9 lg:self-end">
+            {aside}
+          </div>
         )}
       </div>
     </section>
@@ -118,6 +134,31 @@ export function Section({
   );
 }
 
+/** Figures about one service, under its opening. */
+export function FactRow({
+  items,
+}: {
+  items: { value: string; label: string }[];
+}) {
+  return (
+    <section aria-label="Key figures" className="bg-surface">
+      <dl className="shell grid grid-cols-2 gap-x-8 gap-y-8 py-10 lg:grid-cols-4 lg:py-14">
+        {items.map(({ value, label }) => (
+          <div
+            key={label}
+            className="flex flex-col-reverse justify-end border-t border-strong pt-4"
+          >
+            <dt className="mt-1.5 max-w-60">{label}</dt>
+            <dd className="font-display text-section font-semibold leading-none tracking-[-0.04em] text-heading tabular-nums">
+              {value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 /** A plain ruled list of titled points. */
 export function FeatureList({
   items,
@@ -147,14 +188,19 @@ export function FeatureList({
 /** Numbered because the order matters. */
 export function Steps({ items }: { items: Feature[] }) {
   return (
-    <ol className="grid gap-x-8 gap-y-10 md:grid-cols-3">
+    <ol
+      className={cn(
+        "grid gap-x-8 gap-y-10",
+        items.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3",
+      )}
+    >
       {items.map((step, i) => (
         <li key={step.title} className="border-t-2 border-strong pt-5">
           <span aria-hidden="true" className="label text-link">
             Step {i + 1}
           </span>
-          <h3 className="mt-3 text-sub">{step.title}</h3>
-          <p className="mt-3">{step.description}</p>
+          <h3 className="mt-2 text-sub">{step.title}</h3>
+          <p className="mt-2">{step.description}</p>
         </li>
       ))}
     </ol>
@@ -184,10 +230,14 @@ export interface Logo {
 export function LogoGrid({
   logos,
   columns = 6,
+  rest,
 }: {
   logos: Logo[];
   columns?: 4 | 6;
+  /** A line of text that completes the last row. */
+  rest?: string;
 }) {
+  const gap = (perRow: number) => perRow - (logos.length % perRow);
   return (
     <ul
       className={cn(
@@ -211,6 +261,19 @@ export function LogoGrid({
           />
         </li>
       ))}
+      {rest && (
+        <li
+          style={
+            {
+              "--gap": gap(columns / 2),
+              "--gap-wide": gap(columns),
+            } as CSSProperties
+          }
+          className="col-[span_var(--gap)] flex items-center border-b border-r border-tile-line px-4 text-sm font-medium text-[#182230] sm:px-6 sm:text-base lg:col-[span_var(--gap-wide)]"
+        >
+          {rest}
+        </li>
+      )}
     </ul>
   );
 }

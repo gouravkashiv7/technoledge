@@ -11,8 +11,8 @@ import {
 } from "../components/PageSections";
 
 export const metadata = pageMetadata(
-  "Careers",
-  "Work with Technoledge. Send your CV and tell us about the work you want to do.",
+  "Careers in Education & Technology",
+  "Work with Technoledge on campus labs, training, software and recruitment across India. Send your CV and tell us about the work you want to do.",
   "/careers",
 );
 
@@ -47,12 +47,37 @@ const steps = [
   },
 ];
 
+const areas = [
+  {
+    title: "Laboratories and training",
+    description:
+      "Set up campus labs and teach students and faculty through projects.",
+  },
+  {
+    title: "Software and data",
+    description:
+      "Plan, build and test systems for businesses and institutions.",
+  },
+  {
+    title: "Recruitment",
+    description: "Screen, assess and prepare candidates through Workeva.",
+  },
+  {
+    title: "Partnerships",
+    description: "Work with universities, colleges and employers across India.",
+  },
+];
+
 export default function CareersPage() {
   return (
     <>
       <PageHero
         eyebrow="Careers"
         title="Work on technology and education across India"
+        image={{
+          src: "/images/events/iec-faculty-programme.webp",
+          alt: "Teachers at computers during a faculty development session",
+        }}
         actions={
           <Button asChild>
             <Link href="/contact?topic=job-application">Apply now</Link>
@@ -62,10 +87,17 @@ export default function CareersPage() {
         We look for capable self-starters who want to improve education and
         skills in India.
       </PageHero>
-      <Section title="Working here" split>
-        <FeatureList items={reasons} columns={1} />
+      <Section
+        title="What we work on"
+        intro="We don't list vacancies here. Tell us which area suits you, and we will write to you if there is a match."
+        split
+      >
+        <FeatureList items={areas} />
       </Section>
-      <Section title="How to apply" alt>
+      <Section title="Working here" alt>
+        <FeatureList items={reasons} columns={3} />
+      </Section>
+      <Section title="How to apply">
         <Steps items={steps} />
       </Section>
       <CallToAction

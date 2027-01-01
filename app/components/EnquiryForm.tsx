@@ -89,8 +89,10 @@ async function send(
 
 export default function EnquiryForm({
   defaultTopic = "general",
+  defaultMessage,
 }: {
   defaultTopic?: EnquiryTopic;
+  defaultMessage?: string;
 }) {
   const [state, action, pending] = useActionState(send, {
     status: "idle",
@@ -213,6 +215,7 @@ export default function EnquiryForm({
         <Textarea
           id="message"
           name="message"
+          defaultValue={defaultMessage}
           required
           minLength={10}
           maxLength={enquiryLimits.message}

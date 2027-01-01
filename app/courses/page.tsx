@@ -12,7 +12,7 @@ import {
 
 export const metadata = pageMetadata(
   "Project-Based Technical Training & Courses",
-  "Project based training in IT, engineering, architecture, management, commerce and science, online and on campus.",
+  "Browse 56 project-based programmes in IT, engineering, architecture, management, commerce and science, taught online and on campus across India.",
   "/courses",
 );
 
@@ -64,8 +64,8 @@ export default function CoursesPage() {
         eyebrow="Training"
         title="Technical training programmes built around projects"
         image={{
-          src: "/images/events/car-assembly-training.webp",
-          alt: "Students gathered around an engine during car assembly training",
+          src: "/images/events/iec-robot-cars.webp",
+          alt: "Student teams standing behind the robot cars they built at IEC College",
         }}
         actions={
           <>
@@ -86,7 +86,7 @@ export default function CoursesPage() {
       </Section>
       <Section
         title="Programme catalogue"
-        intro="Select a field to see its programmes."
+        intro="Filter by field, or search for a subject or a tool."
         id="catalogue"
         alt
       >

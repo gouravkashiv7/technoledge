@@ -3,14 +3,14 @@ import { Button } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/metadata";
 import {
   CallToAction,
-  FeatureList,
+  FactRow,
   PageHero,
   Section,
 } from "../components/PageSections";
 
 export const metadata = pageMetadata(
-  "Workux Office Spaces",
-  "Flexible, secure office spaces from 1,000 to 15,000 sq ft with hostel, transport, canteen and round-the-clock access.",
+  "Workux Managed Office Spaces",
+  "Rent flexible, secure office space from 1,000 to 15,000 sq ft on a serviced campus, with a hostel, transport, canteen and round-the-clock access.",
   "/workux",
 );
 
@@ -23,53 +23,66 @@ const figures = [
 
 const facilities = [
   {
-    title: "24-hour access",
-    description: "Space by the hour, day, month or year, always open.",
+    group: "To work",
+    items: [
+      {
+        title: "24-hour access",
+        description: "Space by the hour, day, month or year, always open.",
+      },
+      {
+        title: "Leased line",
+        description: "A dedicated fibre connection for dependable operations.",
+      },
+      {
+        title: "Auditorium",
+        description:
+          "An air-conditioned venue for conferences, seminars and presentations.",
+      },
+      {
+        title: "Lockers",
+        description:
+          "Secure storage for belongings and confidential documents.",
+      },
+    ],
   },
   {
-    title: "Hostel",
-    description: "Accommodation for your employees on the same campus.",
+    group: "To arrive and stay",
+    items: [
+      {
+        title: "Hostel",
+        description: "Accommodation for your employees on the same campus.",
+      },
+      {
+        title: "Transport",
+        description: "Safe, reliable travel with GPS-enabled vehicles.",
+      },
+      {
+        title: "Parking",
+        description: "Ample car parking close to your office.",
+      },
+      {
+        title: "Security",
+        description: "Guards at key points and CCTV throughout the campus.",
+      },
+    ],
   },
   {
-    title: "Transport",
-    description: "Safe, reliable travel with GPS-enabled vehicles.",
-  },
-  {
-    title: "Security",
-    description: "Guards at key points and CCTV throughout the campus.",
-  },
-  {
-    title: "Leased line",
-    description: "A dedicated fibre connection for dependable operations.",
-  },
-  {
-    title: "Canteen",
-    description: "Fresh meals without leaving the workplace.",
-  },
-  {
-    title: "Auditorium",
-    description:
-      "An air-conditioned venue for conferences, seminars and presentations.",
-  },
-  {
-    title: "Lockers",
-    description: "Secure storage for belongings and confidential documents.",
-  },
-  {
-    title: "Parking",
-    description: "Ample car parking close to your office.",
-  },
-  {
-    title: "Gym",
-    description: "Fitness facilities for your team on campus.",
-  },
-  {
-    title: "Games",
-    description: "Game rooms and a playground.",
-  },
-  {
-    title: "Green campus",
-    description: "A green, pollution-free setting to work in.",
+    group: "To take a break",
+    items: [
+      {
+        title: "Canteen",
+        description: "Fresh meals without leaving the workplace.",
+      },
+      {
+        title: "Gym",
+        description: "Fitness facilities for your team on campus.",
+      },
+      { title: "Games", description: "Game rooms and a playground." },
+      {
+        title: "Green campus",
+        description: "A green, pollution-free setting to work in.",
+      },
+    ],
   },
 ];
 
@@ -80,31 +93,40 @@ export default function WorkuxPage() {
         eyebrow="Workux"
         title="Managed office spaces on a full-service campus"
         actions={
-          <Button asChild>
-            <Link href="/contact?topic=office-space">Book a visit</Link>
-          </Button>
+          <>
+            <Button asChild>
+              <Link href="/contact?topic=office-space">Book a visit</Link>
+            </Button>
+            <Button asChild variant="ghost">
+              <Link href="#facilities">See the facilities</Link>
+            </Button>
+          </>
         }
       >
         Flexible offices for businesses of every size, from 1,000 to 15,000 sq
         ft, with the facilities your team needs on site.
       </PageHero>
-      <section className="bg-surface">
-        <dl className="shell grid grid-cols-2 gap-8 py-12 lg:grid-cols-4 lg:py-16">
-          {figures.map(({ value, label }) => (
-            <div
-              key={label}
-              className="flex flex-col-reverse justify-end border-t border-strong pt-4"
-            >
-              <dt className="mt-1">{label}</dt>
-              <dd className="font-display text-5xl font-semibold leading-none tracking-[-0.04em] text-heading tabular-nums">
-                {value}
-              </dd>
+      <FactRow items={figures} />
+      <Section
+        title="Campus facilities"
+        intro="What is on site, by when you need it."
+        id="facilities"
+      >
+        <div className="grid gap-x-8 gap-y-12 lg:grid-cols-3">
+          {facilities.map(({ group, items }) => (
+            <div key={group} className="border-t border-strong pt-5">
+              <h3 className="text-sub">{group}</h3>
+              <dl className="mt-5 space-y-5 sm:max-lg:grid sm:max-lg:grid-cols-2 sm:max-lg:gap-x-8 sm:max-lg:space-y-0 sm:max-lg:gap-y-5">
+                {items.map(({ title, description }) => (
+                  <div key={title}>
+                    <dt className="font-medium text-heading">{title}</dt>
+                    <dd>{description}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           ))}
-        </dl>
-      </section>
-      <Section title="Campus facilities" id="facilities">
-        <FeatureList items={facilities} columns={3} />
+        </div>
       </Section>
       <CallToAction
         title="Find an office for your team"
