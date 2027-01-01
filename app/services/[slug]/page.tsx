@@ -28,17 +28,8 @@ async function findService(params: Promise<{ slug: string }>) {
 export async function generateMetadata({
   params,
 }: PageProps<"/services/[slug]">) {
-  const { title, tagline, summary, offerings, slug } =
-    await findService(params);
-  const first = offerings
-    .slice(0, 3)
-    .map((offering) => offering.title.toLowerCase())
-    .join(", ");
-  return pageMetadata(
-    `${title}: ${tagline}`,
-    `${summary} Includes ${first} and more, from Technoledge in Greater Noida.`,
-    `/services/${slug}`,
-  );
+  const { search, slug } = await findService(params);
+  return pageMetadata(search.title, search.description, `/services/${slug}`);
 }
 
 export default async function ServicePage({

@@ -7,8 +7,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ...sitePaths,
     ...services.map((service) => `/services/${service.slug}`),
-    ...posts.map((post) => `/blog/${post.slug}`),
   ];
+  const url = (path: string) => new URL(path, site.url).toString();
 
-  return paths.map((path) => ({ url: new URL(path, site.url).toString() }));
+  return [
+    ...paths.map((path) => ({ url: url(path) })),
+    // Only articles record when their text last changed.
+    ...posts.map(({ slug, updated }) => ({
+      url: url(`/blog/${slug}`),
+      lastModified: updated,
+    })),
+  ];
 }

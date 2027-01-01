@@ -5,7 +5,7 @@ import Article from "../components/Article";
 
 export const metadata = pageMetadata(
   "Privacy Policy",
-  "What information this website collects, how we use it and how to contact us about it.",
+  "What information the Technoledge website collects, how we use it, and how to see, correct or delete the details you sent us.",
   "/privacy",
 );
 

@@ -39,7 +39,7 @@ export function PageHero({
     <section className="on-dark overflow-hidden border-b border-band-edge bg-band">
       <div
         className={cn(
-          "shell grid gap-x-12 gap-y-10 py-14 lg:py-20",
+          "shell grid grid-cols-1 gap-x-12 gap-y-10 py-14 lg:py-20",
           image && "items-center lg:grid-cols-12",
           aside && "lg:grid-cols-12",
         )}
@@ -111,7 +111,7 @@ export function Section({
 }) {
   return (
     <section id={id} className={cn("section-y", alt && "bg-surface")}>
-      <div className="shell grid gap-x-8 gap-y-9 lg:grid-cols-12 lg:gap-y-14">
+      <div className="shell grid grid-cols-1 gap-x-8 gap-y-9 lg:grid-cols-12 lg:gap-y-14">
         <div className={split ? "lg:col-span-4" : "max-w-3xl lg:col-span-8"}>
           <h2 className="text-section">{title}</h2>
           {intro && <p className="mt-4 max-w-2xl text-lg sm:mt-5">{intro}</p>}

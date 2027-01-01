@@ -47,7 +47,7 @@ export default function Article({
   });
 
   return (
-    <article className="shell grid gap-x-8 pt-8 pb-16 lg:grid-cols-12 lg:pt-14 lg:pb-24">
+    <article className="shell grid grid-cols-1 gap-x-8 pt-8 pb-16 lg:grid-cols-12 lg:pt-14 lg:pb-24">
       <header className="lg:col-span-9">
         {before}
         <h1 className="mt-4 text-title">{title}</h1>

@@ -77,6 +77,36 @@ const journeys = {
       );
     },
   ],
+  "every stop of the Tab key can be seen": [
+    { ...desktop, reducedMotion: "reduce" },
+    async (page) => {
+      for (const path of ["/", "/courses"]) {
+        await page.goto(path);
+        for (let stop = 0; stop < 200; stop++) {
+          await page.keyboard.press("Tab");
+          const problem = await page.evaluate(() => {
+            const focused = document.activeElement;
+            if (!focused || focused === document.body) return "end";
+            // The label stands in for a radio button that is visually hidden.
+            const shown = focused.closest("label") ?? focused;
+            const style = getComputedStyle(shown);
+            const bar = document.querySelector("header");
+            const box = shown.getBoundingClientRect();
+            const name = focused.textContent.trim().slice(0, 40);
+            if (style.outlineStyle === "none" || style.outlineWidth === "0px")
+              return `${name} shows no focus`;
+            if (
+              !bar.contains(focused) &&
+              box.bottom <= bar.getBoundingClientRect().bottom
+            )
+              return `${name} is behind the header`;
+          });
+          if (problem === "end") break;
+          expect(!problem, `On ${path}, ${problem}`);
+        }
+      }
+    },
+  ],
   "the phone menu opens, holds focus, closes and navigates": [
     phone,
     async (page) => {

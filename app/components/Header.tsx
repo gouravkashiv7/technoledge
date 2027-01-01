@@ -14,7 +14,15 @@ const barLink =
 
 const pagePath = (href: string) => href.split("#")[0];
 
-function DropDown({ item, active }: { item: NavItem; active: boolean }) {
+function DropDown({
+  item,
+  active,
+  pathname,
+}: {
+  item: NavItem;
+  active: boolean;
+  pathname: string;
+}) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLLIElement>(null);
   const panelId = `menu-${item.label.toLowerCase()}`;
@@ -66,10 +74,11 @@ function DropDown({ item, active }: { item: NavItem; active: boolean }) {
             <li key={child.label}>
               <Link
                 href={child.href}
+                aria-current={pathname === child.href ? "page" : undefined}
                 onClick={() => setOpen(false)}
                 className="block rounded-control px-3 py-2.5 transition-colors duration-200 hover:bg-surface"
               >
-                <span className="block text-[0.9375rem] font-medium text-heading">
+                <span className="block text-[0.9375rem] font-medium text-heading in-aria-[current=page]:text-link">
                   {child.label}
                 </span>
                 <span className="block text-sm text-body">{child.note}</span>
@@ -98,7 +107,7 @@ export default function Header() {
 
   useEffect(() => {
     if (!mobileOpen) return;
-    const wide = window.matchMedia("(min-width: 64rem)");
+    const wide = window.matchMedia("(min-width: 72rem)");
     const close = () => setMobileOpen(false);
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
@@ -139,14 +148,15 @@ export default function Header() {
           <Wordmark className="h-[1.625rem] w-auto translate-y-[2px]" />
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center xl:gap-3">
+        <nav aria-label="Main" className="hidden nav:block">
+          <ul className="flex items-center xl:gap-1.5 2xl:gap-3">
             {navigation.map((item) =>
               item.children ? (
                 <DropDown
                   key={item.label}
                   item={item}
                   active={item === current}
+                  pathname={pathname}
                 />
               ) : (
                 <li key={item.label}>
@@ -163,12 +173,9 @@ export default function Header() {
           </ul>
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex xl:gap-3">
+        <div className="hidden items-center gap-2 nav:flex xl:gap-3">
           <ThemeMenu />
-          <Button
-            asChild
-            className="min-h-11 whitespace-nowrap px-4 py-2 xl:px-5"
-          >
+          <Button asChild size="compact">
             <Link href="/contact">Contact us</Link>
           </Button>
         </div>
@@ -180,7 +187,7 @@ export default function Header() {
           aria-controls="mobile-menu"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="-mr-2.5 grid size-11 place-items-center rounded-control text-heading lg:hidden"
+          className="-mr-2.5 grid size-11 place-items-center rounded-control text-heading nav:hidden"
         >
           {mobileOpen ? <CloseIcon /> : <MenuIcon />}
         </button>
@@ -190,7 +197,7 @@ export default function Header() {
         id="mobile-menu"
         aria-label="Main"
         hidden={!mobileOpen}
-        className="shell fixed inset-x-0 bottom-0 top-18 animate-fade overflow-y-auto bg-page pb-10 lg:hidden"
+        className="shell fixed inset-x-0 bottom-0 top-18 animate-fade overflow-y-auto bg-page pb-10 nav:hidden"
       >
         <ul>
           {navigation.map((item) => (
@@ -207,7 +214,10 @@ export default function Header() {
                         <Link
                           href={child.href}
                           onClick={() => setMobileOpen(false)}
-                          className="flex min-h-11 items-center"
+                          aria-current={
+                            pathname === child.href ? "page" : undefined
+                          }
+                          className="flex min-h-11 items-center aria-[current=page]:font-medium aria-[current=page]:text-link"
                         >
                           {child.label}
                         </Link>

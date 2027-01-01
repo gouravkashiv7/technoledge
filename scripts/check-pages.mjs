@@ -11,6 +11,7 @@ await checkSite(3210, async ({ origin, paths, report }) => {
   const ids = new Map();
   const links = new Map();
   const pictures = new Map();
+  const seen = new Map();
 
   for (const path of paths) {
     const response = await fetch(origin + path);
@@ -31,6 +32,44 @@ await checkSite(3210, async ({ origin, paths, report }) => {
     if (!meta("og:image")) report(`${path} has no share image`);
     if (!/<link rel="canonical"/.test(html))
       report(`${path} has no canonical address`);
+    const content = (key) =>
+      attribute(
+        metas.find((tag) => attribute(tag, "name") === key) ?? "",
+        "content",
+      )?.replace(/&#x?[0-9a-f]+;/gi, "'") ?? "";
+    const title = html.match(/<title>([^<]+)/)?.[1].replaceAll("&amp;", "&");
+    const description = content("description");
+    if (title?.length > 65)
+      report(`${path} has a title of ${title.length} characters, over 65`);
+    if (description.length < 70 || description.length > 160)
+      report(
+        `${path} has a description of ${description.length} characters, not 70 to 160`,
+      );
+    for (const text of [title, description]) {
+      if (seen.has(text))
+        report(`${path} and ${seen.get(text)} share "${text.slice(0, 50)}"`);
+      seen.set(text, path);
+    }
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    if (canonical && new URL(canonical).pathname !== path)
+      report(`${path} names ${canonical} as its canonical address`);
+    for (const [, json] of html.matchAll(
+      /<script type="application\/ld\+json">(.*?)<\/script>/gs,
+    )) {
+      try {
+        if (!JSON.parse(json)["@context"])
+          report(`${path} has structured data without a context`);
+      } catch {
+        report(`${path} has structured data that can't be read`);
+      }
+    }
+    const levels = [...html.matchAll(/<h([1-6])[\s>]/g)].map((match) =>
+      Number(match[1]),
+    );
+    levels.forEach((level, i) => {
+      if (i > 0 && level > levels[i - 1] + 1)
+        report(`${path} skips from an h${levels[i - 1]} to an h${level}`);
+    });
     const headings = html.match(/<h1[\s>]/g)?.length ?? 0;
     if (headings !== 1) report(`${path} has ${headings} main headings, not 1`);
 

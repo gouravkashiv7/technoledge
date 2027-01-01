@@ -4,6 +4,8 @@ export interface Service {
   slug: string;
   title: string;
   tagline: string;
+  /** For search results: up to 47 and 155 characters. */
+  search: { title: string; description: string };
   summary: string;
   offerings: Feature[];
   extrasTitle: string;
@@ -31,6 +33,11 @@ export type ServiceGroup = keyof typeof serviceGroups;
 export const services: Service[] = [
   {
     slug: "cloud",
+    search: {
+      title: "Cloud Consulting & Migration Services",
+      description:
+        "Cloud strategy, migration, development and integration, from the first readiness check to ongoing maintenance, on public, private or multicloud.",
+    },
     title: "Cloud services",
     tagline: "Architecture design and implementation",
     summary:
@@ -85,6 +92,11 @@ export const services: Service[] = [
   },
   {
     slug: "salesforce",
+    search: {
+      title: "Salesforce Consulting & Development",
+      description:
+        "Salesforce migration, custom integration, automation and user training, whether you are new to the platform or improving a setup you already use.",
+    },
     title: "Salesforce",
     tagline: "Consulting and development",
     summary:
@@ -136,6 +148,11 @@ export const services: Service[] = [
   },
   {
     slug: "blockchain",
+    search: {
+      title: "Blockchain Consulting & Development",
+      description:
+        "Find out where blockchain is useful for your business. Strategy, audits, security assessment, smart contracts, dApps and private blockchains.",
+    },
     title: "Blockchain",
     tagline: "Consulting and development",
     summary:
@@ -184,6 +201,11 @@ export const services: Service[] = [
   },
   {
     slug: "analytics",
+    search: {
+      title: "Data Analytics & Machine Learning Services",
+      description:
+        "Turn data into decisions with data strategy, quality checks, dashboards, machine learning and connected devices, planned around your use case.",
+    },
     title: "Analytics",
     tagline: "Data science and business intelligence",
     summary:
@@ -233,6 +255,11 @@ export const services: Service[] = [
   },
   {
     slug: "education-software",
+    search: {
+      title: "Education Software & LMS Development",
+      description:
+        "Academic management, learning platforms and education apps that help institutions teach, assess and manage in one place, in the cloud or on site.",
+    },
     title: "Education software",
     tagline: "Learning and academic management",
     summary:
@@ -283,6 +310,11 @@ export const services: Service[] = [
   },
   {
     slug: "product-development",
+    search: {
+      title: "Software Product Development",
+      description:
+        "Take a software product from idea to launch: consulting, design, MVP and SaaS development, custom builds and upgrades that keep it improving.",
+    },
     title: "Product development",
     tagline: "Software product engineering",
     summary:
@@ -331,6 +363,11 @@ export const services: Service[] = [
   },
   {
     slug: "test-automation",
+    search: {
+      title: "Software Testing & Test Automation",
+      description:
+        "Find problems before your users do. Functional, performance, usability, compatibility, manual and automated testing for web, desktop and mobile.",
+    },
     title: "Test automation and quality",
     tagline: "Software testing",
     summary:
@@ -374,6 +411,11 @@ export const services: Service[] = [
   },
   {
     slug: "billing-insurance",
+    search: {
+      title: "Medical Billing & Insurance Support",
+      description:
+        "Reduce paperwork for medical practices: billing and collection, insurance verification, denial management, credentialing and revenue reports.",
+    },
     title: "Billing and insurance",
     tagline: "Medical billing support",
     summary: "Reduce paperwork for medical practices and keep claims moving.",

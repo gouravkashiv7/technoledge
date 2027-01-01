@@ -9,6 +9,12 @@ const widths = [
   1920, 2560,
 ];
 const landscape = { width: 844, height: 390 };
+const textSpacing = `* {
+  line-height: 1.5 !important;
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+p { margin-bottom: 2em !important; }`;
 const lanes = 4;
 
 await checkSite(3211, async ({ origin, paths, report }) => {
@@ -33,6 +39,17 @@ await checkSite(3211, async ({ origin, paths, report }) => {
           for (const problem of await page.evaluate(findProblems))
             report(`${where}: ${problem}`);
           checks++;
+        }
+        if (theme === themes[0]) {
+          // WCAG 1.4.12: visitors can widen the spacing of any text.
+          await page.addStyleTag({ content: textSpacing });
+          for (const width of [320, 1024, 1280]) {
+            await page.setViewportSize({ width, height: 800 });
+            const where = `${path} at ${width}px with wide text spacing`;
+            for (const problem of await page.evaluate(findProblems))
+              report(`${where}: ${problem}`);
+            checks++;
+          }
         }
         for (const src of await page.evaluate(findBrokenPictures))
           report(`${path} has a broken picture: ${src}`);

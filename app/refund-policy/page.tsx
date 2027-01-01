@@ -5,7 +5,7 @@ import Article from "../components/Article";
 
 export const metadata = pageMetadata(
   "Refund Policy",
-  "How cancellations and refunds work for Technoledge training courses and internships.",
+  "How to cancel or reschedule a Technoledge training course or internship, when you receive a refund, and what happens if we cancel a class.",
   "/refund-policy",
 );
 

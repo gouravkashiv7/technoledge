@@ -10,7 +10,7 @@ import Updates from "../components/Updates";
 const linkedIn = site.social[0];
 
 export const metadata = pageMetadata(
-  "Insights",
+  "Insights on Education & Smart Labs",
   "Articles and company updates on education policy, practical learning, smart laboratories and Centres of Excellence from Technoledge.",
   "/blog",
 );

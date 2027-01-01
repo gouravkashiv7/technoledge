@@ -6,7 +6,7 @@ import Article from "../components/Article";
 
 export const metadata = pageMetadata(
   "Terms of Use",
-  "The terms that apply when you use the Technoledge website.",
+  "The terms that apply when you use the Technoledge website: our content, courses, services and jobs, links, availability and liability.",
   "/terms",
 );
 

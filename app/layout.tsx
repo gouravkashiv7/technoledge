@@ -80,6 +80,15 @@ const organisation = {
   sameAs: site.social.map(({ href }) => href),
 };
 
+const website = {
+  "@type": "WebSite",
+  "@id": `${site.url}/#website`,
+  name: site.name,
+  url: site.url,
+  inLanguage: "en-IN",
+  publisher: { "@id": `${site.url}/#organisation` },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -102,7 +111,7 @@ export default function RootLayout({
           <WhatsAppButton />
         </aside>
         <Analytics />
-        <JsonLd data={organisation} />
+        <JsonLd data={{ "@graph": [organisation, website] }} />
       </body>
     </html>
   );

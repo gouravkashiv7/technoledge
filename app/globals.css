@@ -53,6 +53,9 @@
   --shadow-menu: 0 16px 40px -16px
     light-dark(rgb(7 21 37 / 0.25), rgb(0 0 0 / 0.7));
 
+  /* The full menu needs this much room, more when text is enlarged. */
+  --breakpoint-nav: 72rem;
+
   --radius-control: 6px;
   --radius-panel: 8px;
 
@@ -79,23 +82,32 @@
   :root[data-theme="black"] {
     color-scheme: dark;
   }
-  :root[data-theme="black"] {
-    --color-page: #000000;
-    --color-surface: #0b0d10;
-    --color-raised: #121519;
-    --color-field: #000000;
-    --color-selected: #172743;
-    --color-heading: #f5f7fa;
-    --color-body: #b3bac3;
-    --color-line: #272c33;
-    --color-strong: #737d89;
-    --color-control: #737d89;
-    --color-danger-surface: #2b1213;
-    --color-band: #000000;
-    --color-band-raised: #0b0d10;
-    --color-band-text: #b3bac3;
-    --color-band-line: #272c33;
-    --color-band-edge: #272c33;
+  @media screen {
+    :root[data-theme="black"] {
+      --color-page: #000000;
+      --color-surface: #0b0d10;
+      --color-raised: #121519;
+      --color-field: #000000;
+      --color-selected: #172743;
+      --color-heading: #f5f7fa;
+      --color-body: #b3bac3;
+      --color-line: #272c33;
+      --color-strong: #737d89;
+      --color-control: #737d89;
+      --color-danger-surface: #2b1213;
+      --color-band: #000000;
+      --color-band-raised: #0b0d10;
+      --color-band-text: #b3bac3;
+      --color-band-line: #272c33;
+      --color-band-edge: #272c33;
+    }
+  }
+  /* Paper is white, whichever theme is on the screen. */
+  @media print {
+    :root:root,
+    :root:root[data-theme] {
+      color-scheme: light;
+    }
   }
   html {
     background: var(--color-page);
@@ -120,6 +132,8 @@
     font-size: 1rem;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    /* Long addresses wrap when a visitor enlarges or spaces out the text. */
+    overflow-wrap: break-word;
   }
   h1,
   h2,
@@ -140,6 +154,14 @@
   ::selection {
     background: var(--color-action);
     color: #ffffff;
+  }
+  /* High-contrast modes drop background colours, so a choice needs a border. */
+  @media (forced-colors: active) {
+    [aria-pressed="true"],
+    label:has(input[type="radio"]:checked) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
     html {

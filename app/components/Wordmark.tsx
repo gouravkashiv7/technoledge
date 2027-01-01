@@ -227,7 +227,12 @@ export default function Wordmark({
       observer.observe(span);
       signal.addEventListener("abort", () => observer.disconnect());
     };
-    start();
+    // The logo is complete without moving, so the page comes first.
+    const begin = () => {
+      timer = window.setTimeout(start, 1200);
+    };
+    if (document.readyState === "complete") begin();
+    else window.addEventListener("load", begin, { once: true, signal });
 
     return () => {
       stop.abort();
