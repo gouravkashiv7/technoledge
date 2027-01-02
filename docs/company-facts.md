@@ -13,8 +13,19 @@
 | Recruitment service | Workuva, not Workeva (2 January 2027) |
 | Anand Thakur | Founder (2 January 2027) |
 | Dr. Vikas Dhawan | Chief Operating Officer (2 January 2027) |
+| Gourav Kashiv | Software Developer Expert, also responsible for DevOps (2 January 2027) |
 
 This repository is public, so the form inbox address is not written here. Set it as `CONTACT_FORM_TO` in the hosting dashboard. See [forms.md](forms.md).
+
+## From public profiles (2 January 2027)
+
+Not yet confirmed by the owner. Evidence is in [quality/leadership-verification.md](quality/leadership-verification.md).
+
+| Fact | Value |
+|---|---|
+| Dr. Aditi Sharma | Director, Training and Placement, since July 2026 |
+| Gitansh Kumar | IT and Project Lead, since December 2024 |
+| Anand Thakur | Chief Executive Officer since June 2022, by their own profile. The site keeps "Founder" |
 
 ## Taken from the live site
 

@@ -117,8 +117,30 @@ export const milestones: Milestone[] = [
     },
   },
   {
+    year: "2024",
+    title: "Training and careers on campus",
+    text: "Teachers train at IEC College in Greater Noida, and students there build robot cars. Career Carnival is held with St. Bede\u2019s College, Shimla, and ICFAI University Sikkim signs an agreement.",
+    image: {
+      src: "/images/events/iec-robot-cars.webp",
+      alt: "Student teams behind the robot cars they built at IEC College, Greater Noida",
+      width: 1200,
+      height: 465,
+    },
+  },
+  {
+    year: "2025",
+    title: "Agreement with Arni University",
+    text: "The university in Himachal Pradesh signs for skills training, live projects, internships and joint certificates.",
+  },
+  {
     year: "2026",
-    title: "New university agreements",
-    text: "Signs agreements with RIMT University, IEC University and Chhatrapati Shivaji Institute of Technology for centres, joint research and faculty training.",
+    title: "New agreements, and robotics on show",
+    text: "Signs agreements with RIMT University, IEC University and Chhatrapati Shivaji Institute of Technology. Shows a humanoid robot at the Uttar Pradesh International Trade Show, and its robotics, quantum and AI centres at the Telangana Global Summit. Recruiters meet students at IIMT, Greater Noida.",
+    image: {
+      src: "/images/events/iimt-campus-drive-september.webp",
+      alt: "A recruiter speaking to students in a computer room at IIMT, Greater Noida",
+      width: 1200,
+      height: 464,
+    },
   },
 ];

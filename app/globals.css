@@ -1,13 +1,25 @@
 @import "tailwindcss";
 
+/* `dark:` is only for what a colour token can't do, such as swapping an icon. */
+@custom-variant dark {
+  &:where([data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
 @theme inline {
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-geist), system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
-/* Light and dark values side by side. Black is further down. Which one applies
-   follows `color-scheme`, set from the device or from data-theme. */
+/* Light and dark values side by side. Which one applies follows `color-scheme`,
+   set from the device or from data-theme. */
 @theme {
   --color-page: light-dark(#ffffff, #0d1826);
   --color-surface: light-dark(#f4f7fa, #122033);
@@ -29,7 +41,7 @@
   --color-danger: light-dark(#b42318, #ff9d94);
   --color-danger-surface: light-dark(#fef3f2, #3a1a1c);
 
-  /* Bands are dark in every theme: page openings, figures, footer. */
+  /* Bands are dark in both themes: page openings, figures, footer. */
   --color-band: light-dark(#071525, #08111d);
   --color-band-raised: light-dark(#0c2037, #13263f);
   --color-band-text: #a9b8ca;
@@ -78,29 +90,8 @@
   :root[data-theme="light"] {
     color-scheme: light;
   }
-  :root[data-theme="dark"],
-  :root[data-theme="black"] {
+  :root[data-theme="dark"] {
     color-scheme: dark;
-  }
-  @media screen {
-    :root[data-theme="black"] {
-      --color-page: #000000;
-      --color-surface: #0b0d10;
-      --color-raised: #121519;
-      --color-field: #000000;
-      --color-selected: #172743;
-      --color-heading: #f5f7fa;
-      --color-body: #b3bac3;
-      --color-line: #272c33;
-      --color-strong: #737d89;
-      --color-control: #737d89;
-      --color-danger-surface: #2b1213;
-      --color-band: #000000;
-      --color-band-raised: #0b0d10;
-      --color-band-text: #b3bac3;
-      --color-band-line: #272c33;
-      --color-band-edge: #272c33;
-    }
   }
   /* Paper is white, whichever theme is on the screen. */
   @media print {
@@ -212,5 +203,18 @@
 @utility animate-fade {
   @media (prefers-reduced-motion: no-preference) {
     animation: fade 180ms ease-out;
+  }
+}
+
+/* A menu panel comes down from the header. */
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+@utility animate-drop {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: drop 200ms ease-out;
   }
 }

@@ -1,6 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { galleryEvents } from "@/lib/gallery";
 import { clients } from "@/lib/organisations";
+import { founder } from "@/lib/team";
 import { institutionQuotes } from "@/lib/testimonials";
 import Collaborations from "./components/Collaborations";
 import Enquiry from "./components/Enquiry";
@@ -63,7 +66,13 @@ const campus = (title: string) =>
 const evidence = [
   "Centre of Excellence at Vikrant University",
   "Students build robot cars at IEC College",
-  "Career Carnival at St. Bede\u2019s College",
+  "Mega campus placement drive at IIMT",
+].flatMap((title) => campus(title) ?? []);
+
+const latest = [
+  "Telangana Global Summit",
+  "Innofest",
+  "Uttar Pradesh International Trade Show",
 ].flatMap((title) => campus(title) ?? []);
 
 export default function Home() {
@@ -156,15 +165,69 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        <h3 className="mt-14 text-sub lg:mt-16">Recent events</h3>
+        <ul className="mt-6 grid gap-x-8 gap-y-8 md:grid-cols-3">
+          {latest.map((event) => (
+            <li key={event.title}>
+              {event.image && (
+                <Image
+                  src={event.image.src}
+                  alt={event.image.alt}
+                  width={event.image.width}
+                  height={event.image.height}
+                  sizes="(min-width: 88rem) 27rem, (min-width: 48rem) 31vw, 100vw"
+                  className="aspect-4/3 w-full rounded-panel object-cover"
+                />
+              )}
+              <h4 className="mt-4 font-display text-lg font-semibold tracking-[-0.015em] text-balance text-heading">
+                {event.title}
+              </h4>
+              <EventMeta event={event} />
+              <p className="mt-2">{event.description}</p>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section
         title="University agreements"
         intro="What each agreement covers, from joint research to faculty training."
-        action={<TextLink href="/blog#updates">See LinkedIn updates</TextLink>}
+        action={
+          <TextLink href="/gallery#collaborations">See all agreements</TextLink>
+        }
       >
-        <Collaborations />
+        <Collaborations limit={4} />
       </Section>
+
+      <section
+        aria-labelledby="founder-name"
+        className="on-dark border-y border-band-edge bg-band"
+      >
+        <div className="shell grid items-center gap-x-8 gap-y-8 py-14 sm:grid-cols-[14rem_1fr] lg:grid-cols-12 lg:py-20">
+          <Image
+            src={founder.image}
+            alt="Anand Thakur speaking on stage at Innofest, Jaipur"
+            width={420}
+            height={525}
+            sizes="(min-width: 64rem) 25rem, (min-width: 40rem) 14rem, 60vw"
+            className="aspect-square w-full max-w-100 rounded-panel object-cover object-top max-sm:w-3/5 lg:col-span-4"
+          />
+          <div className="lg:col-span-7 lg:col-start-6">
+            <h2 id="founder-name" className="text-title">
+              {founder.name}
+            </h2>
+            <p className="mt-2 text-lg text-white">
+              {founder.role}, Technoledge
+            </p>
+            <p className="mt-6 font-display text-quote tracking-[-0.02em] text-white">
+              {founder.lead}
+            </p>
+            <Button asChild variant="ghost" className="mt-8">
+              <Link href="/about#founder">About our founder</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
 
       <Section title="What institutions say" alt>
         <Quotes items={institutionQuotes} />

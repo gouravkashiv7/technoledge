@@ -1,7 +1,7 @@
 import { chromium, firefox, webkit } from "playwright";
 
-/** The values of `theme` in lib/theme.ts. */
-export const themes = ["light", "dark", "black"];
+/** The themes in lib/theme.ts. */
+export const themes = ["light", "dark"];
 
 // The test for a missing page answers 404 on purpose.
 const expected = /404 \(Not Found\)/;

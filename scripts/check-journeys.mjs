@@ -19,7 +19,7 @@ const theme = (page) =>
       (meta) => !meta.media || matchMedia(meta.media).matches,
     )?.content,
   }));
-const black = "rgb(0, 0, 0)";
+const themeSwitch = (page) => page.getByRole("button", { name: "Dark theme" });
 const navy = "rgb(13, 24, 38)";
 const white = "rgb(255, 255, 255)";
 
@@ -181,13 +181,11 @@ const journeys = {
     desktop,
     async (page) => {
       await page.goto("/");
-      for (const [label, attribute, background, bar] of [
-        ["Dark", "dark", navy, "#0d1826"],
-        ["Black", "black", black, "#000000"],
-        ["Light", "light", white, "#ffffff"],
+      for (const [attribute, background, bar] of [
+        ["dark", navy, "#0d1826"],
+        ["light", white, "#ffffff"],
       ]) {
-        await page.getByRole("button", { name: /^Colour theme/ }).click();
-        await pickTheme(page, label);
+        await themeSwitch(page).click();
         for (const visit of ["choice", "reload", "another page"]) {
           if (visit === "reload") await page.reload();
           if (visit === "another page")
@@ -196,67 +194,51 @@ const journeys = {
           const now = await theme(page);
           expect(
             now.attribute === attribute && now.background === background,
-            `${label} is ${now.attribute}, ${now.background} after ${visit}`,
+            `${attribute} is ${now.attribute}, ${now.background} after ${visit}`,
           );
           await page.waitForLoadState();
           const { bar: found } = await theme(page);
           expect(
             found === bar,
-            `The browser bar is ${found} in ${label} after ${visit}`,
+            `The browser bar is ${found} in ${attribute} after ${visit}`,
           );
         }
       }
     },
   ],
-  "without a choice the theme follows the device": [
+  "without a choice the theme follows the device, and the switch keeps up": [
     { ...desktop, colorScheme: "dark" },
     async (page) => {
       await page.goto("/");
       expect((await theme(page)).background === navy, "Dark is not followed");
+      const pressed = page.getByRole("button", {
+        name: "Dark theme",
+        pressed: true,
+      });
+      await pressed.waitFor();
       await page.emulateMedia({ colorScheme: "light" });
       expect((await theme(page)).background === white, "Light is not followed");
-      await page.getByRole("button", { name: /^Colour theme/ }).click();
-      await pickTheme(page, "Black");
-      expect((await theme(page)).background === black, "Black is not applied");
-      await page.getByRole("button", { name: /^Colour theme/ }).click();
-      await pickTheme(page, "System");
-      const now = await theme(page);
-      expect(
-        now.background === white && now.attribute === undefined,
-        "System does not return to the device theme",
-      );
+      await pressed.waitFor({ state: "detached" });
+      await themeSwitch(page).focus();
+      await page.keyboard.press("Enter");
+      expect((await theme(page)).background === navy, "Dark is not applied");
     },
   ],
-  "the theme menu works with the keyboard": [
+  "a visitor who chose the former Black theme gets Dark": [
     desktop,
     async (page) => {
+      await page.addInitScript(() => localStorage.setItem("theme", "black"));
       await page.goto("/");
-      const button = page.getByRole("button", { name: /^Colour theme/ });
-      await button.focus();
-      await page.keyboard.press("Enter");
-      await page.locator("#theme-menu input:focus").waitFor();
-      for (const expected of ["light", "dark", "black"]) {
-        await page.keyboard.press("ArrowDown");
-        const { attribute } = await theme(page);
-        expect(attribute === expected, `The arrow key chose ${attribute}`);
-      }
-      await page.keyboard.press("Escape");
-      expect(
-        await button.evaluate((node) => node === document.activeElement),
-        "Focus does not return to the theme button",
-      );
+      const { attribute, background } = await theme(page);
+      expect(attribute === "dark" && background === navy, `It is ${attribute}`);
     },
   ],
-  "the phone menu changes the theme too": [
+  "the theme can be changed on a phone": [
     phone,
     async (page) => {
       await page.goto("/");
-      await page.getByRole("button", { name: "Open menu" }).click();
-      await page
-        .locator("#mobile-menu")
-        .getByText("Black", { exact: true })
-        .click();
-      expect((await theme(page)).background === black, "Black is not applied");
+      await themeSwitch(page).click();
+      expect((await theme(page)).background === navy, "Dark is not applied");
     },
   ],
   "the form refuses missing and wrong details": [
@@ -394,6 +376,13 @@ const journeys = {
       await page.getByRole("button", { name: "Lab openings" }).click();
       const some = await photos.count();
       expect(some > 1 && some < all, `Lab openings shows ${some} of ${all}`);
+      const years = page.getByRole("navigation", { name: "Years" });
+      await years.getByRole("link", { name: "2021" }).click();
+      await page.waitForURL("**/gallery#year-2021");
+      expect(
+        (await years.getByRole("link", { name: "2026" }).count()) === 0,
+        "The filter leaves a link to a year with no lab openings",
+      );
       await photos.first().focus();
       await page.keyboard.press("Enter");
       const viewer = page.getByRole("dialog");
@@ -411,6 +400,22 @@ const journeys = {
           .evaluate((node) => node === document.activeElement),
         "Focus does not return to the photo",
       );
+      // An event with several photos shows them one after another.
+      await page.getByRole("button", { name: "All work" }).click();
+      const several = page.getByRole("button", { name: /\d photos$/ }).first();
+      const title = (await several.getAttribute("aria-label")).match(
+        /^Enlarge photo: (.+), \d+ photos$/,
+      )[1];
+      await several.click();
+      const shown = viewer.getByRole("img");
+      const first = await shown.getAttribute("alt");
+      await page.keyboard.press("ArrowRight");
+      await viewer.getByText(title, { exact: true }).waitFor();
+      expect(
+        (await shown.getAttribute("alt")) !== first,
+        "The next photo of the same event does not open",
+      );
+      await page.keyboard.press("Escape");
     },
   ],
   "campus photos change, and technologies open one at a time": [
@@ -467,9 +472,6 @@ const journeys = {
     },
   ],
 };
-
-const pickTheme = (page, label) =>
-  page.locator("#theme-menu").getByText(label, { exact: true }).click();
 
 async function fill(page) {
   await page.getByLabel("First name").fill("Test");

@@ -3,11 +3,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
-  Contrast,
   Maximize2,
   Menu,
-  Monitor,
   Moon,
+  Phone,
   Sun,
   X,
 } from "lucide-react";
@@ -24,7 +23,6 @@ export const Chevron = ({ className }: { className?: string }) => (
 );
 export const MenuIcon = () => <Menu {...props} size={24} />;
 export const CloseIcon = () => <X {...props} size={24} />;
-export const SystemIcon = () => <Monitor {...props} />;
 export const LightIcon = () => <Sun {...props} />;
 export const DarkIcon = () => <Moon {...props} />;
-export const BlackIcon = () => <Contrast {...props} />;
+export const PhoneIcon = () => <Phone {...props} />;

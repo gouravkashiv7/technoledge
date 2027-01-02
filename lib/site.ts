@@ -37,6 +37,8 @@ export interface NavLink {
 
 export interface NavItem extends NavLink {
   children?: NavLink[];
+  /** A photograph from lib/gallery.ts for the panel. */
+  photo?: { src: string; alt: string; caption: string };
 }
 
 /** The main menu. An item with children opens a panel. */
@@ -44,6 +46,12 @@ export const navigation: NavItem[] = [
   {
     label: "Company",
     href: "/about",
+    note: "We have worked with colleges and universities across India since 2010.",
+    photo: {
+      src: "/images/events/telangana-summit-stage.webp",
+      alt: "Dr. Aditi Sharma in front of the Germany and Telangana education stand",
+      caption: "Telangana Global Summit, Hyderabad, 2026",
+    },
     children: [
       {
         label: "About Technoledge",
@@ -76,6 +84,12 @@ export const navigation: NavItem[] = [
   {
     label: "Solutions",
     href: "/services",
+    note: "For institutions that want working labs, and companies that need skills or people.",
+    photo: {
+      src: "/images/events/ngf-lab.webp",
+      alt: "Students at computers watching a trainer in a campus lab",
+      caption: "Campus lab, NGF College, Palwal",
+    },
     children: [
       {
         label: "Smart laboratories",
@@ -110,6 +124,12 @@ export const navigation: NavItem[] = [
   {
     label: "Platforms",
     href: "/workuva",
+    note: "Our services for hiring people and for finding office space.",
+    photo: {
+      src: "/images/events/iimt-placement-interview.webp",
+      alt: "A recruiter interviewing a candidate across a desk",
+      caption: "Campus placement drive, IIMT, 2026",
+    },
     children: [
       {
         label: "Workuva",

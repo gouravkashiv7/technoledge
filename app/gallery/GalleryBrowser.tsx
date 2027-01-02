@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { GalleryEvent } from "@/lib/gallery";
+import type { GalleryEvent, Photo } from "@/lib/gallery";
 import { cn } from "@/lib/utils";
 import EventMeta from "../components/EventMeta";
 import { Arrow, ArrowBack, CloseIcon, ExpandIcon } from "../components/Icons";
@@ -18,7 +18,7 @@ const labels: Record<GalleryEvent["type"], string> = {
 /** Our work by year. Visitors can filter it and open any photograph. */
 export default function GalleryBrowser({ events }: { events: GalleryEvent[] }) {
   const [type, setType] = useState<GalleryEvent["type"]>();
-  const [open, setOpen] = useState<GalleryEvent>();
+  const [open, setOpen] = useState<string>();
 
   const shown = events.filter((event) => !type || event.type === type);
   const years = [...new Set(shown.map(({ date }) => date.slice(0, 4)))].map(
@@ -32,7 +32,13 @@ export default function GalleryBrowser({ events }: { events: GalleryEvent[] }) {
       };
     },
   );
-  const album = years.flatMap(({ pictured }) => pictured);
+  const album = years.flatMap(({ pictured }) =>
+    pictured.flatMap((event) =>
+      [event.image ?? [], event.more ?? []]
+        .flat()
+        .map((photo) => ({ event, photo })),
+    ),
+  );
 
   return (
     <>
@@ -58,10 +64,25 @@ export default function GalleryBrowser({ events }: { events: GalleryEvent[] }) {
       <p aria-live="polite" className="sr-only">
         {shown.length} entries
       </p>
+      <nav aria-label="Years" className="mt-4">
+        <ul className="-mx-2 flex flex-wrap">
+          {years.map(({ year }) => (
+            <li key={year}>
+              <a
+                href={`#year-${year}`}
+                className="inline-flex min-h-11 items-center px-2 font-medium text-link tabular-nums underline-offset-4 hover:underline"
+              >
+                {year}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       {years.map(({ year, pictured, plain }) => (
         <section
           key={year}
+          id={`year-${year}`}
           className="mt-10 grid gap-x-8 gap-y-6 border-t border-line pt-8 lg:mt-14 lg:grid-cols-12 lg:pt-10"
         >
           <h3 className="text-section tabular-nums lg:col-span-2">{year}</h3>
@@ -73,8 +94,8 @@ export default function GalleryBrowser({ events }: { events: GalleryEvent[] }) {
                     {event.image && (
                       <button
                         type="button"
-                        aria-label={`Enlarge photo: ${event.title}`}
-                        onClick={() => setOpen(event)}
+                        aria-label={`Enlarge photo: ${event.title}${event.more ? `, ${event.more.length + 1} photos` : ""}`}
+                        onClick={() => setOpen(event.image?.src)}
                         className="group relative block w-full cursor-zoom-in overflow-hidden rounded-panel"
                       >
                         <Image
@@ -85,6 +106,11 @@ export default function GalleryBrowser({ events }: { events: GalleryEvent[] }) {
                           sizes="(min-width: 80rem) 24rem, (min-width: 64rem) 38vw, (min-width: 40rem) 46vw, 100vw"
                           className="aspect-4/3 w-full object-cover"
                         />
+                        {event.more && (
+                          <span className="absolute bottom-3 left-3 flex h-9 items-center rounded-control bg-scrim/80 px-3 text-sm font-medium text-white">
+                            {event.more.length + 1} photos
+                          </span>
+                        )}
                         <span className="absolute right-3 bottom-3 grid size-9 place-items-center rounded-control bg-scrim/80 text-white transition-colors duration-200 group-hover:bg-scrim">
                           <ExpandIcon />
                         </span>
@@ -113,7 +139,7 @@ export default function GalleryBrowser({ events }: { events: GalleryEvent[] }) {
         </section>
       ))}
       <Viewer
-        event={open}
+        src={open}
         album={album}
         onChange={setOpen}
         onClose={() => setOpen(undefined)}
@@ -145,18 +171,18 @@ function EventText({
 
 /** The browser's own dialog keeps focus inside, closes with Escape and returns focus. */
 function Viewer({
-  event,
+  src,
   album,
   onChange,
   onClose,
 }: {
-  event?: GalleryEvent;
-  album: GalleryEvent[];
-  onChange: (event: GalleryEvent) => void;
+  src?: string;
+  album: { event: GalleryEvent; photo: Photo }[];
+  onChange: (src: string) => void;
   onClose: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const isOpen = event !== undefined;
+  const isOpen = src !== undefined;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -167,10 +193,11 @@ function Viewer({
     };
   }, [isOpen]);
 
-  if (!event?.image) return null;
-  const index = album.indexOf(event);
+  const index = album.findIndex(({ photo }) => photo.src === src);
+  if (index === -1) return null;
+  const { event, photo } = album[index];
   const step = (by: number) =>
-    onChange(album[(index + by + album.length) % album.length]);
+    onChange(album[(index + by + album.length) % album.length].photo.src);
   const control =
     "grid size-11 cursor-pointer place-items-center rounded-control border border-white/40 text-white transition-colors duration-200 hover:bg-white hover:text-scrim focus-visible:outline-white";
 
@@ -206,9 +233,9 @@ function Viewer({
             Loading photo…
           </span>
           <Image
-            key={event.image.src}
-            src={event.image.src}
-            alt={event.image.alt}
+            key={photo.src}
+            src={photo.src}
+            alt={photo.alt}
             fill
             sizes="(min-width: 72rem) 72rem, 100vw"
             className="object-contain"

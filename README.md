@@ -62,7 +62,7 @@ Pictures go in `public/images`. When you add a page, also add its address to `si
 - `components/ui`: buttons and form fields
 - `lib`: content and helper code
 - `public/brand`: logo files, flat and 3D
-- `docs`: [design rules and themes](docs/design.md), [quality reports](docs/quality/README.md), [company facts](docs/company-facts.md), [open items](docs/integration-plan.md) and the [launch checklist](docs/launch.md)
+- `docs`: [design rules and themes](docs/design.md), [quality reports](docs/quality/README.md), [team](docs/quality/team-updates.md), [company facts](docs/company-facts.md), [open items](docs/integration-plan.md) and the [launch checklist](docs/launch.md)
 
 ## Checks before a change goes live
 

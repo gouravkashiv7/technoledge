@@ -40,6 +40,28 @@ export const collaborations: Collaboration[] = [
     },
   },
   {
+    name: "Arni University",
+    place: "Himachal Pradesh",
+    date: "2025-06",
+    description:
+      "An MoU for skills training, workshops led by industry experts, live projects, internships and joint certificates.",
+    source: {
+      label: "Arni University",
+      href: "https://www.linkedin.com/posts/arni-university-590b54210_we-are-pleased-to-share-that-arni-university-activity-7335884103558287360-Xe98",
+    },
+  },
+  {
+    name: "ICFAI University",
+    place: "Sikkim",
+    date: "2024-05",
+    description:
+      "An MoU under the Centre of Excellence for Multidisciplinary Research.",
+    source: {
+      label: "ICFAI University",
+      href: "https://www.iusikkim.edu.in/aboutus/mou",
+    },
+  },
+  {
     name: "Government Engineering College, Ajmer",
     place: "Ajmer, Rajasthan",
     description:

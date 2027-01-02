@@ -1,20 +1,149 @@
+export interface Photo {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface GalleryEvent {
   /** Year and month, as YYYY-MM. */
   date: string;
   title: string;
-  place: string;
+  /** Left out when no source says where it was held. */
+  place?: string;
   type: "Inauguration" | "Placement" | "Training" | "Event";
   description: string;
-  image?: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-  };
+  /** Shown on the page. */
+  image?: Photo;
+  /** Seen after it when the photo is opened. */
+  more?: Photo[];
 }
 
-/** Newest first. Those from 2023 on come from technoledgeindia.com/news/. */
+/**
+ * Newest first. Those from 2023 on come from technoledgeindia.com, or from the
+ * posts listed in docs/quality/gallery-updates.md.
+ */
 export const galleryEvents: GalleryEvent[] = [
+  {
+    date: "2026-12",
+    title: "Telangana Global Summit",
+    image: {
+      src: "/images/events/telangana-summit-stage.webp",
+      alt: "Dr. Aditi Sharma in front of the Germany and Telangana education stand",
+      width: 1200,
+      height: 900,
+    },
+    more: [
+      {
+        src: "/images/events/telangana-summit-stall.webp",
+        alt: "Dr. Aditi Sharma at the QUANTAIBOT stall",
+        width: 900,
+        height: 1200,
+      },
+      {
+        src: "/images/events/telangana-summit-seat.webp",
+        alt: "Dr. Aditi Sharma seated at the Germany and Telangana stand with a QUANTAIBOT brochure",
+        width: 685,
+        height: 1200,
+      },
+      {
+        src: "/images/events/telangana-summit-germany.webp",
+        alt: "Dr. Aditi Sharma with a visitor beside the Germany and Telangana panels",
+        width: 900,
+        height: 1200,
+      },
+      {
+        src: "/images/events/telangana-summit-visitors.webp",
+        alt: "Dr. Aditi Sharma with two visitors at the summit",
+        width: 900,
+        height: 1200,
+      },
+    ],
+    place: "Hyderabad",
+    type: "Event",
+    description:
+      "We showed QUANTAIBOT, our Centre of Excellence offer for humanoid robotics, quantum computing and AI.",
+  },
+  {
+    date: "2026-12",
+    title: "Meetings with institutions in Hyderabad",
+    image: {
+      src: "/images/events/hyderabad-meeting-group.webp",
+      alt: "Six people standing together after the meeting",
+      width: 1200,
+      height: 900,
+    },
+    more: [
+      {
+        src: "/images/events/hyderabad-meeting-presentation.webp",
+        alt: "People around a long table watching a presentation",
+        width: 1200,
+        height: 900,
+      },
+      {
+        src: "/images/events/hyderabad-meeting-discussion.webp",
+        alt: "Anand Thakur showing a laptop screen across the table",
+        width: 855,
+        height: 766,
+      },
+      {
+        src: "/images/events/hyderabad-meeting-table.webp",
+        alt: "People in discussion around a meeting table",
+        width: 1024,
+        height: 890,
+      },
+    ],
+    place: "Hyderabad",
+    type: "Event",
+    description:
+      "We sat down with people from several institutions to share ideas.",
+  },
+  {
+    date: "2026-11",
+    title: "Mega campus placement drive at IIMT",
+    image: {
+      src: "/images/events/iimt-placement-interview.webp",
+      alt: "A recruiter interviewing a candidate across a desk",
+      width: 1200,
+      height: 800,
+    },
+    more: [
+      {
+        src: "/images/events/iimt-placement-queue.webp",
+        alt: "Students waiting in a corridor outside the interview rooms",
+        width: 1200,
+        height: 675,
+      },
+      {
+        src: "/images/events/iimt-placement-recruiter.webp",
+        alt: "A candidate facing a recruiter with a laptop",
+        width: 1200,
+        height: 800,
+      },
+      {
+        src: "/images/events/iimt-placement-desk.webp",
+        alt: "A recruiter and a candidate talking across a desk",
+        width: 1200,
+        height: 800,
+      },
+      {
+        src: "/images/events/iimt-placement-briefing.webp",
+        alt: "Dr. Aditi Sharma speaking to seated students",
+        width: 900,
+        height: 1200,
+      },
+      {
+        src: "/images/events/iimt-placement-banner.webp",
+        alt: "Dr. Aditi Sharma beside the banner for the placement drive",
+        width: 1200,
+        height: 900,
+      },
+    ],
+    place: "Greater Noida",
+    type: "Placement",
+    description:
+      "Candidates met recruiters for interviews at IIMT Group of Colleges. We brought in the employers and the candidates.",
+  },
   {
     date: "2026-10",
     title: "Campus drive at IIMT",
@@ -29,6 +158,149 @@ export const galleryEvents: GalleryEvent[] = [
     description: "Students took part in a recruitment drive on campus.",
   },
   {
+    date: "2026-09",
+    title: "Recruiter talk at IIMT",
+    image: {
+      src: "/images/events/iimt-campus-drive-september.webp",
+      alt: "A recruiter speaking to students in a computer room",
+      width: 1200,
+      height: 464,
+    },
+    place: "Greater Noida",
+    type: "Placement",
+    description: "A recruiter spoke to students at a campus drive.",
+  },
+  {
+    date: "2026-09",
+    title: "Innofest",
+    image: {
+      src: "/images/events/innofest-slide.webp",
+      alt: "Anand Thakur on stage below a slide about the Centre of Excellence",
+      width: 960,
+      height: 750,
+    },
+    more: [
+      {
+        src: "/images/events/innofest-speaker.webp",
+        alt: "Anand Thakur speaking on stage with a microphone",
+        width: 683,
+        height: 1024,
+      },
+      {
+        src: "/images/events/innofest-talk.webp",
+        alt: "Anand Thakur on stage with a microphone and a slide remote",
+        width: 683,
+        height: 1024,
+      },
+      {
+        src: "/images/events/innofest-title.webp",
+        alt: "The Technoledge title slide above the Innofest stage",
+        width: 900,
+        height: 1200,
+      },
+      {
+        src: "/images/events/innofest-audience.webp",
+        alt: "Anand Thakur seated with others in the front row",
+        width: 1024,
+        height: 683,
+      },
+    ],
+    place: "Jaipur",
+    type: "Event",
+    description:
+      "Our founder presented at the two-day innovation event at Rajasthan International Centre.",
+  },
+  {
+    date: "2026-09",
+    title: "Uttar Pradesh International Trade Show",
+    image: {
+      src: "/images/events/trade-show-robot.webp",
+      alt: "Anand Thakur, Dr. Aditi Sharma and four others with a humanoid robot",
+      width: 1200,
+      height: 900,
+    },
+    more: [
+      {
+        src: "/images/events/trade-show-team.webp",
+        alt: "Five people at the Innovation Hub Uttar Pradesh stand",
+        width: 900,
+        height: 1200,
+      },
+      {
+        src: "/images/events/trade-show-stall.webp",
+        alt: "Dr. Aditi Sharma at the university\u2019s Innovation Hub stand",
+        width: 900,
+        height: 1200,
+      },
+    ],
+    place: "Greater Noida",
+    type: "Event",
+    description:
+      "We showed a humanoid robot with Dr. A.P.J. Abdul Kalam Technical University.",
+  },
+  {
+    date: "2026-07",
+    title: "Training and placement agreement with IIMT",
+    image: {
+      src: "/images/events/iimt-agreement.webp",
+      alt: "Dr. Aditi Sharma, Anand Thakur and two others with the agreement papers",
+      width: 1200,
+      height: 611,
+    },
+    place: "Greater Noida",
+    type: "Placement",
+    description: "The agreement covers student readiness and employability.",
+  },
+  {
+    date: "2026-07",
+    title: "Meeting with a German delegation",
+    image: {
+      src: "/images/events/german-visit-meeting.webp",
+      alt: "People seated around a conference table in discussion",
+      width: 1200,
+      height: 800,
+    },
+    more: [
+      {
+        src: "/images/events/german-visit-group.webp",
+        alt: "Dr. Aditi Sharma and Anand Thakur standing with four others",
+        width: 1200,
+        height: 800,
+      },
+    ],
+    type: "Event",
+    description:
+      "We discussed internships, dual degrees and placements in Germany.",
+  },
+  {
+    date: "2026-04",
+    title: "Job fair at RIMT University",
+    image: {
+      src: "/images/events/rimt-job-fair-group.webp",
+      alt: "Students, staff and recruiters outside the administrative block",
+      width: 1200,
+      height: 675,
+    },
+    more: [
+      {
+        src: "/images/events/rimt-job-fair-thanks.webp",
+        alt: "Anand Thakur receiving a memento from the university",
+        width: 866,
+        height: 1200,
+      },
+      {
+        src: "/images/events/rimt-job-fair-recruiter.webp",
+        alt: "A guest receiving a memento from the university",
+        width: 895,
+        height: 1200,
+      },
+    ],
+    place: "Mandi Gobindgarh, Punjab",
+    type: "Placement",
+    description:
+      "We supported the university\u2019s two-day job fair for its students.",
+  },
+  {
     date: "2026-01",
     title: "Lab session at IEC College",
     image: {
@@ -40,6 +312,33 @@ export const galleryEvents: GalleryEvent[] = [
     place: "Greater Noida",
     type: "Training",
     description: "Students at work with a trainer in the campus lab.",
+  },
+  {
+    date: "2025-06",
+    title: "Hospital visit for HIMT pharmacy students",
+    image: {
+      src: "/images/events/himt-hospital-visit.webp",
+      alt: "Students in white coats seated in a training room",
+      width: 1200,
+      height: 540,
+    },
+    more: [
+      {
+        src: "/images/events/himt-hospital-demonstration.webp",
+        alt: "Students gathered around a demonstration",
+        width: 1200,
+        height: 540,
+      },
+      {
+        src: "/images/events/himt-hospital-microscope.webp",
+        alt: "A microscope connected to a screen",
+        width: 1200,
+        height: 540,
+      },
+    ],
+    place: "Gurugram",
+    type: "Training",
+    description: "Final-year B.Pharm students visited Artemis Hospital.",
   },
   {
     date: "2024-12",
@@ -79,6 +378,19 @@ export const galleryEvents: GalleryEvent[] = [
     place: "Shimla",
     type: "Placement",
     description: "A careers event held with the college for its students.",
+  },
+  {
+    date: "2023-11",
+    title: "Student session at St. Bede\u2019s College",
+    image: {
+      src: "/images/events/st-bedes-student-session.webp",
+      alt: "Students filling a college hall, seen from the back",
+      width: 1200,
+      height: 731,
+    },
+    place: "Shimla",
+    type: "Event",
+    description: "A full hall for a session with the college\u2019s students.",
   },
   {
     date: "2023-09",
@@ -203,8 +515,8 @@ export const galleryEvents: GalleryEvent[] = [
     image: {
       src: "/images/events/ngf-lab-opening.webp",
       alt: "Guests cutting a ribbon at the inauguration",
-      width: 600,
-      height: 439,
+      width: 1200,
+      height: 554,
     },
     place: "Palwal, Haryana",
     type: "Inauguration",

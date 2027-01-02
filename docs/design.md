@@ -23,28 +23,37 @@ The name is the logo. The letters are based on Geist SemiBold (SIL Open Font Lic
 
 ## Colour and themes
 
-There are three themes: Light, Dark and Black. The device's setting chooses between Light and Dark until a visitor picks a theme in the header or the phone menu. Black is for OLED screens and is only used when picked.
+There are two themes: Light and Dark. The device's setting decides until a visitor uses the switch in the header.
 
 Tokens are in `app/globals.css`. Use them by purpose and never write a colour into a component.
 
-| Token | Light | Dark | Black | Use |
-|---|---|---|---|---|
-| `page` | `#FFFFFF` | `#0D1826` | `#000000` | Page background |
-| `surface` | `#F4F7FA` | `#122033` | `#0B0D10` | Alternate sections |
-| `raised` | `#FFFFFF` | `#182840` | `#121519` | Menus and the form |
-| `heading` | `#182230` | `#F2F6FB` | `#F5F7FA` | Headings and strong text |
-| `body` | `#4A5868` | `#B4C1D1` | `#B3BAC3` | Body text |
-| `link` | `#0057D9` | `#8DB4FF` | `#8DB4FF` | Links and highlights |
-| `action` | `#0057D9` | `#1F63E0` | `#1F63E0` | Main buttons, always with white text |
-| `line`, `strong`, `control` | | | | Rules, strong rules, form borders |
-| `band`, `band-raised` | `#071525` | `#08111D` | `#000000` | Page openings, figures and footer, dark in every theme |
-| `tile` | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | Behind partner logos, which are drawn for white paper |
-| `brand-red` | `#D5151B` | `#FF5A5F` | `#FF5A5F` | Logo, and the short rule above the homepage title |
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `page` | `#FFFFFF` | `#0D1826` | Page background |
+| `surface` | `#F4F7FA` | `#122033` | Alternate sections |
+| `raised` | `#FFFFFF` | `#182840` | Menus and the form |
+| `heading` | `#182230` | `#F2F6FB` | Headings and strong text |
+| `body` | `#4A5868` | `#B4C1D1` | Body text |
+| `link` | `#0057D9` | `#8DB4FF` | Links and highlights |
+| `action` | `#0057D9` | `#1F63E0` | Main buttons, always with white text |
+| `line`, `strong`, `control` | | | Rules, strong rules, form borders |
+| `band`, `band-raised` | `#071525` | `#08111D` | Page openings, figures and footer, dark in both themes |
+| `tile` | `#FFFFFF` | `#FFFFFF` | Behind partner logos, which are drawn for white paper |
+| `brand-red` | `#D5151B` | `#FF5A5F` | Logo, and the short rule above the homepage title |
 
-- Light and dark values sit side by side as `light-dark(light, dark)`. Black overrides some of them further down. To add a colour, add it there.
+- Light and dark values sit side by side as `light-dark(light, dark)`. To add a colour, add it there. `dark:` classes are only for what a colour can't do, such as the icon in the theme switch.
 - Don't invert photographs or partner logos.
 - Pages print in Light, whatever the screen shows.
-- How it works, and how to add a theme: [quality/theme-system.md](quality/theme-system.md).
+- How it works: [quality/theme-system.md](quality/theme-system.md).
+
+## Header
+
+The logo, then the menu beside it. On the right: the phone number from 1,408 px, the theme switch and "Contact us".
+
+- A blue line under an item marks the current page, the open panel, or the item being pointed at.
+- "Company", "Solutions" and "Platforms" open a panel as wide as the page: what the menu is for, its links in two columns, and one real photo with its place named. The links and photos are in `navigation` in `lib/site.ts`.
+- The background lets a little of the page through as it scrolls.
+- Below 72 rem the same links are in a full-screen menu, which ends with "Contact us" and the phone number.
 
 ## Type
 
@@ -54,9 +63,13 @@ Geist for headings, Inter for text, IBM Plex Mono only for technical labels. Siz
 
 A 12-column grid up to 1,408 px wide. Ruled lists come before cards. Choose the layout for the content: steps when the order matters, a register for dated agreements, a large quote with smaller ones beside it. The full menu needs 1,152 px; below that the phone menu is used. Controls have 6 px corners and pictures 8 px.
 
+## People
+
+The founder has a dark band with a large name. Everyone else is grouped as executive leadership, core team or advisors. Portraits are square. Someone without one gets their initials on a plain tile, never a stock picture. Biographies run below the portrait on phones and tablets, and beside it from 1,024 px.
+
 ## Motion
 
-Sections don't animate as they enter the screen, because half-faded text is hard to read. Menus fade in briefly, and nothing moves for visitors who ask for reduced motion. Visitors control the campus photographs with previous and next buttons.
+Sections don't animate as they enter the screen, because half-faded text is hard to read. Menu panels come down from the header briefly, and nothing moves for visitors who ask for reduced motion. Visitors control the campus photographs with previous and next buttons.
 
 ## Lab images
 

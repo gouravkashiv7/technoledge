@@ -6,16 +6,16 @@ import { useState } from "react";
 
 const photos = [
   {
-    file: "iec-lab-opening",
-    alt: "Guests at the opening of the Centre of Excellence in the computer lab",
-    campus: "IEC Group of Institutions",
-    caption: "Centre opening, Greater Noida, 2022",
-  },
-  {
     file: "iec-college-lab",
     alt: "Students in uniform at computers in a full campus lab",
     campus: "IEC College",
     caption: "Students in the campus lab, Greater Noida, 2026",
+  },
+  {
+    file: "iec-lab-opening",
+    alt: "Guests at the opening of the Centre of Excellence in the computer lab",
+    campus: "IEC Group of Institutions",
+    caption: "Centre opening, Greater Noida, 2022",
   },
   {
     file: "solar-training",

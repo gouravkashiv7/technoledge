@@ -1,16 +1,13 @@
-/** What a visitor can choose. "system" follows the device and is the default. */
-export const themeChoices = ["system", "light", "dark", "black"] as const;
-export type ThemeChoice = (typeof themeChoices)[number];
-
 /** The colour of the browser's own bars. Matches --color-page in globals.css. */
 export const themeColors = {
   light: "#ffffff",
   dark: "#0d1826",
-  black: "#000000",
 } as const;
+export type Theme = keyof typeof themeColors;
 
 const KEY = "theme";
 const CHANGED = "themechange";
+const DEVICE = "(prefers-color-scheme: dark)";
 
 /**
  * Sets the theme on the page. Browsers use the first matching theme-color, so
@@ -37,40 +34,44 @@ function paint(choice: string, colors: Record<string, string>) {
 
 /**
  * Runs before the page is drawn, so a saved theme never flashes. Without a
- * saved theme the style sheet follows the device.
+ * saved theme the style sheet follows the device. An earlier version of the
+ * site also had a Black theme: visitors who chose it now get Dark.
  */
-export const themeScript = `try{(${paint})(localStorage.getItem("${KEY}")||"",${JSON.stringify(themeColors)})}catch(e){}`;
+export const themeScript = `try{(${paint})((localStorage.getItem("${KEY}")||"").replace("black","dark"),${JSON.stringify(themeColors)})}catch(e){}`;
 
-export function readTheme(): ThemeChoice {
-  const value = document.documentElement.dataset.theme;
-  return themeChoices.find((choice) => choice === value) ?? "system";
+/** The theme on the screen, whether chosen or taken from the device. */
+export function readTheme(): Theme {
+  const chosen = document.documentElement.dataset.theme;
+  if (chosen) return chosen === "dark" ? "dark" : "light";
+  return window.matchMedia(DEVICE).matches ? "dark" : "light";
 }
 
-function show(choice: ThemeChoice) {
+function show(choice: string) {
   paint(choice, themeColors);
   window.dispatchEvent(new Event(CHANGED));
 }
 
-export function saveTheme(choice: ThemeChoice) {
+export function saveTheme(choice: Theme) {
   try {
-    if (choice === "system") localStorage.removeItem(KEY);
-    else localStorage.setItem(KEY, choice);
+    localStorage.setItem(KEY, choice);
   } catch {
     // Storage can be blocked. The choice then lasts until the next page load.
   }
   show(choice);
 }
 
-/** Calls back when the theme changes here or in another tab. */
+/** Calls back when the theme changes here, in another tab or on the device. */
 export function watchTheme(onChange: () => void) {
+  const device = window.matchMedia(DEVICE);
   const onStorage = (event: StorageEvent) => {
-    if (event.key !== KEY && event.key !== null) return;
-    show(themeChoices.find((choice) => choice === event.newValue) ?? "system");
+    if (event.key === KEY || event.key === null) show(event.newValue ?? "");
   };
   window.addEventListener(CHANGED, onChange);
   window.addEventListener("storage", onStorage);
+  device.addEventListener("change", onChange);
   return () => {
     window.removeEventListener(CHANGED, onChange);
     window.removeEventListener("storage", onStorage);
+    device.removeEventListener("change", onChange);
   };
 }

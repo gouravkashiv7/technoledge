@@ -1,6 +1,6 @@
 # Technoledge content and SEO audit
 
-> A record of 30 December 2026. For the current state see [quality/seo-report.md](quality/seo-report.md).
+> A record of 30 December 2026. For the current state see [quality/seo-report.md](quality/seo-report.md). On 2 January 2027 the founder's search data gained a LinkedIn link, and no title, description or address changed.
 
 30 December 2026 · Baseline at `b9dcbe6`
 

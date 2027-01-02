@@ -26,7 +26,7 @@ export default function GalleryPage() {
       </PageHero>
       <Section
         title="University agreements"
-        intro="Signed agreements, and what each one covers."
+        intro="Signed agreements, and what each one covers. A centre appears under our work by year once it has opened."
         id="collaborations"
       >
         <Collaborations />

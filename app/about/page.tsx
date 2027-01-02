@@ -220,7 +220,7 @@ export default function AboutPage() {
 
       <Section
         title="Leadership and team"
-        intro="The people who run our laboratories, technology and partnerships, and the advisors who guide them."
+        intro="The people who run our laboratories, technology, training and placements, and the advisors who guide them."
         id="team"
         alt
       >
@@ -304,6 +304,7 @@ export default function AboutPage() {
               name: founder.name,
               jobTitle: founder.role,
               image: site.url + founder.image,
+              sameAs: founder.linkedin,
               worksFor: { "@id": `${site.url}/#organisation` },
             },
           },

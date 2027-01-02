@@ -1,5 +1,7 @@
 # Leadership research
 
+> LinkedIn profiles were opened a day later. See [leadership-verification.md](leadership-verification.md), which is more current.
+
 Researched on 1 January 2027. "Opened" means the page itself was read. "Search excerpt" means only a search result was seen, so the wording may not be exact.
 
 > On 2 January 2027 the owner confirmed the published titles: Anand Thakur as Founder and Dr. Vikas Dhawan as Chief Operating Officer. The notes below record the research before that.

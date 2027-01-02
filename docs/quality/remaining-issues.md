@@ -17,7 +17,8 @@
 | 1 | **Figures and office address.** This site says 24+ centres, 10,800+ trained, 200+ partners and Knowledge Park I. The site it replaces says 40+, 1,00,000+, 750+ and Knowledge Park III. [Table](../company-facts.md#conflicts-with-technoledgeindiacom-on-1-january-2027) | Visitors need the right address, and the public figures would drop after the move |
 | 2 | Founder's message, education, earlier career, and a portrait wider than 400 px | Nothing else could be sourced |
 | 3 | Workuva: who pays for training and lodging? Workux: where is the campus? | Both read as incomplete claims |
-| 4 | Legal review of the three policies | Unchanged from before |
+| 4 | **Team.** Are Rehan Haque, Satyanshu Srivastava, Shweta Jha, Dr. Sandeep Inamdar and GN Wang still in these roles, and who else should be listed? The owner is checking with the company | They stay as they are until then |
+| 5 | Legal review of the three policies | Unchanged from before |
 
 ## Not tested
 
