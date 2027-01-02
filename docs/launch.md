@@ -1,6 +1,6 @@
 # Launch checklist
 
-> On 1 January 2027 the domain already served a newer website that is not built from this repository. Settle which site should be live, and the [conflicting facts](company-facts.md), before following this list. Its addresses, such as `/about/` and `/centres-of-excellence/robotics/`, would also need redirects.
+> The domain now serves a newer website that is not built from this repository. The owner decided on 2 January 2027 that this site will replace it, and that the other site's addresses don't need redirects. Confirm the [figures and address](company-facts.md) before moving the domain.
 
 ## Before moving the domain
 

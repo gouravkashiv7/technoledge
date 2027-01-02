@@ -4,14 +4,14 @@
 
 ## Status: READY WITH DOCUMENTED LIMITATIONS
 
-The code is ready. Before it replaces anything at technoledgeindia.com, the owner has to settle one thing: **that address already serves a different, newer website whose figures, office address and product name disagree with this one.** See [remaining-issues.md](remaining-issues.md).
+The site is live at its Vercel address. On 2 January 2027 the owner confirmed that it will replace the one at technoledgeindia.com. Before the domain moves, the figures and the office address need a yes. See [remaining-issues.md](remaining-issues.md).
 
 | | |
 |---|---|
 | Iterations | 8, after a baseline |
 | Pages | 26: 25 in the sitemap and the missing page. All opened and looked at |
 | Problems fixed | 176 axe reports, and about 60 other fixes and improvements listed in the iteration reports |
-| Pushed or deployed | No |
+| Deployed | On Vercel, from `main`, on 1 January 2027 |
 
 ## Before and after
 
@@ -54,9 +54,9 @@ The code is ready. Before it replaces anything at technoledgeindia.com, the owne
 | The form sent through a local test mail server, with a CV | PASS |
 | Screen readers, Safari, real phones, a real enquiry, field speed | NOT TESTED |
 
-## For the owner to confirm
+## Confirmed by the owner
 
-Anand Thakur is shown as **Founder**. The title of chief executive could not be confirmed and was left out. Dr. Vikas Dhawan's post, and the new wording, also need a yes. Sources: [leadership-research.md](leadership-research.md), [content-audit.md](content-audit.md).
+On 2 January 2027: the titles of Anand Thakur (Founder) and Dr. Vikas Dhawan (Chief Operating Officer), the new wording, the photographs, and the name Workuva. Sources: [leadership-research.md](leadership-research.md), [content-audit.md](content-audit.md).
 
 ## Evidence
 

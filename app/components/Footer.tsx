@@ -25,7 +25,7 @@ const columns = [
         href: "/centre-of-excellence#career-development",
       },
       { label: "Training", href: "/courses" },
-      { label: "Workeva recruitment", href: "/workeva" },
+      { label: "Workuva recruitment", href: "/workuva" },
       { label: "Workux offices", href: "/workux" },
     ],
   },

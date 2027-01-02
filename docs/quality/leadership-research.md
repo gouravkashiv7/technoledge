@@ -2,6 +2,8 @@
 
 Researched on 1 January 2027. "Opened" means the page itself was read. "Search excerpt" means only a search result was seen, so the wording may not be exact.
 
+> On 2 January 2027 the owner confirmed the published titles: Anand Thakur as Founder and Dr. Vikas Dhawan as Chief Operating Officer. The notes below record the research before that.
+
 ## Who is the chief executive?
 
 **Not confirmed, so the site says "Founder".** Every source supports "Founder", and no company page or institution that could be opened names a chief executive. The evidence for "CEO" points to Anand Thakur, but it is a LinkedIn profile that could not be opened, one promotional article and business directories. GN Wang is CEO of Hans Robot, a different company.

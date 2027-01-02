@@ -39,8 +39,8 @@ const work = [
   },
   {
     title: "Recruitment",
-    text: "Assessment, training and campus drives through Workeva",
-    href: "/workeva",
+    text: "Assessment, training and campus drives through Workuva",
+    href: "/workuva",
   },
   {
     title: "Technology services",

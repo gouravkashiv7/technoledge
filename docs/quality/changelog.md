@@ -1,5 +1,7 @@
 # Changelog
 
+2 January 2027: Workeva renamed Workuva, and its page moved from `/workeva` to `/workuva`.
+
 1 January 2027, from commit `2296411`. Each iteration report has the detail.
 
 **Added**

@@ -24,7 +24,7 @@ Phone pages became shorter through the footer, and longer where content was adde
 | `/centre-of-excellence` | 9,852 → 10,423 | 6,414 → 6,871 |
 | `/courses` | 10,324 → 9,617 | 5,699 → 5,657 |
 | `/services` | 4,498 → 4,890 | 2,999 → 3,450 |
-| `/workeva` | 7,300 → 7,023 | 4,641 → 5,065 |
+| `/workuva`, measured as `/workeva` | 7,300 → 7,023 | 4,641 → 5,065 |
 | `/workux` | 4,959 → 4,123 | 2,670 → 2,576 |
 | `/gallery` | 13,862 → 16,849 | 7,497 → 8,654 |
 | `/careers` | 4,223 → 4,721 | 2,636 → 3,125 |

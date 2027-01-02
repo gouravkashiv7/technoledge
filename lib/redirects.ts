@@ -1,4 +1,4 @@
-/** Page addresses on the old site, and where each one lives now. */
+/** Earlier page addresses, and where each one lives now. */
 export const oldPages: Record<string, string> = {
   "index.html": "/",
   "aboutmain.html": "/about",
@@ -6,7 +6,9 @@ export const oldPages: Record<string, string> = {
   "COE.html": "/centre-of-excellence",
   "PBL.html": "/courses",
   "more-courses.html": "/courses#catalogue",
-  "Workeva.html": "/workeva",
+  "Workeva.html": "/workuva",
+  // The service was called Workeva until January 2027.
+  workeva: "/workuva",
   "workux.html": "/workux",
   "galleryTech.html": "/gallery",
   "Apply for jobs.html": "/careers",

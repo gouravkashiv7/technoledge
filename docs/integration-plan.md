@@ -17,7 +17,7 @@ Move the live site's content into this repo. The design is described in [design.
 | `/about` | `aboutmain.html`, `infinite-team.html` |
 | `/centre-of-excellence` | `COE.html` |
 | `/courses` | `PBL.html`, `more-courses.html` |
-| `/workeva` | `Workeva.html` |
+| `/workuva` (earlier `/workeva`) | `Workeva.html` |
 | `/workux` | `workux.html` |
 | `/contact` | `contact page.html` |
 
@@ -65,7 +65,7 @@ Follow [launch.md](launch.md) to move the domain.
 - **Institutions and clients:** confirm that each logo reflects real work, especially IIT Delhi, IIT Madras and NIT Tiruchirappalli.
 - **Photos of real equipment:** the robotic arm, printer and electronics pictures are concept renders and are labelled as such. Replace them with photographs of your own labs when you have them.
 - **Staff links on the old site:** `login.html` and webmail (`technoledgeindia.com:2096`) are not on this site. Tell staff the new webmail address before moving the domain.
-- **Phase 2 details to confirm as current:** the team list and roles, Workux facility figures, Workeva's free training with food and lodging, and no fee for employers.
+- **Phase 2 details to confirm as current:** the team list and roles, Workux facility figures, Workuva's free training with food and lodging, and no fee for employers.
 
 ## Content left out on purpose
 

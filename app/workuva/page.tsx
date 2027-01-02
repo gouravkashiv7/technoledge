@@ -16,9 +16,9 @@ import {
 } from "../components/PageSections";
 
 export const metadata = pageMetadata(
-  "Workeva Recruitment & Campus Hiring",
-  "Workeva connects employers with screened and trained candidates through assessments, upskilling and campus placement drives in ten Indian cities.",
-  "/workeva",
+  "Workuva Recruitment & Campus Hiring",
+  "Workuva connects employers with screened and trained candidates through assessments, upskilling and campus placement drives in ten Indian cities.",
+  "/workuva",
 );
 
 const process = [
@@ -88,11 +88,11 @@ const cities = [
   "Jaipur",
 ];
 
-export default function WorkevaPage() {
+export default function WorkuvaPage() {
   return (
     <>
       <PageHero
-        eyebrow="Workeva"
+        eyebrow="Workuva"
         title="Talent acquisition and recruitment"
         image={{
           src: "/images/events/rit-campus-drive.webp",
@@ -109,7 +109,7 @@ export default function WorkevaPage() {
           </>
         }
       >
-        Workeva connects employers and candidates through a community of over 50
+        Workuva connects employers and candidates through a community of over 50
         HR experts, with screening, assessment and training before joining.
       </PageHero>
       <FactRow items={facts} />
@@ -136,7 +136,7 @@ export default function WorkevaPage() {
         />
       </Section>
       <CallToAction
-        title="Hire with Workeva"
+        title="Hire with Workuva"
         href="/contact?topic=hiring"
         text="Tell us about the roles, skills and locations you need."
         label="Discuss your vacancies"

@@ -3,7 +3,7 @@ export const enquiryTopics = [
   { value: "centre-of-excellence", label: "Centre of Excellence" },
   { value: "courses", label: "Course registration" },
   { value: "it-services", label: "IT services" },
-  { value: "hiring", label: "Hire through Workeva" },
+  { value: "hiring", label: "Hire through Workuva" },
   { value: "job-application", label: "Job application" },
   { value: "office-space", label: "Workux office space" },
 ] as const;

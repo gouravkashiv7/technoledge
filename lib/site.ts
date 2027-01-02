@@ -89,7 +89,7 @@ export const navigation: NavItem[] = [
       },
       {
         label: "Recruitment",
-        href: "/workeva",
+        href: "/workuva",
         note: "Hiring and campus drives",
       },
       {
@@ -109,11 +109,11 @@ export const navigation: NavItem[] = [
   { label: "Our work", href: "/gallery" },
   {
     label: "Platforms",
-    href: "/workeva",
+    href: "/workuva",
     children: [
       {
-        label: "Workeva",
-        href: "/workeva",
+        label: "Workuva",
+        href: "/workuva",
         note: "Recruitment and assessment",
       },
       { label: "Workux", href: "/workux", note: "Managed office spaces" },
@@ -128,7 +128,7 @@ export const sitePaths = [
   "/centre-of-excellence",
   "/courses",
   "/services",
-  "/workeva",
+  "/workuva",
   "/workux",
   "/gallery",
   "/careers",

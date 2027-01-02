@@ -27,8 +27,8 @@ const places = [
   },
   {
     label: "Recruitment",
-    text: "Hiring and campus drives with Workeva",
-    href: "/workeva",
+    text: "Hiring and campus drives with Workuva",
+    href: "/workuva",
   },
   {
     label: "About Technoledge",

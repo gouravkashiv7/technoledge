@@ -60,7 +60,7 @@ const areas = [
   },
   {
     title: "Recruitment",
-    description: "Screen, assess and prepare candidates through Workeva.",
+    description: "Screen, assess and prepare candidates through Workuva.",
   },
   {
     title: "Partnerships",

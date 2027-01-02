@@ -25,7 +25,7 @@ const stages = [
   {
     title: "Industry projects and placements",
     text: "Companies bring problems to student teams and meet candidates through internships and campus recruitment drives.",
-    href: "/workeva",
+    href: "/workuva",
     link: "How campus recruitment works",
   },
 ];
@@ -46,7 +46,7 @@ const services = [
   {
     title: "Talent acquisition",
     text: "Screened and assessed candidates, pool campus drives with academic partners, and role-based training before joining.",
-    href: "/workeva",
+    href: "/workuva",
     link: "Recruitment services",
   },
   {

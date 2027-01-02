@@ -10,6 +10,9 @@
 | Domain | technoledgeindia.com (the site is served from `www.`) |
 | Reuse of photos, logos and testimonials | Permitted |
 | Form submissions | Go to the owner's chosen inbox |
+| Recruitment service | Workuva, not Workeva (2 January 2027) |
+| Anand Thakur | Founder (2 January 2027) |
+| Dr. Vikas Dhawan | Chief Operating Officer (2 January 2027) |
 
 This repository is public, so the form inbox address is not written here. Set it as `CONTACT_FORM_TO` in the hosting dashboard. See [forms.md](forms.md).
 
@@ -34,7 +37,7 @@ This repository is public, so the form inbox address is not written here. Set it
 
 ## Conflicts with technoledgeindia.com on 1 January 2027
 
-The domain now serves a newer website, last changed on 31 December 2026, which is not built from this repository. This site keeps the figures the owner confirmed on 28 December 2026. **The owner needs to decide which set is right.**
+The domain now serves a newer website, last changed on 31 December 2026, which is not built from this repository. This site keeps the figures the owner confirmed on 28 December 2026. On 2 January 2027 the owner said that the newer website will be taken down and this one will replace it. **The figures and the office address still need a yes.**
 
 | Fact | This site | technoledgeindia.com |
 |---|---|---|
@@ -42,6 +45,5 @@ The domain now serves a newer website, last changed on 31 December 2026, which i
 | People trained | 10,800+ candidates | 1,00,000+ students |
 | Partners | 200+ corporate partners | 750+ recruitment partners |
 | Office | Plot No. 4, Knowledge Park I, Greater Noida | IIMT Incubation, 19 and 20, Knowledge Park III, Greater Noida, and 1271, Kalkaji, New Delhi |
-| Recruitment service | Workeva | Workuva |
 
 Taken from that website and used here: the vision, mission and values, the company number (CIN), what each side brings to a centre, and dated events and photographs from 2023 to 2026. Sources are in [quality/content-audit.md](quality/content-audit.md). The CIN shows that Technoledge Eduresearch Pvt. Ltd. was incorporated in 2022, so don't write that this company was incorporated in 2010.

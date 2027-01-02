@@ -39,5 +39,5 @@
 
 ## Open
 
-- technoledgeindia.com serves a different website. Until that is settled, canonical addresses such as `/centre-of-excellence` point to pages that don't exist there. See [remaining-issues.md](remaining-issues.md).
+- technoledgeindia.com still serves a different website, so canonical addresses such as `/centre-of-excellence` answer 404 there until the domain moves here.
 - One share image serves every page.

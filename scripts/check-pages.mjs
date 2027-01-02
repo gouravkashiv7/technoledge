@@ -108,7 +108,7 @@ await checkSite(3210, async ({ origin, paths, report }) => {
   }
 
   const redirects = readFileSync("lib/redirects.ts", "utf8").matchAll(
-    /"([^"]+\.html)": "([^"]+)"/g,
+    /^ {2}"?([^":/\n]+)"?: "([^"]+)"/gm,
   );
   let redirectCount = 0;
   for (const [, page, destination] of redirects) {

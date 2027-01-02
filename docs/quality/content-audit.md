@@ -1,18 +1,18 @@
 # Content audit
 
-1 January 2027. Facts the owner confirmed are in [company-facts.md](../company-facts.md), and claims about people in [leadership-research.md](leadership-research.md).
+Written on 1 January 2027. Facts the owner confirmed are in [company-facts.md](../company-facts.md), and claims about people in [leadership-research.md](leadership-research.md).
 
-## Needs a decision from the owner
+## Approved by the owner on 2 January 2027
 
-1. **Which website is live?** technoledgeindia.com now serves a newer site that is not built from this repository. Its figures, address and the name of the recruitment service differ. The table is in [company-facts.md](../company-facts.md#conflicts-with-technoledgeindiacom-on-1-january-2027).
-2. **Vision, mission and values** were replaced with the ones on technoledgeindia.com/about/, which the company published more recently. One mission line, "Simplify", about free ERP software, was left out because this site doesn't describe the ERP. The earlier text:
+1. **Vision, mission and values** were replaced with the ones on technoledgeindia.com/about/, which the company published more recently. One mission line, "Simplify", about free ERP software, was left out because this site doesn't describe the ERP. The earlier text:
    - Vision: "Build strong customer relationships through service with integrity, honesty and fairness, while respecting deadlines and budgets."
    - Mission: "Deliver work that is agile, on time, high in quality and cost-effective, supported by a team that keeps learning."
    - Culture: "We value capable, forward-looking self-starters, and we recognise the talent that helps us achieve shared goals."
-3. **New wording to approve:** the three paragraphs under "What we do, and why" on About, and the four areas on Careers. They describe services already on the site and add no figures.
-4. **Articles:** each of the three gained a practical section. Please approve them along with the originals.
-5. **Workeva:** who pays for the free training and lodging, and do candidates ever pay? Next to a fraud notice, this should be stated.
-6. **Workux:** the campus address and real photographs. 12 workspaces beside 30+ companies also needs a word of explanation.
+2. **New wording:** the three paragraphs under "What we do, and why" on About, and the four areas on Careers. They describe services already on the site and add no figures.
+3. **Articles:** each of the three gained a practical section.
+4. **Photographs** from technoledgeindia.com.
+
+Still open: [remaining-issues.md](remaining-issues.md).
 
 ## New content and where it came from
 
@@ -30,6 +30,7 @@ The company's news page also lists a centre at Jaipur Engineering College. It wa
 
 ## Corrections
 
+- Workeva is now Workuva, and its page moved to `/workuva`. The earlier address leads there
 - "Passes 24 centres" removed from 2021, because the total is still given as 24+ after later openings
 - "Centres we have opened" is now "Some of the centres we have opened", because it lists 10
 - Course notes such as "Comprehensive" and "Complete" removed. Levels now read "Advanced level"

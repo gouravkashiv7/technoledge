@@ -1,6 +1,6 @@
 # Route inventory
 
-1 January 2027. Routes were found in the App Router folders, `lib/services.ts`, `lib/posts.ts`, the sitemap, the menus, and every link on every page. Nothing was found outside the sitemap except the missing page, and no link leads to an unknown page.
+1 January 2027, updated on 2 January for the move to `/workuva`. Routes were found in the App Router folders, `lib/services.ts`, `lib/posts.ts`, the sitemap, the menus, and every link on every page. Nothing was found outside the sitemap except the missing page, and no link leads to an unknown page.
 
 **What a PASS means.** Mobile, tablet, desktop and the three themes: no problem found by `check:layout` at 17 sizes and by `check:access`, and every page was also looked at in its final state at 1,440 px in at least one theme (About at 820 px). Not every page was looked at in every combination: [visual-review.md](visual-review.md) says what was. Performance is the Lighthouse score on phone / desktop.
 
@@ -11,7 +11,7 @@
 | `/centre-of-excellence` | `app/centre-of-excellence/page.tsx` | PASS | PASS | PASS | PASS | PASS | PASS | PASS 100 / 100 | PASS | PASS | PASS |
 | `/courses` | `app/courses/page.tsx` | PASS | PASS | PASS | PASS | PASS | PASS | PASS 100 / 100 | PASS | PASS | PASS |
 | `/services` | `app/services/page.tsx` | PASS | PASS | PASS | PASS | PASS | PASS | PASS 100 / 100 | PASS | PASS | PASS |
-| `/workeva` | `app/workeva/page.tsx` | PASS | PASS | PASS | PASS | PASS | PASS | PASS 100 / 100 | PASS | PASS | PASS |
+| `/workuva` | `app/workuva/page.tsx` | PASS | PASS | PASS | PASS | PASS | PASS | PASS 100 / 100 | PASS | PASS | PASS |
 | `/workux` | `app/workux/page.tsx` | PASS | PASS | PASS | PASS | PASS | PASS | PASS 100 / 100 | PASS | PASS | PASS |
 | `/gallery` | `app/gallery/page.tsx` | PASS | PASS | PASS | PASS | PASS | PASS | PASS 100 / 100 | PASS | PASS | PASS |
 | `/careers` | `app/careers/page.tsx` | PASS | PASS | PASS | PASS | PASS | PASS | PASS 100 / 100 | PASS | PASS | PASS |
@@ -37,6 +37,6 @@
 
 | Address | Status |
 |---|---|
-| 30 addresses from the earlier website, in `lib/redirects.ts` | PASS: each answers 308 and leads to a page that exists |
+| 30 addresses from the earlier website, and `/workeva`, in `lib/redirects.ts` | PASS: each answers 308 and leads to a page that exists |
 | `/sitemap.xml`, `/robots.txt`, icons, share image | PASS |
-| The newer pages on technoledgeindia.com, such as `/centres-of-excellence/robotics/` | NOT APPLICABLE: they belong to another website. See [remaining-issues.md](remaining-issues.md) |
+| The pages of the website at technoledgeindia.com today | NOT APPLICABLE: the owner decided that they don't need redirects |
