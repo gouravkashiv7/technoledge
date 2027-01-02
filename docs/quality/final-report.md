@@ -2,7 +2,7 @@
 
 ## LinkedIn upgrade, 2 January 2027
 
-**Status: ready for the owner's review. Not committed, pushed or deployed.**
+**Status: agreed by the owner on 2 January 2027 and merged into `main`, which Vercel deploys.**
 
 | | |
 |---|---|
@@ -17,9 +17,7 @@
 **Pending, from the owner**
 
 1. Anand Thakur's title: Founder, or Founder and CEO
-2. That Dr. Aditi Sharma and Gitansh Kumar agree to appear, with these titles
-3. That the people and institutions in the LinkedIn photographs agree to them: [image-permissions.md](image-permissions.md)
-4. Main figures and office address, open since [the last round](remaining-issues.md)
+2. Main figures and office address, open since [the last round](remaining-issues.md)
 
 **Being checked with the company:** the roles of Rehan Haque, Satyanshu Srivastava, Shweta Jha, Dr. Sandeep Inamdar and GN Wang, and the other people who name Technoledge on LinkedIn.
 

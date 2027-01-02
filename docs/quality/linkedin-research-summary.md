@@ -15,7 +15,7 @@ LinkedIn shows ages such as "3mo" and hides the address of most posts. Dates bel
 
 ## Events
 
-The owner asked for the photographs in Anand's and Aditi's posts on 2 January 2027. Which were used, and what to confirm first: [image-permissions.md](image-permissions.md).
+The owner asked for the photographs in Anand's and Aditi's posts on 2 January 2027. Which were used, and whose they are: [image-permissions.md](image-permissions.md).
 
 | Date | Event | Status | Found in | Checked against | On the site |
 |---|---|---|---|---|---|

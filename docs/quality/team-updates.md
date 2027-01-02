@@ -6,8 +6,8 @@
 |---|---|---|---|---|---|
 | Anand Thakur | Founder | Founder | Linked | From Innofest, 420 px | Title to confirm, see [leadership-verification.md](leadership-verification.md) |
 | Dr. Vikas Dhawan | Chief Operating Officer | Executive | Not found | Yes | Confirmed by the owner |
-| Dr. Aditi Sharma | Director, Training and Placement | Executive | Linked | Yes | Added. Portrait to confirm |
-| Gitansh Kumar | IT and Project Lead | Core team | Linked | Yes | Added. Portrait to confirm. Overlaps with Rehan Haque's "IT Lead" |
+| Dr. Aditi Sharma | Director, Training and Placement | Executive | Linked | Yes | Added |
+| Gitansh Kumar | IT and Project Lead | Core team | Linked | Yes | Added. Overlaps with Rehan Haque's "IT Lead" |
 | Gourav Kashiv | Software Developer Expert and DevOps Engineer | Core team | Linked | Yes | Role confirmed on 2 January 2027. The LinkedIn profile still shows an earlier title |
 | Rehan Haque | IT Lead | Core team | Not found | Yes | Kept. Being checked with the company |
 | Satyanshu Srivastava | Strategic Manager | Core team | Not found | Yes | Kept. Being checked with the company |
